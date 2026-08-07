@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor temporary and backup files
+*.swp
+*.swo
+*~
+
+# Local runtime caches
+.cache/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,2382 @@
+# AMO OS — CHANGE REGISTER
+
+Version: 0.1  
+Owner: Amo  
+Authority: Central Organizational Change Record  
+Primary Language: English  
+Status: Active Draft  
+Last Updated: 2026-08-04
+
+## 1. Purpose
+
+This register records every meaningful proposed, approved, experimental, implemented, rejected, deferred, rolled-back, or superseded change within Amo OS and its projects.
+
+It exists to answer:
+
+- What is changing?
+- Why is the change needed?
+- What current rule, system, or requirement does it replace?
+- Who requested it?
+- Who approved it?
+- What projects, systems, users, costs, or risks are affected?
+- What must be tested?
+- Can it be reversed?
+- Has the source of truth been updated?
+- Is the change complete?
+- What happened after implementation?
+
+The purpose is to prevent:
+
+- silent scope drift;
+- undocumented technical changes;
+- conflicting requirements;
+- changes without approval;
+- incomplete implementation;
+- uncontrolled production modifications;
+- old instructions remaining active;
+- risky changes without rollback;
+- “small” changes creating hidden side effects.
+
+---
+
+# 2. Relationship to the Change Management Policy
+
+`02-governance/CHANGE_MANAGEMENT_POLICY.md` defines:
+
+- change categories;
+- impact levels;
+- approval authority;
+- analysis requirements;
+- implementation controls;
+- testing;
+- communication;
+- rollback;
+- completion.
+
+`07-registers/CHANGE_REGISTER.md` records:
+
+- each actual change;
+- its current status;
+- its approval;
+- its implementation;
+- its evidence;
+- its outcome.
+
+The final rule is:
+
+> The policy defines how change must be controlled. The register proves whether each change was controlled.
+
+---
+
+# 3. Core Change Register Principle
+
+A change should not become real merely because:
+
+- it was mentioned in chat;
+- someone edited code;
+- a prompt changed;
+- a design was replaced;
+- a provider setting was modified;
+- a new idea sounded better.
+
+A meaningful change becomes operational only when it is:
+
+- visible;
+- evaluated;
+- approved;
+- implemented;
+- tested;
+- communicated;
+- recorded in the correct source of truth.
+
+The final principle is:
+
+> No meaningful change should be invisible before, during, or after execution.
+
+---
+
+# 4. Scope
+
+This register applies to changes involving:
+
+- strategy;
+- project scope;
+- requirements;
+- user roles;
+- permissions;
+- business rules;
+- financial formulas;
+- architecture;
+- source code;
+- databases;
+- integrations;
+- deployments;
+- tools;
+- subscriptions;
+- Agents;
+- Skills;
+- automations;
+- policies;
+- documentation;
+- designs;
+- workflows;
+- budgets;
+- pricing;
+- data structures;
+- backup and recovery controls.
+
+---
+
+# 5. Change Statuses
+
+Every change record should use one current status.
+
+## Proposed
+
+The change has been identified but not evaluated fully.
+
+## Evaluating
+
+Impact, cost, risk, dependencies, and options are being analyzed.
+
+## More Evidence Required
+
+The change cannot be decided safely with current information.
+
+## Pending Approval
+
+Analysis is complete and authorized approval is required.
+
+## Approved
+
+The change has been authorized but implementation has not started.
+
+## Approved with Conditions
+
+The change may proceed only if stated conditions are satisfied.
+
+## Approved as Experiment
+
+The change may be tested in limited scope.
+
+## Scheduled
+
+Implementation is assigned to a defined release, milestone, or maintenance window.
+
+## Implementing
+
+Execution is in progress.
+
+## Review Ready
+
+Implementation is complete and awaits formal verification.
+
+## Monitoring
+
+The change has passed initial review and is being observed after release.
+
+## Completed
+
+Implementation, testing, source updates, and communication are complete.
+
+## Partially Completed
+
+Some approved work is complete, but gaps remain.
+
+## Failed
+
+Implementation did not produce the approved result.
+
+## Rolled Back
+
+The previous known-good state was restored.
+
+## Deferred
+
+The change is valid but will not proceed now.
+
+## Rejected
+
+The change was evaluated and not approved.
+
+## Suspended
+
+An approved or active change has been temporarily stopped.
+
+## Superseded
+
+A newer change record replaced it.
+
+## Cancelled
+
+The request was intentionally withdrawn before completion.
+
+## Emergency Temporary Change
+
+An urgent temporary change is active under emergency authority.
+
+---
+
+# 6. Change IDs
+
+Every material change should have a unique ID.
+
+Recommended format:
+
+```text
+CHG-<DOMAIN>-<YEAR>-<NUMBER>
+```
+
+Examples:
+
+```text
+CHG-ORG-2026-001
+CHG-ATLAS-2026-004
+CHG-FIN-2026-003
+CHG-DATA-2026-006
+CHG-AGENT-2026-008
+```
+
+Project-specific examples:
+
+```text
+CHG-UNIVERSE-2026-001
+CHG-CARWASH-2026-002
+CHG-TARANE-2026-003
+```
+
+Change IDs must not be reused.
+
+---
+
+# 7. Change Categories
+
+## Strategic
+
+Changes portfolio direction, project priority, or long-term organizational approach.
+
+## Governance
+
+Changes policy, authority, approval, oversight, or operating control.
+
+## Scope
+
+Adds, removes, or changes project commitments.
+
+## Requirement
+
+Changes what a product, feature, workflow, or system must do.
+
+## Product
+
+Changes user value, roles, feature behavior, pricing, or launch scope.
+
+## Design
+
+Changes branding, layout, interaction, motion, media, responsiveness, or accessibility.
+
+## Technical
+
+Changes code, architecture, dependencies, infrastructure, or system behavior.
+
+## Data
+
+Changes schema, records, migration, ownership, source of truth, retention, or access.
+
+## Financial
+
+Changes formula, budget, spending, pricing, revenue share, or reporting.
+
+## Security
+
+Changes credentials, permissions, access control, monitoring, or protection.
+
+## Agent
+
+Changes Agent mission, status, authority, tools, memory, supervision, or metrics.
+
+## Skill
+
+Changes Skill trigger, procedure, version, tools, output, or validation.
+
+## Tool
+
+Changes software provider, plan, integration, subscription, or ownership.
+
+## Operational
+
+Changes tasks, handoff, communication, notifications, review, or daily workflow.
+
+## Emergency
+
+Temporary urgent change required to contain serious harm.
+
+---
+
+# 8. Change Impact Levels
+
+## C0 — Emergency
+
+Immediate change required to stop active severe harm.
+
+## C1 — Critical
+
+Affects:
+
+- money;
+- security;
+- privacy;
+- production;
+- ownership;
+- critical data;
+- public commitments.
+
+## C2 — Major
+
+Affects:
+
+- project scope;
+- architecture;
+- launch;
+- budget;
+- several systems;
+- several roles;
+- shared infrastructure.
+
+## C3 — Moderate
+
+Contained meaningful change affecting one feature, workflow, tool, or project area.
+
+## C4 — Minor
+
+Low-risk correction with limited side effects.
+
+The impact level controls:
+
+- approval;
+- evidence;
+- testing;
+- backup;
+- rollback;
+- review;
+- communication.
+
+---
+
+# 9. Change Priority
+
+Changes may use:
+
+## P0 — Immediate
+
+Active emergency or severe risk.
+
+## P1 — Urgent
+
+Must be handled before normal work continues.
+
+## P2 — High
+
+Important to current milestone.
+
+## P3 — Normal
+
+Useful but not urgent.
+
+## P4 — Low
+
+Backlog improvement.
+
+Priority and impact are different.
+
+A minor typo may be urgent.
+
+A major architecture change may be low priority.
+
+---
+
+# 10. Mandatory Change Fields
+
+Every material change should contain:
+
+## Change ID
+
+Unique identifier.
+
+## Title
+
+Clear description of the proposed change.
+
+## Category
+
+Primary change category.
+
+## Impact
+
+C0–C4.
+
+## Priority
+
+P0–P4.
+
+## Status
+
+Current lifecycle state.
+
+## Requested By
+
+Person, Agent, incident, audit, customer, or review that raised the change.
+
+## Change Owner
+
+Person or Agent responsible for moving it through the process.
+
+## Current State
+
+What currently exists or is approved.
+
+## Proposed State
+
+What should replace or modify the current state.
+
+## Reason
+
+Why the change is needed.
+
+## Expected Value
+
+What benefit should result.
+
+## Affected Areas
+
+Projects, tasks, systems, users, data, roles, budgets, Agents, Skills, or tools.
+
+## Dependencies
+
+What must exist or happen first.
+
+## Risks
+
+What could go wrong because of the change.
+
+## Cost
+
+Expected money, time, complexity, or maintenance.
+
+## Reversibility
+
+How easily the previous state can be restored.
+
+## Required Approval
+
+Who must approve it.
+
+## Approval Decision
+
+Approved, rejected, conditional, experimental, or pending.
+
+## Implementation Plan
+
+How the change will be executed.
+
+## Testing Plan
+
+How the result will be verified.
+
+## Rollback Plan
+
+How the previous safe state will be restored.
+
+## Source-of-Truth Updates
+
+Which authoritative files or systems must change.
+
+## Review Owner
+
+Who verifies completion.
+
+## Completion Condition
+
+What proves the change is fully complete.
+
+## Related Records
+
+Decisions, assumptions, risks, tasks, incidents, backups, Agents, Skills, tools, or releases.
+
+---
+
+# 11. Optional Change Fields
+
+A change record may also include:
+
+- request date;
+- approval date;
+- implementation start;
+- implementation end;
+- effective date;
+- expiry;
+- release;
+- branch;
+- commit;
+- pull request;
+- migration;
+- deployment URL;
+- feature flag;
+- user group;
+- experiment budget;
+- success metric;
+- failure metric;
+- communication plan;
+- known limitations;
+- post-change monitoring period;
+- lessons learned.
+
+---
+
+# 12. Change Title Standard
+
+Strong examples:
+
+- Transfer Atlas repository to owner-controlled GitHub;
+- Add independent review to all real-money formulas;
+- Restrict new Agents to recommendation-only mode;
+- Replace unclear Carwash spreadsheet exports with accountant-ready reports;
+- Separate Tarane customer images by project and access level.
+
+Weak examples:
+
+- GitHub update;
+- Fix money;
+- Improve Agent;
+- Better exports;
+- Change image system.
+
+---
+
+# 13. Current State Standard
+
+The current state should identify:
+
+- what exists now;
+- where it is defined;
+- current version;
+- current limitations;
+- current authority.
+
+Example:
+
+> Atlas source code currently exists on another person’s Windows environment and possibly an existing remote repository. Owner control, branch state, and uncommitted changes remain unverified.
+
+---
+
+# 14. Proposed State Standard
+
+The proposed state should describe the desired result.
+
+Example:
+
+> The complete Atlas repository, including valid history and branches, will exist in an Amo-controlled GitHub account, with a verified local clone, backup archive, access controls, and setup documentation.
+
+Avoid vague statements such as:
+
+> Make GitHub better.
+
+---
+
+# 15. Reason Standard
+
+The reason should explain the actual problem.
+
+Possible reasons:
+
+- current control is unsafe;
+- current output is unusable;
+- project scope changed;
+- customer evidence appeared;
+- an incident exposed weakness;
+- cost is too high;
+- provider support changed;
+- formula is wrong;
+- permissions are excessive;
+- old instructions conflict.
+
+A preference alone may justify a low-impact design change, but not a critical operational change.
+
+---
+
+# 16. Expected Value
+
+Expected value may include:
+
+- reduced risk;
+- improved revenue;
+- lower cost;
+- faster delivery;
+- simpler operation;
+- improved customer experience;
+- better quality;
+- owner control;
+- easier recovery;
+- less manual work.
+
+Where practical, define measurable value.
+
+Example:
+
+> Reduce the time required for the accountant to understand and reconcile monthly Carwash exports.
+
+---
+
+# 17. Cost and Effort
+
+Record:
+
+- implementation time;
+- review time;
+- testing;
+- migration;
+- tool cost;
+- provider cost;
+- training;
+- support;
+- maintenance;
+- opportunity cost.
+
+A free technical change may still be expensive in rework and complexity.
+
+---
+
+# 18. Dependency Analysis
+
+Dependencies may include:
+
+- repository access;
+- database export;
+- Owner approval;
+- project definition;
+- backup;
+- provider account;
+- design source;
+- related Agent;
+- Skill version;
+- customer feedback;
+- legal review.
+
+A change should not enter implementation before required dependencies are ready unless the risk is explicitly accepted.
+
+---
+
+# 19. Impact Analysis
+
+The impact review should consider:
+
+- scope;
+- users;
+- roles;
+- permissions;
+- financial formulas;
+- historical records;
+- database;
+- API;
+- mobile and desktop;
+- deployment;
+- integrations;
+- documentation;
+- backups;
+- support;
+- privacy;
+- security;
+- cost.
+
+For C1 and C2 changes, impact analysis should normally be written explicitly.
+
+---
+
+# 20. Reversibility
+
+Classify as:
+
+## Easy to Reverse
+
+Low-cost rollback with little lasting effect.
+
+## Moderately Reversible
+
+Rollback is practical but requires migration, communication, or cleanup.
+
+## Difficult to Reverse
+
+Substantial rework or lasting effects remain.
+
+## Irreversible
+
+The old state cannot reasonably be restored.
+
+The less reversible the change, the stronger the evidence and approval required.
+
+---
+
+# 21. Change Approval
+
+Approval should identify:
+
+- approver;
+- authority source;
+- date;
+- conditions;
+- limits;
+- expiry;
+- required evidence.
+
+Possible outcomes:
+
+- Approved;
+- Approved with Conditions;
+- Approved as Experiment;
+- More Evidence Required;
+- Deferred;
+- Rejected.
+
+An Agent recommendation should not be recorded as final approval unless the Agent has delegated authority for that exact change class.
+
+---
+
+# 22. Conditional Approval
+
+Conditions may include:
+
+- backup created;
+- legal review completed;
+- formula independently verified;
+- staging test passed;
+- budget limit enforced;
+- feature flag available;
+- customer pilot limited;
+- data anonymized;
+- owner account confirmed.
+
+Implementation must not begin until required preconditions are met.
+
+---
+
+# 23. Experimental Change
+
+An experimental change should define:
+
+- scope;
+- test group;
+- duration;
+- budget;
+- success metric;
+- failure metric;
+- automatic stop;
+- rollback;
+- review date.
+
+Experimental changes must not silently become permanent.
+
+---
+
+# 24. Emergency Temporary Change
+
+An emergency change may proceed rapidly to contain harm.
+
+The record should include:
+
+- Incident ID;
+- emergency authority;
+- exact action;
+- reason;
+- affected systems;
+- evidence preserved;
+- expiry;
+- permanent correction plan;
+- post-incident review.
+
+Temporary emergency changes should be reviewed promptly.
+
+---
+
+# 25. Change Tasks
+
+Approved changes should create linked tasks for:
+
+- preparation;
+- backup;
+- implementation;
+- testing;
+- documentation;
+- communication;
+- monitoring;
+- review;
+- rollback preparation.
+
+The Change Register records governance.
+
+The task system records execution details.
+
+---
+
+# 26. Backup Requirement
+
+A backup should normally be linked before:
+
+- production deployment;
+- database migration;
+- repository-history change;
+- mass data update;
+- permission restructuring;
+- provider transfer;
+- financial correction;
+- destructive cleanup.
+
+Use a `Backup ID` from `07-registers/BACKUP_REGISTER.md`.
+
+---
+
+# 27. Implementation Plan
+
+The implementation plan should identify:
+
+- sequence;
+- owner;
+- environment;
+- files or systems;
+- dependency order;
+- approval checkpoints;
+- estimated effect;
+- stop conditions.
+
+Example:
+
+```text
+Create owner-controlled repository
+→ preserve local archive
+→ inspect Git state
+→ remove exposed secrets
+→ push branches and tags
+→ clone independently
+→ build and test
+→ update ownership records
+```
+
+---
+
+# 28. Change Isolation
+
+Where practical, use:
+
+- separate branch;
+- staging;
+- test database;
+- feature flag;
+- limited user group;
+- temporary Agent;
+- isolated provider project;
+- simulation;
+- dry run.
+
+Isolation reduces the blast radius.
+
+---
+
+# 29. Testing Plan
+
+Testing should match the change.
+
+Possible tests:
+
+- unit;
+- integration;
+- end-to-end;
+- financial reconciliation;
+- permission testing;
+- mobile and desktop;
+- restore test;
+- performance;
+- accessibility;
+- migration validation;
+- user acceptance;
+- security review.
+
+A test plan should define pass criteria before implementation where possible.
+
+---
+
+# 30. Regression Testing
+
+The change should verify existing important behavior still works.
+
+Possible regression areas:
+
+- login;
+- roles;
+- financial totals;
+- exports;
+- notifications;
+- customer data;
+- mobile layout;
+- integrations;
+- backups;
+- deployment;
+- reporting.
+
+New functionality passing does not prove the system remains safe.
+
+---
+
+# 31. Review Ready Requirements
+
+A change may move to Review Ready only when:
+
+- implementation is complete;
+- tests have run;
+- evidence is attached;
+- known limitations are stated;
+- rollback remains available;
+- documentation is prepared;
+- affected source updates are identified.
+
+---
+
+# 32. Change Review
+
+The reviewer should compare:
+
+- approved current state;
+- approved proposed state;
+- actual implementation;
+- test evidence;
+- risk;
+- cost;
+- rollback;
+- source updates;
+- communication.
+
+Possible review outcomes:
+
+- Pass;
+- Pass with Warnings;
+- Changes Required;
+- Failed;
+- Rollback Recommended;
+- Independent Review Required.
+
+---
+
+# 33. Monitoring
+
+After implementation, monitoring may inspect:
+
+- errors;
+- performance;
+- user behavior;
+- financial totals;
+- data integrity;
+- permission failures;
+- support requests;
+- infrastructure cost;
+- automation retries;
+- customer complaints.
+
+The monitoring duration should match impact and uncertainty.
+
+---
+
+# 34. Completion Requirements
+
+A change is complete only when:
+
+- implementation matches approval;
+- required tests pass;
+- review passes;
+- affected source-of-truth files are updated;
+- old instructions are marked superseded;
+- related tasks are closed;
+- communication is complete;
+- monitoring reveals no unacceptable issue;
+- rollback material is preserved where required.
+
+---
+
+# 35. Partial Completion
+
+A change should be marked Partially Completed when:
+
+- only some approved scope was delivered;
+- one environment was updated but another was not;
+- code changed but documentation did not;
+- migration completed but reconciliation remains;
+- testing is incomplete;
+- old sources still conflict.
+
+Partial completion should list the exact remaining gaps.
+
+---
+
+# 36. Failed Change
+
+A failed change should record:
+
+- expected result;
+- actual result;
+- failure point;
+- impact;
+- containment;
+- rollback;
+- evidence;
+- root cause;
+- corrective recommendation.
+
+Failure should not be hidden by immediately creating a new change.
+
+---
+
+# 37. Rollback
+
+Rollback should identify:
+
+- reason;
+- approver;
+- known-good version;
+- Backup ID;
+- migration handling;
+- rollback evidence;
+- restored state;
+- monitoring result.
+
+A rolled-back change may later be:
+
+- corrected and retried;
+- replaced;
+- rejected;
+- closed.
+
+---
+
+# 38. Rejected Change
+
+A rejected change should record:
+
+- reason;
+- evidence;
+- alternative;
+- conditions that could justify reconsideration.
+
+This prevents the same weak proposal from being repeatedly reopened without new evidence.
+
+---
+
+# 39. Deferred Change
+
+A deferred change remains potentially valid but is delayed because of:
+
+- priority;
+- missing dependency;
+- budget;
+- timing;
+- risk;
+- incomplete evidence;
+- project phase.
+
+A deferred record should define a review trigger.
+
+Weak:
+
+> Later.
+
+Strong:
+
+> Review after Atlas repository recovery and current financial reconciliation are complete.
+
+---
+
+# 40. Superseded Change
+
+When a new change replaces an older one:
+
+- mark the old record Superseded;
+- link the new Change ID;
+- record transition;
+- preserve historical reasoning;
+- update dependent tasks and sources.
+
+Do not delete old records.
+
+---
+
+# 41. Scope Changes
+
+A scope-change record should include:
+
+- feature added or removed;
+- launch effect;
+- timeline effect;
+- budget effect;
+- dependency effect;
+- Definition of Done effect;
+- Owner approval;
+- backlog treatment.
+
+No one may silently remove requirements to improve apparent completion.
+
+---
+
+# 42. Requirement Changes
+
+Requirement changes should record:
+
+- old requirement;
+- new requirement;
+- reason;
+- project version;
+- affected tests;
+- affected design;
+- affected implementation;
+- old source marked superseded.
+
+---
+
+# 43. Financial Changes
+
+Financial changes should include:
+
+- old formula or rule;
+- new formula or rule;
+- examples;
+- edge cases;
+- rounding;
+- historical treatment;
+- reconciliation;
+- independent reviewer;
+- effective date;
+- rollback or correction method.
+
+---
+
+# 44. Data and Schema Changes
+
+Data changes should include:
+
+- old schema;
+- new schema;
+- migration;
+- backup;
+- data mapping;
+- record validation;
+- access review;
+- rollback;
+- application compatibility;
+- historical impact.
+
+Manual unrecorded production schema changes are prohibited.
+
+---
+
+# 45. Permission Changes
+
+Permission changes should include:
+
+- role or identity;
+- old access;
+- new access;
+- reason;
+- systems affected;
+- duration;
+- revocation method;
+- review;
+- risk.
+
+Permission expansion should receive stronger review than permission reduction.
+
+---
+
+# 46. Agent Changes
+
+Agent changes may affect:
+
+- mission;
+- status;
+- authority;
+- tools;
+- memory;
+- supervisor;
+- project scope;
+- metrics;
+- cost;
+- shutdown conditions.
+
+Material Agent changes should update:
+
+- `07-registers/AGENT_REGISTRY.md`;
+- Agent specification;
+- tests;
+- review date.
+
+---
+
+# 47. Skill Changes
+
+Skill changes may affect:
+
+- trigger;
+- procedure;
+- tools;
+- output;
+- validation;
+- compatibility;
+- permissions;
+- version.
+
+Breaking changes require:
+
+- major version;
+- dependent Agent review;
+- retesting;
+- deprecation plan.
+
+---
+
+# 48. Tool and Provider Changes
+
+Tool changes should record:
+
+- current provider;
+- proposed provider;
+- reason;
+- cost;
+- data access;
+- migration;
+- export;
+- lock-in;
+- cancellation;
+- fallback;
+- owner.
+
+A provider switch is incomplete until data, permissions, billing, and old access are handled.
+
+---
+
+# 49. Design Changes
+
+Design changes should record:
+
+- user problem;
+- current layout or concept;
+- proposed direction;
+- affected screens;
+- mobile impact;
+- accessibility;
+- performance;
+- asset requirements;
+- approval evidence.
+
+Creative preference may be sufficient for contained personal work, but product design should connect to user value.
+
+---
+
+# 50. Documentation Changes
+
+Documentation changes should be registered when they materially alter:
+
+- governance;
+- business rules;
+- project scope;
+- operating procedure;
+- permissions;
+- financial logic;
+- deployment;
+- recovery;
+- Agent or Skill behavior.
+
+Minor typo corrections may be handled as C4 without full analysis.
+
+---
+
+# 51. No Chat-Only Change Rule
+
+A meaningful approved change must be promoted from conversation into:
+
+- this register;
+- the relevant decision record;
+- project definition;
+- technical source;
+- Agent or Skill record;
+- task system;
+- other authoritative files.
+
+A new prompt must not silently replace approved project truth.
+
+---
+
+# 52. Change Communication
+
+Affected parties should receive:
+
+- what changed;
+- why;
+- effective date;
+- required action;
+- known limitation;
+- support or rollback path;
+- authoritative source.
+
+Communication should be proportional to the impact.
+
+---
+
+# 53. Change Register Summary Table
+
+Recommended central table:
+
+| Change ID | Change | Category | Impact | Priority | Status | Owner | Approval | Affected Area | Review |
+|---|---|---|---|---|---|---|---|---|---|
+
+Detailed records may appear below or in project-specific change files.
+
+---
+
+# 54. Full Change Record Template
+
+```text
+Change ID:
+Title:
+Category:
+Impact:
+Priority:
+Status:
+
+Requested by:
+Request date:
+Change owner:
+Review owner:
+
+Current state:
+Current source:
+Proposed state:
+Reason:
+Expected value:
+Expected cost:
+Reversibility:
+
+Affected projects:
+Affected systems:
+Affected users:
+Affected roles:
+Affected data:
+Affected Agents:
+Affected Skills:
+Affected tools:
+Affected budgets:
+Affected sources of truth:
+
+Dependencies:
+Assumptions:
+Risks:
+Security or privacy impact:
+Financial impact:
+Customer impact:
+
+Approval required:
+Approval decision:
+Approved by:
+Approval date:
+Conditions:
+
+Implementation plan:
+Implementation owner:
+Environment:
+Start date:
+Target or trigger:
+Stop conditions:
+
+Backup required:
+Backup ID:
+Rollback plan:
+
+Testing plan:
+Pass criteria:
+Regression tests:
+Test evidence:
+Review outcome:
+
+Communication:
+Source-of-truth updates:
+Old sources superseded:
+
+Monitoring plan:
+Monitoring period:
+Post-change result:
+Known limitations:
+
+Related tasks:
+Related decisions:
+Related assumptions:
+Related risks:
+Related incidents:
+Related overrides:
+Related releases:
+
+Completion condition:
+Completion date:
+Superseded by:
+Final notes:
+```
+
+---
+
+# 55. Compact Change Record
+
+For C3 or C4 reversible changes:
+
+```text
+Change ID:
+Change:
+Reason:
+Current state:
+New state:
+Owner:
+Approval:
+Test:
+Rollback:
+Status:
+Review:
+```
+
+C0–C2 changes should normally use the full record.
+
+---
+
+# 56. Initial Change Records
+
+The following changes already emerge from the current Amo OS foundation work.
+
+They should remain Active Draft records until real implementation evidence exists.
+
+---
+
+## CHG-ORG-2026-001 — Package Amo OS Foundation into Owner-Controlled Files
+
+### Category
+
+Governance, Documentation, and Continuity.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 — Urgent after foundation drafting.
+
+### Status
+
+Approved, Not Yet Implemented.
+
+### Requested By
+
+Amo OS foundation process.
+
+### Change Owner
+
+Amo.
+
+### Current State
+
+The current foundation exists primarily as structured documents created in conversation.
+
+### Proposed State
+
+All approved Foundation v1 documents exist as consistently named, version-controlled files in an Amo-controlled repository and independent backup locations.
+
+### Reason
+
+Conversation alone is not an adequate source of truth, version system, or recovery mechanism.
+
+### Expected Value
+
+- durable ownership;
+- searchable organization;
+- version history;
+- easier Agent use;
+- backup;
+- project handoff;
+- lower reconstruction risk.
+
+### Related Risk
+
+`RSK-ORG-002`.
+
+### Dependencies
+
+- completion of Foundation v1 document inventory;
+- owner-controlled storage;
+- repository setup.
+
+### Approval
+
+Approved by Amo.
+
+### Backup Requirement
+
+Create `BKP-AMOOS-2026-001`.
+
+### Testing
+
+- all files present;
+- index matches file set;
+- repository clone succeeds;
+- archive opens;
+- independent copy exists.
+
+### Completion Condition
+
+Foundation v1 can be reconstructed without relying on chat history.
+
+---
+
+## CHG-DEV-2026-001 — Recover Project Repositories into Owner-Controlled GitHub
+
+### Category
+
+Technical, Security, and Continuity.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 after development-environment readiness.
+
+### Status
+
+Approved with Conditions.
+
+### Requested By
+
+Repository ownership and continuity requirements.
+
+### Change Owner
+
+Amo; later technical recovery lead.
+
+### Current State
+
+Some project repositories and files may exist on another person’s Windows environment or external accounts.
+
+### Proposed State
+
+Every valid project repository exists under Amo-controlled GitHub ownership with preserved history, verified clone, documentation, and backup.
+
+### Reason
+
+Reduce dependency on another person or device and prevent source-code loss.
+
+### Dependencies
+
+- verified source access;
+- verified destination environment and access;
+- password manager;
+- GitHub account ownership;
+- repository inventory.
+
+### Risks
+
+- local-only changes lost;
+- secrets exposed;
+- history incomplete;
+- dependencies missing.
+
+### Related Risks
+
+- `RSK-DEV-001`;
+- `RSK-DEV-002`;
+- `RSK-SEC-001`.
+
+### Required Backups
+
+Project-specific source-preservation records.
+
+### Testing
+
+- independent clone;
+- branch and tag comparison;
+- build or documented failure;
+- secret scan;
+- source inventory.
+
+### Completion Condition
+
+Amo can access, clone, inspect, and continue each recovered project independently.
+
+---
+
+## CHG-SEC-2026-001 — Establish Owner-Controlled Credential Management
+
+### Category
+
+Security, Tool, and Ownership.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 before account migration.
+
+### Status
+
+Approved, Pending Tool Selection or Confirmation.
+
+### Current State
+
+Credential storage and account recovery structure have not yet been formally verified.
+
+### Proposed State
+
+Critical account credentials, ownership references, MFA, and recovery information are managed through an Amo-controlled trusted password manager.
+
+### Reason
+
+Repository, database, deployment, domain, and cloud ownership depend on secure recoverable credentials.
+
+### Dependencies
+
+- password-manager selection or confirmation;
+- account inventory;
+- Owner recovery setup.
+
+### Testing
+
+- Owner can access vault;
+- MFA works;
+- recovery process is verified;
+- critical accounts are listed;
+- no secrets are stored in ordinary registers.
+
+### Related Decision
+
+`DEC-TOOLS-002`.
+
+### Completion Condition
+
+Every Tier 0 account has secure Owner-controlled credential and recovery handling.
+
+---
+
+## CHG-AGENT-2026-001 — Introduce Agents Through Restricted Experimental Activation
+
+### Category
+
+Agent and Governance.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P2 after source-of-truth setup.
+
+### Status
+
+Approved, Not Yet Implemented.
+
+### Current State
+
+Agents exist as organizational proposals and registry records, not technically active controlled components.
+
+### Proposed State
+
+Selected Agents begin with:
+
+- read-only;
+- recommendation;
+- preparation;
+- restricted experimental authority;
+
+before any reversible execution access is granted.
+
+### Reason
+
+Capability, safety, cost, and supervision must be proven through real evidence.
+
+### Dependencies
+
+- Agent specification;
+- tests;
+- connected tools;
+- source-of-truth files;
+- override controls;
+- supervisor;
+- metrics.
+
+### Related Decision
+
+`DEC-ORG-003`.
+
+### Related Override
+
+`OVR-ORG-2026-001`.
+
+### Completion Condition
+
+The first Agent completes a controlled experiment, passes review, and has a documented lifecycle decision.
+
+---
+
+## CHG-SKILL-2026-001 — Convert Repeated Work into Versioned Shared Skills
+
+### Category
+
+Skill and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Priority
+
+P2.
+
+### Status
+
+Approved, Designing.
+
+### Current State
+
+Several procedures exist as policies, templates, or repeated conversational instructions.
+
+### Proposed State
+
+High-value repeated procedures become versioned Skills with:
+
+- trigger;
+- inputs;
+- steps;
+- tools;
+- outputs;
+- validation;
+- failure behavior;
+- maintainer.
+
+### Reason
+
+Reduce repeated explanation, inconsistent execution, and duplicated prompts.
+
+### Initial Scope
+
+- `prepare-session-start-brief`;
+- `manage-task-lifecycle`;
+- `promote-chat-decisions-to-source-of-truth`;
+- `verify-backup-package`;
+- `prepare-codex-task`.
+
+### Testing
+
+Use each Skill on real low-risk work and measure:
+
+- trigger accuracy;
+- output usefulness;
+- correction rate;
+- time saved.
+
+### Completion Condition
+
+At least five shared Skills have tested definitions and registry records.
+
+---
+
+## CHG-FIN-2026-001 — Separate Protected Capital in Financial Reporting
+
+### Category
+
+Financial and Data.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 before financial planning.
+
+### Status
+
+Approved, Pending Current-State Verification.
+
+### Current State
+
+Historical financial discussions distinguish operational capital conceptually, but no verified current central ledger is confirmed.
+
+### Proposed State
+
+All financial reports clearly separate:
+
+- protected operational capital;
+- available cash;
+- debt obligations;
+- restricted funds;
+- pending funds;
+- expected income;
+- project budgets.
+
+### Reason
+
+Prevent overspending and misleading capital-allocation decisions.
+
+### Dependencies
+
+- current balances;
+- debt updates;
+- authoritative financial source;
+- minimum operational-capital definition.
+
+### Related Risks
+
+- `RSK-FIN-001`;
+- `RSK-FIN-003`.
+
+### Testing
+
+- category totals reconcile;
+- expected income is not counted as available;
+- protected funds cannot be silently allocated;
+- dated source records exist.
+
+### Completion Condition
+
+Every material financial decision uses a current separated financial view.
+
+---
+
+## CHG-ATLAS-2026-001 — Build a Connected Atlas Financial Ledger
+
+### Category
+
+Financial, Data, and Project.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 after Atlas recovery.
+
+### Status
+
+Proposed, More Evidence Required.
+
+### Current State
+
+Atlas records may exist across spreadsheets, project data, identities, accounts, platforms, events, and manual processes.
+
+### Proposed State
+
+One connected ledger relates:
+
+- identity;
+- account;
+- platform;
+- deposit;
+- withdrawal;
+- expense;
+- event;
+- bet leg;
+- bonus;
+- rollover;
+- result;
+- profit;
+- cycle.
+
+### Reason
+
+Current disconnected or unclear records may prevent reliable reconciliation and profitability analysis.
+
+### Dependencies
+
+- repository audit;
+- database inspection;
+- spreadsheet review;
+- current business rules;
+- source-record verification.
+
+### Risks
+
+- wrong relationships;
+- duplicate imported records;
+- formula inconsistency;
+- historical gaps;
+- incorrect balances.
+
+### Related Risk
+
+`RSK-ATLAS-001`.
+
+### Approval Requirement
+
+Amo approval after current data and architecture are inspected.
+
+### Testing
+
+- totals reconcile by identity, platform, account, and cycle;
+- missing links are visible;
+- original source records remain preserved;
+- sample periods match known results.
+
+### Completion Condition
+
+Atlas financial state can be traced from source transaction to final report without hidden manual assumptions.
+
+---
+
+## CHG-CARWASH-2026-001 — Replace Basic Exports with Accountant-Ready Reports
+
+### Category
+
+Product, Financial, Design, and Data.
+
+### Impact
+
+C2 — Major.
+
+### Priority
+
+P2 when Carwash implementation resumes.
+
+### Status
+
+Approved in Principle, Pending Repository Inspection.
+
+### Current State
+
+Existing Excel exports were described as raw numbers and letters with difficult, low-quality presentation.
+
+### Proposed State
+
+Exports contain:
+
+- clear titles;
+- date range;
+- filters;
+- categorized tables;
+- totals;
+- visual summary;
+- warnings;
+- generation metadata;
+- print-friendly formatting.
+
+### Reason
+
+The accountant and owner need understandable operational and financial reports.
+
+### Assumptions
+
+`ASM-CARWASH-001`.
+
+### Dependencies
+
+- existing data model;
+- accountant requirements;
+- report types;
+- current export code.
+
+### Testing
+
+- accountant or owner review;
+- totals reconcile;
+- print output is readable;
+- source data remain traceable.
+
+### Completion Condition
+
+A nontechnical accountant can understand and reconcile the report without manual restructuring.
+
+---
+
+## CHG-TARANE-2026-001 — Separate Private Client Images from General Project Assets
+
+### Category
+
+Privacy, Data, Security, and Product.
+
+### Impact
+
+C1 — Critical.
+
+### Priority
+
+P1 before real customer-image intake.
+
+### Status
+
+Approved in Principle, Not Yet Implemented.
+
+### Current State
+
+The platform vision includes client body photos, tattoo references, and placement previews, but the actual storage architecture is unverified.
+
+### Proposed State
+
+Private client images use:
+
+- project-specific storage;
+- customer-specific access;
+- minimum retention;
+- controlled sharing;
+- no cross-project memory;
+- explicit deletion and backup rules.
+
+### Reason
+
+Body images and private references require stronger privacy than ordinary generated assets.
+
+### Dependencies
+
+- storage provider;
+- authentication;
+- user model;
+- retention decision;
+- access policies.
+
+### Related Risk
+
+`RSK-DATA-002`.
+
+### Testing
+
+- one user cannot access another’s image;
+- public links are blocked;
+- deleted images follow policy;
+- backups respect privacy classification;
+- Agents receive only required images.
+
+### Completion Condition
+
+Private image handling passes access, privacy, retention, and recovery review before public launch.
+
+---
+
+## CHG-TOOLS-2026-001 — Consolidate Cloud Storage Roles
+
+### Category
+
+Tool, Continuity, and Financial.
+
+### Impact
+
+C3 — Moderate.
+
+### Priority
+
+P3.
+
+### Status
+
+Evaluating.
+
+### Current State
+
+Google Drive and Dropbox are available or connected, but their distinct organizational roles are not finalized.
+
+### Proposed State
+
+Each retained provider has a clear nonduplicated role, such as:
+
+- primary working document storage;
+- secondary cloud archive;
+- file request and sharing;
+- backup layer.
+
+### Reason
+
+Avoid duplicated cost, conflicting sources, and confusion between synchronization and backup.
+
+### Assumption
+
+`ASM-TOOLS-002`.
+
+### Decision Options
+
+1. Keep both with separate roles.
+2. Use Drive as primary and external SSD as independent backup.
+3. Use Dropbox as secondary archive.
+4. Cancel one provider after migration.
+
+### Approval Requirement
+
+Amo after actual subscription, data volume, and sharing needs are reviewed.
+
+### Completion Condition
+
+Every retained storage provider has a documented role, owner, cost, and exit plan.
+
+---
+
+# 57. Project-Specific Change Registers
+
+Major projects may maintain deeper change records in:
+
+```text
+projects/
+├── atlas/CHANGE_REGISTER.md
+├── alireza-universe/CHANGE_REGISTER.md
+├── morteza-carwash/CHANGE_REGISTER.md
+└── tarane/CHANGE_REGISTER.md
+```
+
+The central register should contain:
+
+- organizational changes;
+- shared infrastructure changes;
+- critical project changes;
+- cross-project impact.
+
+---
+
+# 58. Change Register Review Workflow
+
+```text
+Collect proposed and active changes
+→ verify status and authority
+→ inspect dependencies
+→ review impact and risk
+→ check approval conditions
+→ review implementation and tests
+→ confirm source updates
+→ monitor result
+→ complete, defer, reject, roll back, or supersede
+```
+
+---
+
+# 59. Change Dashboard Views
+
+## Owner View
+
+Show:
+
+- pending C1–C2 approvals;
+- emergency changes;
+- failed changes;
+- rollbacks;
+- budget or scope impact;
+- decisions required.
+
+## Executive View
+
+Show:
+
+- active changes by project;
+- dependencies;
+- implementation status;
+- change overload;
+- conflicting changes;
+- overdue reviews.
+
+## Project View
+
+Show:
+
+- project changes;
+- implementation tasks;
+- affected requirements;
+- tests;
+- release status;
+- source updates.
+
+## Auditor View
+
+Show:
+
+- changes without approval;
+- undocumented implementation;
+- missing rollback;
+- old sources not superseded;
+- partially completed changes;
+- emergency changes still active;
+- claimed tests without evidence.
+
+---
+
+# 60. Change Notifications
+
+Notifications should follow `05-operations/NOTIFICATION_POLICY.md`.
+
+## N0
+
+- emergency change failed;
+- rollback failed;
+- active change threatens money, data, or ownership;
+- uncontrolled production change is occurring.
+
+## N1
+
+- C1 approval required;
+- critical change blocked;
+- serious test failure;
+- data migration discrepancy;
+- emergency temporary change nearing expiry.
+
+## N2
+
+- C2 approval required;
+- monitoring shows unexpected behavior;
+- source-of-truth conflict remains;
+- partial completion requires decision.
+
+## N3
+
+- change completed successfully;
+- routine experiment review ready;
+- C3 change awaiting ordinary review.
+
+## N4
+
+- low-risk change completed with no action required.
+
+---
+
+# 61. Change Metrics
+
+Useful metrics include:
+
+- changes by status;
+- changes by project;
+- C1 and C2 changes;
+- approval time;
+- implementation time;
+- failure rate;
+- rollback rate;
+- partial-completion rate;
+- emergency changes;
+- undocumented changes found;
+- source updates missed;
+- scope changes;
+- changes causing incidents;
+- changes producing measurable value.
+
+High change volume may indicate progress or instability.
+
+Context matters.
+
+---
+
+# 62. Change Audit Checks
+
+The Internal Auditor should verify:
+
+- every material change is registered;
+- authority matches impact;
+- implementation matches approval;
+- backups exist where required;
+- tests are real;
+- rollback is practical;
+- old instructions are superseded;
+- partial work is not called complete;
+- emergency changes are reviewed;
+- financial and permission changes received independent review;
+- completed changes updated all sources.
+
+---
+
+# 63. Change Management Agent
+
+The future Change Management Agent may:
+
+- maintain this register;
+- detect unrecorded changes;
+- compare current and proposed states;
+- identify dependencies;
+- prepare impact analysis;
+- route approvals;
+- monitor implementation;
+- detect stale statuses;
+- verify source updates.
+
+It may not:
+
+- approve C1 or C2 changes independently;
+- hide scope impact;
+- remove rollback requirements;
+- alter Owner decisions;
+- mark a change complete without evidence.
+
+---
+
+# 64. Change Management Skill
+
+The shared Skill:
+
+`manage-controlled-change`
+
+should:
+
+1. identify the change;
+2. classify category, impact, and priority;
+3. locate current authoritative state;
+4. define proposed state;
+5. analyze value, cost, risk, and dependencies;
+6. identify approval;
+7. create the change record;
+8. create implementation and review tasks;
+9. verify backup, testing, rollback, and source updates;
+10. record final outcome.
+
+---
+
+# 65. Pre-environment-verification Change Status
+
+Before required source and destination environments are verified:
+
+- governance and planning changes may be recorded;
+- technical changes requiring real systems remain Proposed, Approved, or Deferred;
+- implementation must not be falsely claimed;
+- tests cannot be marked Passed without evidence;
+- repository, database, deployment, billing, and provider state remain unverified;
+- change records should clearly separate planned work from completed work.
+
+---
+
+# 66. Immediate Change Priorities
+
+The first changes to move toward implementation should be:
+
+1. package Amo OS Foundation v1;
+2. establish credential management;
+3. create Owner-controlled storage and repositories;
+4. recover project repositories;
+5. verify critical backups;
+6. inspect Atlas data and architecture;
+7. activate selected Agents in restricted mode;
+8. implement and test the first shared Skills.
+
+---
+
+# 67. Change Register Failure Conditions
+
+This register has failed when:
+
+- meaningful changes occur without records;
+- code or business rules change without approval;
+- current and proposed states are unclear;
+- old instructions remain active;
+- emergency changes become permanent silently;
+- tests are claimed without evidence;
+- changes are called complete while documentation or migration is unfinished;
+- rollback is unavailable for high-risk work;
+- financial or permission changes lack independent review;
+- the Owner cannot quickly see what is changing and why.
+
+---
+
+# 68. Final Change Register Rule
+
+Amo OS should remain flexible without becoming chaotic.
+
+The final principle is:
+
+> Make every meaningful change visible before it happens, controlled while it happens, verified after it happens, and reversible whenever the risk justifies it.

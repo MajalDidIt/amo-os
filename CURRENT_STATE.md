@@ -1,0 +1,258 @@
+# AMO OS — CURRENT STATE
+
+Version: 0.3  
+Status: Canonical Active Draft  
+State Date: 2026-08-07  
+Owner: Amo
+
+## 1. Purpose
+
+This document records the current organizational state supported by local evidence. It separates verified facts, approved decisions, and unverified areas.
+
+It does not repeat protected financial or security evidence.
+
+## 2. Provenance
+
+This document reconciles two historical sources:
+
+| Superseded source | SHA-256 |
+|---|---|
+| `00_foundation/current-state.md` | `176536a0eaa5fdb5c9c91a53c2cd9cea4401aded958a9a4c0d564045ef36c159` |
+| `untitled folder/current-state.md` | `a61808fcbab7761e903f00b2cd8c8327e757e25bc46e23683385466dd2d7e82a` |
+
+Those paths identify preserved historical evidence. They are not current operational references.
+
+## 3. Verified Foundation State
+
+Verified as of 2026-08-07:
+
+| Foundation fact | Verified state |
+|---|---|
+| Canonicalization | Passed |
+| Canonical Foundation | Present |
+| Phase 3B canonical document baseline | 88 |
+| Phase 3B populated documents | 73 |
+| Deferred placeholders | 15 |
+| Phase 4A live count after root `AGENTS.md` | 89 |
+| Phase 4A populated documents | 74 |
+| Canonicalization evidence | Available |
+| Snapshot | Verified |
+| Pre-canonicalization source | Preserved |
+| File-level restore test | Passed |
+
+Historical duplicates and superseded sources remain protected under `archive/`.
+
+The Phase 3B result and cutover evidence are recorded in `archive/CANONICALIZATION_REPORT.md`. Phase 4A freeze evidence is recorded in `archive/FOUNDATION_FREEZE_AUDIT.md`.
+
+The verified canonicalization snapshot is evidence for this file migration only. It is not proof that project repositories, databases, provider data, or general organizational backups are complete or restorable.
+
+## 4. Current Organizational Phase
+
+Current phase:
+
+> Foundation Freeze and Git-Readiness
+
+Exact next milestone:
+
+> Create a verified Git-controlled Amo OS Foundation after Phase 4A passes.
+
+Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
+
+## 5. Portfolio
+
+Approved current order:
+
+1. Project Atlas — `Recovering`
+2. Morteza Carwash — `Recovering`
+3. Tarane Tattoo — `Defining`
+4. Alireza / Personal Platform — `Defining`
+
+These statuses are Owner-approved organizational statuses. They do not prove repository completeness, implementation progress, deployment, or database condition.
+
+Detailed project context is in `ACTIVE_PROJECTS.md`.
+
+## 6. Agent State
+
+Two detailed Agent specifications exist:
+
+- Chief Executive Agent — `AGT-EXEC-001`;
+- Internal Systems Auditor — `AGT-AUDIT-001`.
+
+Current lifecycle status for both:
+
+> Designing
+
+Registry-only Agent candidates are `Designing` with the separate condition `Specification Missing`.
+
+Detailed and Registry Agent definitions exist.
+
+- Implemented Agents: 0
+- Experimental Agents: 0
+- Active Agents: 0
+- Current lifecycle status: `Designing`
+
+No Agent runtime, connected authority, schedule, memory, autonomous execution, or production deployment exists in the verified Foundation state.
+
+## 7. Skill State
+
+Sixteen detailed Skill specifications exist.
+
+Current lifecycle status for every detailed Skill:
+
+> Designing
+
+Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
+
+`shared-localization` remains a zero-byte deferred placeholder without an ID and without a Registry row.
+
+Detailed and Registry Skill definitions exist.
+
+- Implemented Skills: 0
+- Experimental Skills: 0
+- Active Skills: 0
+- Current lifecycle status: `Designing`
+
+## 8. Repository State
+
+| Repository fact | Current state |
+|---|---|
+| Amo OS Git repository | Not Initialized |
+| Amo-controlled GitHub repository | Not Yet Created/Verified |
+| Git clean-clone verification | Not Run |
+
+No `.git` directory exists in the canonical Foundation.
+
+## 9. Runtime State
+
+| Runtime component | Current state |
+|---|---|
+| Amo OS runtime | Not Implemented |
+| Skill runner | Not Implemented |
+| Chief Executive Agent runtime | Not Implemented |
+| Internal Systems Auditor runtime | Not Implemented |
+| Automation | None Active |
+| Persistent runtime memory | None Active |
+
+Specifications and Registries prove design only. They do not prove runtime implementation.
+
+## 10. Project Recovery
+
+Repository, database, deployment, provider, and service-level states for the business projects remain:
+
+> Unverified / Recovery Pending
+
+Do not infer current project state from historical drafts, archived evidence, specifications, templates, or conversations.
+
+The following remain `Unverified` until repository recovery and inspection:
+
+- repository locations and ownership;
+- remotes, branches, tags, stashes, and uncommitted work;
+- implementation completeness;
+- build state and test results;
+- deployment state;
+- database state and data quality;
+- environment configuration;
+- provider integrations;
+- project-specific backup and restore state.
+
+No implementation claim may be inferred from a project description, historical conversation, template, Agent specification, Skill specification, or Registry entry.
+
+## 11. Device and Access Evidence
+
+This canonicalization was performed in a locally accessible macOS environment.
+
+That fact does not verify:
+
+- access to any other source device;
+- completeness of transferred project files;
+- ownership of any repository or provider account;
+- MFA, recovery, administrator, or billing control;
+- availability of production credentials;
+- project build compatibility.
+
+Those matters remain `Unverified` and belong in protected evidence sources when inspected.
+
+## 12. Backup State
+
+Verified:
+
+- the pre-canonical Markdown source tree has an independently compared canonicalization snapshot;
+- every original Markdown relative path and hash matched at snapshot verification.
+- the pre-canonical source remains preserved;
+- a file-level restore from the snapshot reproduced all 177 Markdown files, the original normalized fingerprint, and representative readable files.
+
+Not Verified:
+
+- project repository backups;
+- database exports;
+- file-storage backups;
+- provider exports;
+- credential recovery;
+- clean project restoration;
+- general organizational disaster recovery.
+
+The passed restore test is file-level canonicalization evidence only. No broader backup or service-recovery claim should be made from it.
+
+## 13. Financial State
+
+No current personal balance, debt, restricted-fund, budget, or available-capital figure is established in this general Foundation.
+
+Historical figures from prior drafts were intentionally not propagated.
+
+Any future current financial state must be:
+
+- dated;
+- independently reconciled;
+- stored in an appropriate protected financial source;
+- summarized here only when materially necessary and safe.
+
+## 14. Provider and Subscription State
+
+Provider, account, subscription, billing, administrator, MFA, recovery, and access state are `Unverified` unless supported by current protected evidence.
+
+The Tool and Subscription Register may list candidate tools and non-secret metadata. It must not be interpreted as proof of access, ownership, payment, or active integration.
+
+## 15. Current Safety Boundaries
+
+Until project evidence improves:
+
+- do not clean or overwrite a possible source environment;
+- do not reset, force-push, or broadly upgrade uninspected repositories;
+- do not migrate production data without verified backups and approval;
+- do not expose credentials or protected evidence;
+- do not present proposed features as implemented;
+- do not present unverified access, deployment, database, or backup claims as fact;
+- do not activate Agents or Skills;
+- do not automate real financial actions;
+- preserve project data separation.
+
+## 16. Next Evidence Sequence
+
+1. Preserve the snapshot, pre-canonicalization source, and both audit reports.
+2. Complete and validate the Phase 4A Foundation freeze.
+3. After separate Owner approval, create the Git-controlled Foundation in Phase 4B.
+4. Verify an independent clean clone before claiming Git readiness complete.
+5. Begin project recovery only under a separately approved recovery task.
+
+## 17. Confidence
+
+High confidence:
+
+- the canonicalization source inventory and snapshot evidence;
+- the approved Foundation taxonomy;
+- the file-level snapshot restore result;
+- the approved portfolio order and status vocabulary;
+- the existence of two detailed Agent and sixteen detailed Skill specifications;
+- all current Agents and Skills remain Designing.
+
+Unverified:
+
+- project implementation and repository state;
+- provider ownership and access;
+- deployment and database state;
+- project backup and restoration;
+- current protected financial state.
+
+## Final Rule
+
+> When evidence is missing, record the uncertainty. Do not replace it with an assumption, an old plan, or a confident presentation.
