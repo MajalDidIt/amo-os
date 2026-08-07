@@ -1,13 +1,13 @@
 # AMO OS — FOUNDATION MANIFEST
 
-Version: 0.3  
+Version: 0.4  
 Status: Canonical Active Draft  
 Freeze Date: 2026-08-07  
 Owner: Amo
 
 ## 1. Purpose and Canonical Root
 
-This Manifest records the Phase 4A Foundation freeze package and its evidence boundary.
+This Manifest records the frozen Foundation package, its Phase 4B Git-controlled state, and its evidence boundary.
 
 Canonical root:
 
@@ -150,9 +150,12 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 
 | Component | Verified state |
 |---|---|
-| Amo OS Git repository | Not Initialized |
-| Amo-controlled GitHub repository | Not Yet Created/Verified |
-| Git clean-clone verification | Not Run |
+| Amo OS Git repository | Verified at `/Users/amomajal/amo os documents` |
+| Default branch | `main` |
+| Amo-controlled GitHub repository | Verified — private `MajalDidIt/amo-os` |
+| Remote `main` push | Verified |
+| Git clean-clone recovery verification | Passed |
+| Foundation tag | `foundation-v0.1` — final verified Foundation ref |
 | Amo OS runtime | Not Implemented |
 | Skill runner | Not Implemented |
 | Chief Executive Agent runtime | Not Implemented |
@@ -173,4 +176,5 @@ The Phase 4A freeze passes only when:
 - every Agent and Skill remains Designing;
 - references, provenance, privacy, and high-confidence secret scans pass;
 - the Manifest and Inventory match the filesystem;
+- local `main`, remote `main`, the final clean clone, and `foundation-v0.1` resolve to the same final verified state;
 - both recovery copies remain unchanged.

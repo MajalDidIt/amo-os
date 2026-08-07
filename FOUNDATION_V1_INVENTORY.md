@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION V1 INVENTORY
 
-Version: 0.3  
+Version: 0.4  
 Status: Canonical Active Draft  
 Inventory Date: 2026-08-07  
 Owner: Amo
@@ -199,13 +199,19 @@ Deferred zero-byte:
 
 Archive files are history/evidence, not current canonical authority, and are not included in the 89-document inventory.
 
-## 14. Runtime and Repository Implementation — Does Not Yet Exist
+## 14. Repository Control and Runtime Boundary
 
-The following are not live files or implemented capabilities in this inventory:
+Verified repository controls:
 
-- Amo OS Git repository — `Not Initialized`;
-- Amo-controlled GitHub repository — `Not Yet Created/Verified`;
-- Git clean-clone verification — `Not Run`;
+- Amo OS Git repository — verified at `/Users/amomajal/amo os documents`;
+- default branch — `main`;
+- Amo-controlled GitHub repository — verified private `MajalDidIt/amo-os`;
+- remote `main` push — verified;
+- Git clean-clone recovery verification — `Passed`;
+- Foundation tag — `foundation-v0.1`, the final verified Foundation ref.
+
+The following capabilities remain unimplemented:
+
 - Amo OS runtime — `Not Implemented`;
 - Skill runner — `Not Implemented`;
 - Chief Executive Agent runtime — `Not Implemented`;

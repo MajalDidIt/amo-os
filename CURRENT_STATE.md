@@ -1,6 +1,6 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.3  
+Version: 0.4  
 Status: Canonical Active Draft  
 State Date: 2026-08-07  
 Owner: Amo
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Foundation Freeze and Git-Readiness
+> Verified Git-Controlled Foundation v0.1
 
 Exact next milestone:
 
-> Create a verified Git-controlled Amo OS Foundation after Phase 4A passes.
+> Phase 5 — Minimum Amo OS Runtime, only after separate Owner approval.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -116,11 +116,14 @@ Detailed and Registry Skill definitions exist.
 
 | Repository fact | Current state |
 |---|---|
-| Amo OS Git repository | Not Initialized |
-| Amo-controlled GitHub repository | Not Yet Created/Verified |
-| Git clean-clone verification | Not Run |
+| Amo OS Git repository | Verified at `/Users/amomajal/amo os documents` |
+| Default branch | `main` |
+| Amo-controlled GitHub repository | Verified — private `MajalDidIt/amo-os` |
+| Remote `main` push | Verified |
+| Git clean-clone recovery verification | Passed |
+| Foundation tag | `foundation-v0.1` — final verified Foundation ref |
 
-No `.git` directory exists in the canonical Foundation.
+The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
 ## 9. Runtime State
 
@@ -228,11 +231,10 @@ Until project evidence improves:
 
 ## 16. Next Evidence Sequence
 
-1. Preserve the snapshot, pre-canonicalization source, and both audit reports.
-2. Complete and validate the Phase 4A Foundation freeze.
-3. After separate Owner approval, create the Git-controlled Foundation in Phase 4B.
-4. Verify an independent clean clone before claiming Git readiness complete.
-5. Begin project recovery only under a separately approved recovery task.
+1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
+2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
+3. Begin Phase 5 — Minimum Amo OS Runtime only under separate Owner approval.
+4. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
 
@@ -241,6 +243,7 @@ High confidence:
 - the canonicalization source inventory and snapshot evidence;
 - the approved Foundation taxonomy;
 - the file-level snapshot restore result;
+- the private Git repository, matching remote `main`, and clean-clone recovery result;
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
 - all current Agents and Skills remain Designing.
