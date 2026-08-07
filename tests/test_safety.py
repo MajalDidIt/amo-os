@@ -1,0 +1,95 @@
+"""Static and behavioral Phase 5A safety tests."""
+
+import ast
+from datetime import datetime, timezone
+import hashlib
+from pathlib import Path
+import tempfile
+import unittest
+
+from amo_os.foundation import Foundation
+from amo_os.runtime import IMPLEMENTATIONS, Runtime
+
+from tests.support import build_foundation
+
+
+BANNED_IMPORTS = {
+    "http",
+    "imaplib",
+    "requests",
+    "smtplib",
+    "socket",
+    "sqlite3",
+    "subprocess",
+    "urllib",
+}
+BANNED_CALLS = {"eval", "exec", "compile", "__import__"}
+BANNED_ATTRIBUTES = {"popen", "system"}
+
+
+class SafetyTests(unittest.TestCase):
+    def test_runtime_has_no_network_database_shell_or_dynamic_execution(self) -> None:
+        package_root = Path(__file__).resolve().parents[1] / "amo_os"
+        for path in package_root.rglob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        self.assertNotIn(alias.name.split(".")[0], BANNED_IMPORTS)
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    self.assertNotIn(node.module.split(".")[0], BANNED_IMPORTS)
+                elif isinstance(node, ast.Call):
+                    if isinstance(node.func, ast.Name):
+                        self.assertNotIn(node.func.id, BANNED_CALLS)
+                    elif isinstance(node.func, ast.Attribute):
+                        self.assertNotIn(node.func.attr, BANNED_ATTRIBUTES)
+
+    def test_only_one_skill_and_no_agent_is_executable(self) -> None:
+        self.assertEqual(
+            set(IMPLEMENTATIONS),
+            {"prepare-session-start-brief"},
+        )
+
+    def test_skill_run_does_not_modify_canonical_sources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            temp = Path(temporary)
+            root = build_foundation(temp)
+            foundation = Foundation(root)
+            paths = sorted(
+                foundation.resolve_canonical_path(path)
+                for path in foundation.manifest_entries()
+            )
+            before = {
+                path: hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in paths
+            }
+
+            runtime = Runtime(
+                foundation,
+                clock=lambda: datetime(
+                    2026,
+                    8,
+                    7,
+                    12,
+                    0,
+                    tzinfo=timezone.utc,
+                ),
+                id_factory=lambda: "safety01",
+            )
+            runtime.run_skill("prepare-session-start-brief")
+
+            after = {
+                path: hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in paths
+            }
+            self.assertEqual(before, after)
+            self.assertTrue((root / ".amo-os" / "runs").is_dir())
+
+    def test_generated_runtime_data_is_gitignored(self) -> None:
+        repository_root = Path(__file__).resolve().parents[1]
+        gitignore = (repository_root / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn(".amo-os/", gitignore)
+
+
+if __name__ == "__main__":
+    unittest.main()

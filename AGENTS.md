@@ -26,7 +26,7 @@ Use these primary routes:
 
 Specifications prove design, not implementation. Never mark anything Implemented, Experimental, Active, Tested, Verified, Recovered, Deployed, Reconciled, or Complete without the required evidence.
 
-All current Agents and Skills are `Designing`. Lifecycle changes require evidence, the approved lifecycle, and Owner approval.
+All 17 Agents remain `Designing`. `prepare-session-start-brief` (`SKL-OPS-001`) is `Implemented` for local, manual, restricted invocation; the other 31 registered Skills remain `Designing`. No Agent or Skill is `Active`. Lifecycle changes require evidence, the approved lifecycle, and Owner approval.
 
 ## Safety and Scope
 

@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION V1 INVENTORY
 
-Version: 0.4  
+Version: 0.5  
 Status: Canonical Active Draft  
 Inventory Date: 2026-08-07  
 Owner: Amo
@@ -175,7 +175,7 @@ Populated:
 - `10-skills/audit-financial-logic/SKILL_SPEC.md` — `SKL-AUDIT-006` — Designing
 - `10-skills/verify-incident-closure/SKILL_SPEC.md` — `SKL-AUDIT-007` — Designing
 - `10-skills/verify-human-override/SKILL_SPEC.md` — `SKL-AUDIT-008` — Designing
-- `10-skills/prepare-session-start-brief/SKILL_SPEC.md` — `SKL-OPS-001` — Designing
+- `10-skills/prepare-session-start-brief/SKILL_SPEC.md` — `SKL-OPS-001` — Implemented; Local / Manual / Restricted
 - `10-skills/manage-task-lifecycle/SKILL_SPEC.md` — `SKL-OPS-002` — Designing
 - `10-skills/prepare-project-handoff/SKILL_SPEC.md` — `SKL-OPS-005` — Designing
 - `10-skills/session-end-handoff/SKILL_SPEC.md` — `SKL-OPS-006` — Designing
@@ -211,16 +211,23 @@ Verified repository controls:
 - Git clean-clone recovery verification — `Passed`;
 - Foundation tag — `foundation-v0.1`, the final verified Foundation ref.
 
+Verified minimum runtime controls:
+
+- minimum local runtime — `Implemented` on `feat/minimum-amo-runtime`;
+- runtime mode — `Local / Manual / Restricted`;
+- implemented Skill — `prepare-session-start-brief` (`SKL-OPS-001`);
+- explicit implementation mapping — one Skill only;
+- external connections — `None`;
+- generated evidence — ignored `.amo-os/runs/`, not canonical authority.
+
 The following capabilities remain unimplemented:
 
-- Amo OS runtime — `Not Implemented`;
-- Skill runner — `Not Implemented`;
 - Chief Executive Agent runtime — `Not Implemented`;
 - Internal Systems Auditor runtime — `Not Implemented`;
 - automation — `None Active`;
 - persistent runtime memory — `None Active`.
 
-Specifications, Registries, templates, and root `AGENTS.md` do not constitute runtime implementation.
+Specifications, Registries, templates, and root `AGENTS.md` do not constitute runtime implementation for any other capability.
 
 ## 15. Inventory Classification
 

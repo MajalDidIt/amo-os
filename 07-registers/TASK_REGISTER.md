@@ -1851,7 +1851,7 @@ The Auditor specification defines independence, audit scope, evidence standards,
 
 ### Type
 
-Skill Design.
+Skill Implementation and Validation.
 
 ### Priority
 
@@ -1859,11 +1859,15 @@ P2.
 
 ### Status
 
-Ready.
+Completed.
 
 ### Owner
 
 Amo.
+
+### Objective
+
+Implement the first restricted local Amo OS Skill without activating an Agent, automation, external connection, database, or persistent memory.
 
 ### Completion Condition
 
@@ -1878,6 +1882,26 @@ The Skill has:
 - escalation rules;
 - test cases;
 - version.
+
+### Evidence
+
+- branch: `feat/minimum-amo-runtime`;
+- standard-library Python runtime and explicit implementation map;
+- 22 deterministic unit and safety tests passed;
+- real `python3 -m amo_os doctor` result: Pass;
+- real manual Skill invocation result: Pass;
+- generated run evidence under ignored `.amo-os/runs/`.
+
+### Limitations
+
+- manual invocation only;
+- no Agent execution;
+- no autonomous trigger, schedule, background work, network, database, or persistent memory;
+- Owner review is required before Phase 5B.
+
+### Next Action
+
+Owner reviews Phase 5A evidence and decides whether to authorize Phase 5B.
 
 ### Related Registry Entry
 

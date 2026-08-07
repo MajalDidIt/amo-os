@@ -1,0 +1,9 @@
+[project]
+name = "amo-os"
+version = "0.1.0"
+description = "Minimum local, manual, restricted Amo OS runtime"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+amo-os = "amo_os.cli:main"

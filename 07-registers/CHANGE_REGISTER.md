@@ -2116,6 +2116,118 @@ Every retained storage provider has a documented role, owner, cost, and exit pla
 
 ---
 
+## CHG-RUNTIME-2026-001 — Add Minimum Local Amo OS Runtime
+
+### Category
+
+Technical, Skill, and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Priority
+
+P2.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Requested By
+
+Amo through the approved Phase 5A task.
+
+### Change Owner
+
+Amo.
+
+### Current State
+
+Foundation v0.1 was verified and recoverable, but no runtime or executable Skill existed.
+
+### Proposed State
+
+A small standard-library Python CLI can locate and read the canonical Foundation, validate local health, resolve Registries, invoke one explicitly mapped Skill manually, and write traceable generated run evidence.
+
+### Reason
+
+Prove a controlled execution layer without building the full Amo OS or connecting external systems.
+
+### Expected Value
+
+- faster and safer session startup;
+- deterministic local health checks;
+- explicit refusal of unknown or unmapped Skills;
+- traceable manual run evidence;
+- a small base for Owner-reviewed lifecycle expansion.
+
+### Branch
+
+`feat/minimum-amo-runtime`.
+
+### Files
+
+- runtime: `amo_os/`, `pyproject.toml`;
+- tests: `tests/`;
+- generated-data boundary: `.gitignore`;
+- usage and authority: `README.md`, `AGENTS.md`, `CURRENT_STATE.md`, `FOUNDATION_MANIFEST.md`, `FOUNDATION_V1_INVENTORY.md`;
+- records: `07-registers/SKILL_REGISTRY.md`, `07-registers/TASK_REGISTER.md`, `07-registers/CHANGE_REGISTER.md`;
+- implementation truth: `10-skills/prepare-session-start-brief/SKILL_SPEC.md`.
+
+### Dependencies
+
+Python 3.9 or later. No external Python dependencies.
+
+### Risks and Controls
+
+- archive or recovery source becoming authority — blocked by path and root checks;
+- arbitrary Skill execution — blocked by the explicit implementation map;
+- canonical files modified by runs — generated output is limited to ignored `.amo-os/runs/`;
+- false maturity — runtime remains local/manual/restricted and the Skill is not Active;
+- external effects — no network, provider, database, financial, Agent, automation, or persistent-memory capability exists.
+
+### Reversibility
+
+Easy to reverse on the unmerged feature branch. `main` and `foundation-v0.1` remain unchanged.
+
+### Approval
+
+Explicit Owner authorization in the Phase 5A task.
+
+### Testing
+
+- Python: 3.9.6;
+- deterministic tests: 22 passed;
+- `python3 -m amo_os doctor`: Passed;
+- `python3 -m amo_os skill prepare-session-start-brief`: Passed after the required local evidence-write permission;
+- pre-transition successful Run ID: `RUN-SKL-OPS-001-20260807T183756Z-fc910e73`;
+- final finished-code Run ID: `RUN-SKL-OPS-001-20260807T184509Z-ea4e9257`;
+- initial sandbox-blocked evidence write was disclosed and rerun without changing runtime behavior.
+
+### Source-of-Truth Updates
+
+Skill Registry, Skill specification, Current State, Foundation Manifest, Foundation Inventory, Task Register, Change Register, root instructions, and README.
+
+### Outcome
+
+Minimum local runtime implemented; one Skill implemented; all Agents remain Designing; all other Skills remain Designing; no Skill is Active.
+
+### Limitations
+
+- manual organization-level brief only;
+- no pilot performance evidence yet;
+- older Foundation tasks and SEV-3 records may require separate reconciliation;
+- no merge into `main`;
+- no business-project recovery;
+- Owner review is required before Phase 5B.
+
+### Completion Condition
+
+Code, tests, real commands, run evidence, status updates, and feature-branch push all pass without moving `foundation-v0.1` or modifying `main`.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

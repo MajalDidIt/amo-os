@@ -1,6 +1,6 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.4  
+Version: 0.5  
 Status: Canonical Active Draft  
 State Date: 2026-08-07  
 Owner: Amo
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Verified Git-Controlled Foundation v0.1
+> Phase 5A Minimum Local Runtime — Implemented on Feature Branch
 
 Exact next milestone:
 
-> Phase 5 — Minimum Amo OS Runtime, only after separate Owner approval.
+> Phase 5B — Implement `session-end-handoff` and validate the basic session lifecycle, only after successful Owner review.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -97,9 +97,11 @@ No Agent runtime, connected authority, schedule, memory, autonomous execution, o
 
 Sixteen detailed Skill specifications exist.
 
-Current lifecycle status for every detailed Skill:
+Current lifecycle status:
 
-> Designing
+- `prepare-session-start-brief` (`SKL-OPS-001`): `Implemented`;
+- the other 15 detailed Skills: `Designing`;
+- all 16 Registry-only Skill candidates: `Designing`.
 
 Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
 
@@ -107,10 +109,12 @@ Registry-only Skill candidates are `Designing` with the separate condition `Spec
 
 Detailed and Registry Skill definitions exist.
 
-- Implemented Skills: 0
+- Implemented Skills: 1 — `prepare-session-start-brief`
 - Experimental Skills: 0
 - Active Skills: 0
-- Current lifecycle status: `Designing`
+- Designing Skills: 31
+
+Successful manual invocation evidence proves only that the restricted local implementation works against the current Foundation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
 
 ## 8. Repository State
 
@@ -122,6 +126,7 @@ Detailed and Registry Skill definitions exist.
 | Remote `main` push | Verified |
 | Git clean-clone recovery verification | Passed |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
+| Phase 5A development branch | `feat/minimum-amo-runtime` — not merged into `main` |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -129,14 +134,17 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 
 | Runtime component | Current state |
 |---|---|
-| Amo OS runtime | Not Implemented |
-| Skill runner | Not Implemented |
+| Minimum local runtime | Implemented |
+| Runtime mode | Local / Manual / Restricted |
+| Skill runner | Implemented — explicit implementation map only |
+| Implemented Skill | `prepare-session-start-brief` (`SKL-OPS-001`) |
 | Chief Executive Agent runtime | Not Implemented |
 | Internal Systems Auditor runtime | Not Implemented |
+| External connections | None |
 | Automation | None Active |
 | Persistent runtime memory | None Active |
 
-Specifications and Registries prove design only. They do not prove runtime implementation.
+The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
 ## 10. Project Recovery
 
@@ -225,7 +233,7 @@ Until project evidence improves:
 - do not expose credentials or protected evidence;
 - do not present proposed features as implemented;
 - do not present unverified access, deployment, database, or backup claims as fact;
-- do not activate Agents or Skills;
+- do not activate Agents or autonomously trigger, schedule, or background-run Skills;
 - do not automate real financial actions;
 - preserve project data separation.
 
@@ -233,8 +241,9 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
 2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Begin Phase 5 — Minimum Amo OS Runtime only under separate Owner approval.
-4. Begin project recovery only under a separately approved recovery task.
+3. Review the Phase 5A feature branch, test evidence, and manual run output.
+4. Begin Phase 5B only after a successful Owner review and separate approval.
+5. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
 
@@ -246,7 +255,9 @@ High confidence:
 - the private Git repository, matching remote `main`, and clean-clone recovery result;
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
-- all current Agents and Skills remain Designing.
+- all 17 Agents remain Designing;
+- `prepare-session-start-brief` is Implemented in local/manual/restricted mode;
+- the other 31 registered Skills remain Designing and no Skill is Active.
 
 Unverified:
 

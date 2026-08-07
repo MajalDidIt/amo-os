@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION MANIFEST
 
-Version: 0.4  
+Version: 0.5  
 Status: Canonical Active Draft  
 Freeze Date: 2026-08-07  
 Owner: Amo
@@ -106,7 +106,7 @@ There are no optional live documents in this freeze set.
 | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/prepare-codex-task/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/prepare-project-handoff/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
-| `10-skills/prepare-session-start-brief/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
+| `10-skills/prepare-session-start-brief/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Implemented — Local / Manual / Restricted |
 | `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/recover-and-verify-repository/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/session-end-handoff/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
@@ -157,10 +157,13 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Remote `main` push | Verified |
 | Git clean-clone recovery verification | Passed |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
-| Amo OS runtime | Not Implemented |
-| Skill runner | Not Implemented |
+| Minimum local runtime | Implemented on `feat/minimum-amo-runtime` |
+| Runtime mode | Local / Manual / Restricted |
+| Skill runner | Implemented — explicit implementation map only |
+| Implemented Skill | `prepare-session-start-brief` (`SKL-OPS-001`) |
 | Chief Executive Agent runtime | Not Implemented |
 | Internal Systems Auditor runtime | Not Implemented |
+| External connections | None |
 | Automation | None Active |
 | Persistent runtime memory | None Active |
 
@@ -174,7 +177,8 @@ The Phase 4A freeze passes only when:
 - no unexpected populated duplicate exists;
 - 17 Agent IDs and 32 Skill IDs are unique;
 - every detailed specification path resolves;
-- every Agent and Skill remains Designing;
+- all 17 Agents remain Designing;
+- `prepare-session-start-brief` is Implemented, the other 31 registered Skills remain Designing, and no Skill is Active;
 - references, provenance, privacy, and high-confidence secret scans pass;
 - the Manifest and Inventory match the filesystem;
 - local `main`, remote `main`, the final clean clone, and `foundation-v0.1` resolve to the same final verified state;

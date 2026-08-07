@@ -9,6 +9,17 @@
 # Local runtime caches
 .cache/
 
+# Python local artifacts
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Generated Amo OS runtime evidence
+.amo-os/
+
 # Local environment secrets
 .env
 .env.*

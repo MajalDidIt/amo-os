@@ -1,13 +1,13 @@
 # AMO OS FOUNDATION
 
-Version: 0.1  
+Version: 0.2  
 Status: Canonical Active Draft  
 Canonicalization Date: 2026-08-07  
 Owner: Amo
 
 ## Purpose
 
-Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and the designed Agent and Skill capabilities.
+Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime now provides read-only Foundation health checks and one manually invoked Skill.
 
 It is not a normal portfolio project and does not compete with Atlas, Morteza Carwash, Tarane Tattoo, or Alireza / Personal Platform in project priority rankings.
 
@@ -33,7 +33,11 @@ Read these root files first:
 - `08-templates/` — approved reusable templates.
 - `09-agents/` — detailed Agent specifications.
 - `10-skills/` — detailed Skill specifications and deferred capability placeholders.
+- `amo_os/` — minimum local Python runtime and the single explicit Skill implementation.
+- `tests/` — deterministic local runtime and safety tests.
 - `archive/` — protected canonicalization evidence and historical sources; not current authority.
+
+Generated runtime evidence is written under `.amo-os/runs/`. That directory is ignored by Git and is not canonical authority.
 
 ## Authority Rules
 
@@ -47,9 +51,37 @@ Read these root files first:
 
 ## Capability Truth
 
-All current Agents and Skills are `Designing`.
+All 17 Agents remain `Designing` and none is implemented or active.
 
-No Agent or Skill is Implemented, Experimental, or Active merely because a specification or registry row exists. Deferred placeholders are zero-byte and are not implemented capabilities.
+`prepare-session-start-brief` (`SKL-OPS-001`) is `Implemented` for local, manual, restricted invocation. The other 31 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
+
+## Minimum Local Runtime
+
+Requirements:
+
+- Python 3.9 or later;
+- no external Python dependencies;
+- run commands from the repository root.
+
+Health check:
+
+```bash
+python3 -m amo_os doctor
+```
+
+Manual Skill invocation:
+
+```bash
+python3 -m amo_os skill prepare-session-start-brief
+```
+
+Run deterministic tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The runtime does not create Agents, network connections, databases, schedules, automation, financial actions, or persistent memory.
 
 ## Privacy Boundary
 
@@ -59,13 +91,12 @@ Registers may hold non-secret metadata and references to protected evidence. Sen
 
 ## Validation
 
-The canonicalization evidence is recorded in `archive/CANONICALIZATION_REPORT.md`.
+Foundation verification evidence is recorded under `archive/`.
 
 The live canonical Foundation contains:
 
-- 73 populated Markdown documents;
+- 74 populated Markdown documents;
 - 15 zero-byte deferred placeholders;
-- 88 canonical Markdown documents excluding archive evidence.
+- 89 canonical Markdown documents excluding archive evidence.
 
-Do not treat those counts as verified unless the canonicalization report records successful validation.
-
+The runtime source and tests are repository-controlled files outside that canonical Markdown count.

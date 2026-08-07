@@ -1,6 +1,6 @@
 # AMO OS — SKILL REGISTRY
 
-Version: 0.2  
+Version: 0.3  
 Status: Canonical Active Draft  
 Registry Date: 2026-08-07  
 Owner: Amo
@@ -29,8 +29,8 @@ Permitted lifecycle statuses:
 - Detailed Skills: 16.
 - Registry-only candidate Skills: 16.
 - Total registered Skill identities: 32.
-- Every Skill lifecycle status: `Designing`.
-- Implemented Skills: 0.
+- Designing Skills: 31.
+- Implemented Skills: 1 — `SKL-OPS-001`.
 - Experimental Skills: 0.
 - Active Skills: 0.
 - `shared-localization` is not registered and has no ID.
@@ -47,7 +47,7 @@ Permitted lifecycle statuses:
 | `SKL-AUDIT-006` | audit-financial-logic | Designing | Detailed | `10-skills/audit-financial-logic/SKILL_SPEC.md` |
 | `SKL-AUDIT-007` | verify-incident-closure | Designing | Detailed | `10-skills/verify-incident-closure/SKILL_SPEC.md` |
 | `SKL-AUDIT-008` | verify-human-override | Designing | Detailed | `10-skills/verify-human-override/SKILL_SPEC.md` |
-| `SKL-OPS-001` | prepare-session-start-brief | Designing | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
+| `SKL-OPS-001` | prepare-session-start-brief | Implemented | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
 | `SKL-OPS-002` | manage-task-lifecycle | Designing | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
 | `SKL-OPS-005` | prepare-project-handoff | Designing | Detailed | `10-skills/prepare-project-handoff/SKILL_SPEC.md` |
 | `SKL-OPS-006` | session-end-handoff | Designing | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
@@ -134,4 +134,3 @@ Expected uniqueness result:
 ## 10. Change Rule
 
 Identity, trigger, authority, status, specification path, tool access, data access, or failure behavior changes require evidence, controlled change, and applicable approval.
-

@@ -1,6 +1,6 @@
 # AMO OS — PREPARE SESSION START BRIEF SKILL SPECIFICATION
 
-Version: 0.1  
+Version: 0.2  
 Skill ID: SKL-OPS-001  
 Owner: Amo  
 Maintainer: Chief Executive Agent, after approval  
@@ -10,10 +10,10 @@ Criticality: Tier 1 — Delivery Critical
 Supported Scope: Amo OS organization and approved projects  
 Primary Language: English  
 Specification Status: Active Draft  
-Proposed Registry Status: Designing  
+Registry Status: Implemented  
 Initial Use Mode: Manual and Recommendation-Only  
-Last Updated: 2026-08-05  
-Next Review: Before controlled testing  
+Last Updated: 2026-08-07  
+Next Review: After Owner review and before Phase 5B  
 Authoritative File: `10-skills/prepare-session-start-brief/SKILL_SPEC.md`
 
 # 1. Purpose
@@ -67,21 +67,23 @@ The final principle is:
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-07:
 
-- this Skill is not technically implemented;
+- this Skill is technically implemented in the minimum local Python runtime;
+- invocation is manual and restricted through an explicit implementation map;
+- successful real invocations and structured run records exist;
+- 22 deterministic unit and safety tests pass;
+- no external dependency or network call is required;
 - no automation is active;
-- no runtime has been selected;
 - no scheduled delivery exists;
-- no tool permissions have been approved;
 - no persistent memory exists;
-- no test cases have been executed;
-- no usage or performance data exist;
+- no Agent implementation or execution exists;
+- pilot usage and performance data do not yet exist;
 - the Skill must not be described as Active.
 
 Current truthful status:
 
-> Designing — Specification Draft.
+> Implemented — Local / Manual / Restricted; not Active.
 
 ---
 
@@ -95,7 +97,7 @@ SKILL ID:
 SKL-OPS-001
 
 SPECIFICATION VERSION:
-0.1
+0.2
 
 SKILL TYPE:
 Operational Coordination Skill
@@ -113,7 +115,7 @@ PRIMARY REVIEWER:
 Internal Systems Auditor
 
 CURRENT STATUS:
-Designing
+Implemented
 
 INITIAL USE MODE:
 Manual and Recommendation-Only
@@ -1227,7 +1229,13 @@ A session brief may be preserved as a file or record when useful.
 
 # 53. Tool Requirements
 
-No tools are currently approved.
+Phase 5A approves only:
+
+- Python 3 standard-library execution;
+- read-only access to live canonical Foundation files;
+- local generated output under ignored `.amo-os/runs/`.
+
+No external provider or network tool is approved.
 
 Possible future read-only tools:
 
@@ -1614,6 +1622,7 @@ A Change ID is required for material changes to:
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 2026-08-05 | Initial complete Skill specification | Active Draft |
+| 0.2 | 2026-08-07 | Added Phase 5A local implementation, deterministic tests, manual run evidence, and restricted status | Implemented |
 
 ---
 
@@ -1868,7 +1877,7 @@ ID:
 SKL-OPS-001
 
 STATUS:
-Designing
+Implemented — Local / Manual / Restricted
 
 PURPOSE:
 Turn current state into one focused and actionable session brief.
@@ -1895,7 +1904,7 @@ PRIMARY METRIC:
 Correct actionable primary task rate.
 
 NEXT STEP:
-Create controlled test data and run the first manual briefs.
+Owner review of Phase 5A evidence before any Phase 5B implementation.
 ```
 
 ---
