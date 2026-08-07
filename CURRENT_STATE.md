@@ -42,7 +42,7 @@ Verified as of 2026-08-07:
 
 Historical duplicates and superseded sources remain protected under `archive/`.
 
-The Phase 3B result and cutover evidence are recorded in `archive/CANONICALIZATION_REPORT.md`. Phase 4A freeze evidence is recorded in `archive/FOUNDATION_FREEZE_AUDIT.md`.
+The Phase 3B result and cutover evidence are recorded in `archive/CANONICALIZATION_REPORT.md`. Phase 4A freeze evidence is recorded in `archive/FOUNDATION_FREEZE_AUDIT.md`. Phase 4B Git and remote-recovery evidence is recorded in `archive/GIT_FOUNDATION_AUDIT.md`.
 
 The verified canonicalization snapshot is evidence for this file migration only. It is not proof that project repositories, databases, provider data, or general organizational backups are complete or restorable.
 

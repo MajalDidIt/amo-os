@@ -194,6 +194,7 @@ Deferred zero-byte:
 
 - `archive/CANONICALIZATION_REPORT.md` — Phase 3B evidence;
 - `archive/FOUNDATION_FREEZE_AUDIT.md` — Phase 4A evidence;
+- `archive/GIT_FOUNDATION_AUDIT.md` — Phase 4B Git, remote, and clean-clone evidence;
 - `archive/exact-duplicates/` — 30 exact-duplicate source documents and `SOURCE_HASHES.sha256`;
 - `archive/superseded/` — 9 superseded source documents and `SOURCE_HASHES.sha256`.
 

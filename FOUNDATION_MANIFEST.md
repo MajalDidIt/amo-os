@@ -127,6 +127,7 @@ There are no optional live documents in this freeze set.
 |---|---|---|
 | `archive/CANONICALIZATION_REPORT.md` | Present | Phase 3B historical evidence |
 | `archive/FOUNDATION_FREEZE_AUDIT.md` | Present | Phase 4A freeze evidence |
+| `archive/GIT_FOUNDATION_AUDIT.md` | Present | Phase 4B Git, remote, and clean-clone evidence |
 | `archive/exact-duplicates/` | Present — 30 source documents plus hash manifest | Protected duplicate history |
 | `archive/superseded/` | Present — 9 source documents plus hash manifest | Protected superseded history |
 
