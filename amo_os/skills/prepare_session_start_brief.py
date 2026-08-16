@@ -271,7 +271,7 @@ def prepare_session_start_brief(
     else:
         primary_task = f"Owner review — {milestone}"
         exact_next_action = (
-            "Review the current Phase 5A evidence and explicitly approve, "
+            f"Review the evidence for the current phase ({phase}) and explicitly approve, "
             f"decline, or revise the recorded next milestone: {milestone}"
         )
         objective = milestone
@@ -319,7 +319,7 @@ def prepare_session_start_brief(
         "",
         "Why This Matters Now:",
         (
-            "The verified Foundation now has a restricted local execution layer, "
+            "The verified Foundation now has a restricted local session lifecycle, "
             "but any next lifecycle expansion still requires evidence and Owner review."
         ),
         "",
@@ -356,7 +356,7 @@ def prepare_session_start_brief(
         f"- Review whether to authorize: {milestone}",
         "",
         "Evidence to Preserve:",
-        "- Phase 5A unit-test output and real CLI results.",
+        "- Current-phase unit-test output and real CLI results.",
         "- The generated run record and feature-branch commit.",
         "",
         "Current Operating Restrictions:",

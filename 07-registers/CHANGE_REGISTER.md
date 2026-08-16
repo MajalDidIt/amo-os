@@ -1,11 +1,11 @@
 # AMO OS — CHANGE REGISTER
 
-Version: 0.1  
+Version: 0.2
 Owner: Amo  
 Authority: Central Organizational Change Record  
 Primary Language: English  
 Status: Active Draft  
-Last Updated: 2026-08-04
+Last Updated: 2026-08-07
 
 ## 1. Purpose
 
@@ -2132,7 +2132,7 @@ P2.
 
 ### Status
 
-Completed on feature branch; awaiting Owner review.
+Completed and merged into `main`.
 
 ### Requested By
 
@@ -2189,7 +2189,7 @@ Python 3.9 or later. No external Python dependencies.
 
 ### Reversibility
 
-Easy to reverse on the unmerged feature branch. `main` and `foundation-v0.1` remain unchanged.
+Easy to reverse through normal Git history. `foundation-v0.1` remains unchanged.
 
 ### Approval
 
@@ -2218,13 +2218,129 @@ Minimum local runtime implemented; one Skill implemented; all Agents remain Desi
 - manual organization-level brief only;
 - no pilot performance evidence yet;
 - older Foundation tasks and SEV-3 records may require separate reconciliation;
-- no merge into `main`;
+- Phase 5A is merged into local and remote `main`;
 - no business-project recovery;
-- Owner review is required before Phase 5B.
+- Phase 5B remains isolated on its own feature branch.
 
 ### Completion Condition
 
 Code, tests, real commands, run evidence, status updates, and feature-branch push all pass without moving `foundation-v0.1` or modifying `main`.
+
+---
+
+## CHG-RUNTIME-2026-002 — Add Basic Manual Session Lifecycle
+
+### Category
+
+Technical, Skill, and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Priority
+
+P2.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Requested By
+
+Amo through the approved Phase 5B task.
+
+### Change Owner
+
+Amo.
+
+### Current State
+
+Phase 5A provided one manually invoked start-brief Skill but no explicit
+session identity, linked end handoff, or start-to-end lifecycle evidence.
+
+### Proposed State
+
+The existing standard-library runtime links a generated session ID to one
+start-brief run and one session-end-handoff run, accepts explicit non-secret
+session context, and preserves ignored evidence without changing canonical
+Foundation files.
+
+### Reason
+
+Allow a later human session to understand the work context, material changes,
+incomplete work, evidence, blockers, exact stopping point, and one exact next
+action without adding persistent AI memory or automation.
+
+### Branch
+
+`feat/session-end-handoff`.
+
+### Files
+
+- runtime: `amo_os/session.py`, `amo_os/runtime.py`, `amo_os/cli.py`;
+- Skill implementation: `amo_os/skills/session_end_handoff.py`;
+- tests: `tests/test_session_end_handoff.py` and existing fixture/test updates;
+- usage and authority: `README.md`, `AGENTS.md`, `CURRENT_STATE.md`,
+  `FOUNDATION_MANIFEST.md`, and `FOUNDATION_V1_INVENTORY.md`;
+- records: `07-registers/SKILL_REGISTRY.md` and
+  `07-registers/CHANGE_REGISTER.md`;
+- implementation truth: `10-skills/session-end-handoff/SKILL_SPEC.md`.
+
+### Dependencies
+
+Python 3.9 or later. No external Python dependencies.
+
+### Testing
+
+- deterministic tests at lifecycle acceptance: 29 passed;
+- `python3 -m amo_os doctor`: Passed;
+- unknown Skill refusal: Passed;
+- unmapped Designing Skill refusal: Passed;
+- canonical-file immutability: Passed;
+- archive authority rejection: Passed;
+- privacy/secret context rejection: Passed.
+
+### Lifecycle Validation
+
+- accepted Session ID:
+  `SESSION-20260807T191729Z-8ee3935d`;
+- accepted start run:
+  `RUN-SKL-OPS-001-20260807T191729Z-8ee3935d`;
+- accepted end run:
+  `RUN-SKL-OPS-006-20260807T191739Z-ab338e44`;
+- handoff status: `Ready`;
+- output hash:
+  `054fb6fa831174710ef2b009c7c227ae65e97ce88cd0d38083aee10b2a5fa2a6`.
+
+### Source-of-Truth Updates
+
+Only Phase 5B runtime truth, the relevant Skill status/specification, current
+state, Manifest/Inventory description, usage guidance, and this Change record.
+No business-project state or older backlog record was reconciled.
+
+### Result
+
+Basic session lifecycle implemented for manual local use. Two Skills are
+Implemented in `Local / Manual / Restricted` mode. All 17 Agents remain
+Designing, the other 30 registered Skills remain Designing, and no Skill is
+Active.
+
+### Limitations
+
+- manual invocation and explicit context only;
+- generated handoffs are evidence, not canonical truth;
+- no automatic authoritative source updates;
+- no Agent execution, scheduling, background work, network, provider,
+  database, financial action, or persistent AI memory;
+- Phase 5B is not merged into `main`;
+- Owner review is required before Phase 5C.
+
+### Completion Condition
+
+Implementation, deterministic tests, doctor, a real Ready start-to-end
+lifecycle, canonical status updates, integrity review, feature-branch commit,
+and push all pass while `foundation-v0.1` remains unchanged.
 
 ---
 

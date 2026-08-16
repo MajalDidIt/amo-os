@@ -45,14 +45,18 @@ Business recovery:
 
 | Skill ID | Name | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|
-| `SKL-OPS-001` | prepare-session-start-brief | Designing | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
+| `SKL-OPS-001` | prepare-session-start-brief | Implemented | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
 | `SKL-OPS-002` | manage-task-lifecycle | Designing | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
+| `SKL-OPS-006` | session-end-handoff | Implemented | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
 """,
     "10-skills/prepare-session-start-brief/SKILL_SPEC.md": (
         "# PREPARE SESSION START BRIEF\n\nSkill ID: SKL-OPS-001\n"
     ),
     "10-skills/manage-task-lifecycle/SKILL_SPEC.md": (
         "# MANAGE TASK LIFECYCLE\n\nSkill ID: SKL-OPS-002\n"
+    ),
+    "10-skills/session-end-handoff/SKILL_SPEC.md": (
+        "# SESSION END HANDOFF\n\nSkill ID: SKL-OPS-006\n"
     ),
     "07-registers/TASK_REGISTER.md": """# TASK REGISTER
 

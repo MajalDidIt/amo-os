@@ -19,6 +19,7 @@ FIXED_TIME = datetime(2026, 8, 7, 12, 0, tzinfo=timezone.utc)
 def successful_skill(
     foundation: Foundation,
     now: datetime,
+    session,
 ) -> SkillOutput:
     foundation.read_markdown("current-state")
     return SkillOutput("SESSION START BRIEF\n\nExact Next Action: Review.\n", ["CURRENT_STATE.md"])
@@ -27,6 +28,7 @@ def successful_skill(
 def failing_skill(
     foundation: Foundation,
     now: datetime,
+    session,
 ) -> SkillOutput:
     raise RuntimeError("synthetic implementation failure")
 
@@ -42,6 +44,7 @@ class RuntimeTests(unittest.TestCase):
             Foundation(root),
             implementations=implementations,
             runs_root=runs_root,
+            sessions_root=runs_root.parent / "sessions",
             clock=lambda: FIXED_TIME,
             id_factory=lambda: "fixed001",
         )
@@ -61,7 +64,7 @@ class RuntimeTests(unittest.TestCase):
 
             self.assertTrue(record["success"])
             self.assertEqual(record["skill_id"], "SKL-OPS-001")
-            self.assertEqual(record["skill_status_at_invocation"], "Designing")
+            self.assertEqual(record["skill_status_at_invocation"], "Implemented")
             self.assertEqual(record["input_source_paths"], ["CURRENT_STATE.md"])
             self.assertEqual(record["external_connections"], "None")
             self.assertTrue(result.output_path.is_file())

@@ -69,7 +69,7 @@ class SessionStartBriefTests(unittest.TestCase):
             text = prepare_session_start_brief(foundation, NOW).text
 
             self.assertIn(
-                "Review the current Phase 5A evidence and explicitly approve",
+                "Review the evidence for the current phase",
                 text,
             )
             self.assertIn("Phase 5B — Implement session-end-handoff", text)

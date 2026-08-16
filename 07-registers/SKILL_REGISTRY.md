@@ -1,6 +1,6 @@
 # AMO OS — SKILL REGISTRY
 
-Version: 0.3  
+Version: 0.4
 Status: Canonical Active Draft  
 Registry Date: 2026-08-07  
 Owner: Amo
@@ -29,11 +29,18 @@ Permitted lifecycle statuses:
 - Detailed Skills: 16.
 - Registry-only candidate Skills: 16.
 - Total registered Skill identities: 32.
-- Designing Skills: 31.
-- Implemented Skills: 1 — `SKL-OPS-001`.
+- Designing Skills: 30.
+- Implemented Skills: 2 — `SKL-OPS-001` and `SKL-OPS-006`.
 - Experimental Skills: 0.
 - Active Skills: 0.
 - `shared-localization` is not registered and has no ID.
+
+Implemented execution modes are recorded separately from lifecycle status:
+
+| Skill | Skill ID | Lifecycle status | Execution mode |
+|---|---|---|---|
+| prepare-session-start-brief | `SKL-OPS-001` | Implemented | Local / Manual / Restricted |
+| session-end-handoff | `SKL-OPS-006` | Implemented | Local / Manual / Restricted |
 
 ## 4. Detailed Skills
 
@@ -50,7 +57,7 @@ Permitted lifecycle statuses:
 | `SKL-OPS-001` | prepare-session-start-brief | Implemented | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
 | `SKL-OPS-002` | manage-task-lifecycle | Designing | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
 | `SKL-OPS-005` | prepare-project-handoff | Designing | Detailed | `10-skills/prepare-project-handoff/SKILL_SPEC.md` |
-| `SKL-OPS-006` | session-end-handoff | Designing | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
+| `SKL-OPS-006` | session-end-handoff | Implemented | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
 | `SKL-DEV-001` | prepare-codex-task | Designing | Detailed | `10-skills/prepare-codex-task/SKILL_SPEC.md` |
 | `SKL-GOV-001` | promote-chat-decisions-to-source-of-truth | Designing | Detailed | `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` |
 | `SKL-REC-001` | verify-backup-package | Designing | Detailed | `10-skills/verify-backup-package/SKILL_SPEC.md` |

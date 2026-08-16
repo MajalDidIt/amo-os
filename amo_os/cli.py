@@ -32,7 +32,7 @@ def doctor(foundation: Foundation) -> DoctorResult:
         "Active Projects": "FAIL",
         "Agent Registry": "FAIL",
         "Skill Registry": "FAIL",
-        "Implemented Skill Specification": "FAIL",
+        "Implemented Skill Specifications": "FAIL",
         "Canonical Path Boundary": "FAIL",
     }
 
@@ -63,9 +63,17 @@ def doctor(foundation: Foundation) -> DoctorResult:
 
     try:
         registries = RegistryReader(foundation)
-        implemented = registries.skill("prepare-session-start-brief")
-        registries.validate_specification(implemented)
-        checks["Implemented Skill Specification"] = "OK"
+        for skill_name in IMPLEMENTATIONS:
+            implemented = registries.skill(skill_name)
+            if implemented.status != "Implemented":
+                errors.append(
+                    f"Mapped Skill is not Implemented in the Registry: {skill_name}"
+                )
+            registries.validate_specification(implemented)
+        if not errors:
+            checks["Implemented Skill Specifications"] = (
+                f"OK ({len(IMPLEMENTATIONS)})"
+            )
     except (FoundationError, RegistryError) as exc:
         errors.append(str(exc))
 
@@ -110,6 +118,14 @@ def _parser() -> argparse.ArgumentParser:
     subparsers.add_parser("doctor", help="Validate local Foundation health")
     skill = subparsers.add_parser("skill", help="Invoke one mapped Skill manually")
     skill.add_argument("skill_name", help="Registered Skill name")
+    skill.add_argument(
+        "--context-file",
+        type=Path,
+        help=(
+            "Optional explicit JSON work context for session-end-handoff; "
+            "copied into ignored generated session evidence"
+        ),
+    )
     return parser
 
 
@@ -130,7 +146,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         runtime = Runtime(foundation)
         try:
-            result = runtime.run_skill(args.skill_name)
+            result = runtime.run_skill(
+                args.skill_name,
+                context_file=args.context_file,
+            )
         except SkillRunFailed as exc:
             print(f"Skill: {args.skill_name}")
             print("Result: FAIL")
@@ -143,6 +162,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         print(result.output, end="")
         print(f"\nRun ID: {result.run_id}")
+        if result.session_id:
+            print(f"Session ID: {result.session_id}")
+        if result.related_start_brief_run_id:
+            print(
+                "Related start-brief run: "
+                f"{result.related_start_brief_run_id}"
+            )
         print(f"Run record: {result.record_path}")
         print(f"Output SHA-256: {result.output_sha256}")
         print("Result: PASS")

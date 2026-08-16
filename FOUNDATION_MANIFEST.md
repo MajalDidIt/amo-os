@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION MANIFEST
 
-Version: 0.5  
+Version: 0.6
 Status: Canonical Active Draft  
 Freeze Date: 2026-08-07  
 Owner: Amo
@@ -84,7 +84,7 @@ There are no optional live documents in this freeze set.
 | `07-registers/LESSONS_LEARNED.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/QUALITY_INCIDENT_LOG.md` | Register | Deferred | Present | Deferred Placeholder | N/A |
 | `07-registers/RISK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
-| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; all Designing |
+| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; 2 Implemented; 30 Designing |
 | `07-registers/TASK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/TOOL_AND_SUBSCRIPTION_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/AGENT_SPEC_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
@@ -109,7 +109,7 @@ There are no optional live documents in this freeze set.
 | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Implemented — Local / Manual / Restricted |
 | `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/recover-and-verify-repository/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
-| `10-skills/session-end-handoff/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
+| `10-skills/session-end-handoff/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Implemented — Local / Manual / Restricted |
 | `10-skills/shared-localization/SKILL_SPEC.md` | Skill specification | Deferred | Present | Deferred Placeholder | Not registered; not implemented |
 | `10-skills/verify-backup-package/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/verify-human-override/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
@@ -157,15 +157,16 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Remote `main` push | Verified |
 | Git clean-clone recovery verification | Passed |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
-| Minimum local runtime | Implemented on `feat/minimum-amo-runtime` |
+| Minimum local runtime | Implemented; Phase 5A merged into `main` |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skill | `prepare-session-start-brief` (`SKL-OPS-001`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`) |
+| Basic session lifecycle | Implemented for manual local use on `feat/session-end-handoff` |
 | Chief Executive Agent runtime | Not Implemented |
 | Internal Systems Auditor runtime | Not Implemented |
 | External connections | None |
-| Automation | None Active |
-| Persistent runtime memory | None Active |
+| Automation | None |
+| Persistent runtime memory | None |
 
 ## 7. Validation Rule
 
@@ -178,8 +179,8 @@ The Phase 4A freeze passes only when:
 - 17 Agent IDs and 32 Skill IDs are unique;
 - every detailed specification path resolves;
 - all 17 Agents remain Designing;
-- `prepare-session-start-brief` is Implemented, the other 31 registered Skills remain Designing, and no Skill is Active;
+- `prepare-session-start-brief` and `session-end-handoff` are Implemented, the other 30 registered Skills remain Designing, and no Skill is Active;
 - references, provenance, privacy, and high-confidence secret scans pass;
 - the Manifest and Inventory match the filesystem;
-- local `main`, remote `main`, the final clean clone, and `foundation-v0.1` resolve to the same final verified state;
+- `foundation-v0.1` remains fixed at the verified documentation Foundation while local and remote `main` may advance only through approved runtime changes;
 - both recovery copies remain unchanged.

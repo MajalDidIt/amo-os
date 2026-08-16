@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION V1 INVENTORY
 
-Version: 0.5  
+Version: 0.6
 Status: Canonical Active Draft  
 Inventory Date: 2026-08-07  
 Owner: Amo
@@ -178,7 +178,7 @@ Populated:
 - `10-skills/prepare-session-start-brief/SKILL_SPEC.md` — `SKL-OPS-001` — Implemented; Local / Manual / Restricted
 - `10-skills/manage-task-lifecycle/SKILL_SPEC.md` — `SKL-OPS-002` — Designing
 - `10-skills/prepare-project-handoff/SKILL_SPEC.md` — `SKL-OPS-005` — Designing
-- `10-skills/session-end-handoff/SKILL_SPEC.md` — `SKL-OPS-006` — Designing
+- `10-skills/session-end-handoff/SKILL_SPEC.md` — `SKL-OPS-006` — Implemented; Local / Manual / Restricted
 - `10-skills/prepare-codex-task/SKILL_SPEC.md` — `SKL-DEV-001` — Designing
 - `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` — `SKL-GOV-001` — Designing
 - `10-skills/verify-backup-package/SKILL_SPEC.md` — `SKL-REC-001` — Designing
@@ -213,19 +213,20 @@ Verified repository controls:
 
 Verified minimum runtime controls:
 
-- minimum local runtime — `Implemented` on `feat/minimum-amo-runtime`;
+- minimum local runtime — `Implemented`; Phase 5A merged into `main`;
 - runtime mode — `Local / Manual / Restricted`;
-- implemented Skill — `prepare-session-start-brief` (`SKL-OPS-001`);
-- explicit implementation mapping — one Skill only;
+- implemented Skills — `prepare-session-start-brief` (`SKL-OPS-001`) and `session-end-handoff` (`SKL-OPS-006`);
+- explicit implementation mapping — two Skills only;
+- basic session lifecycle — implemented for manual local use on `feat/session-end-handoff`;
 - external connections — `None`;
-- generated evidence — ignored `.amo-os/runs/`, not canonical authority.
+- generated evidence — ignored `.amo-os/runs/` and `.amo-os/sessions/`, not canonical authority.
 
 The following capabilities remain unimplemented:
 
 - Chief Executive Agent runtime — `Not Implemented`;
 - Internal Systems Auditor runtime — `Not Implemented`;
-- automation — `None Active`;
-- persistent runtime memory — `None Active`.
+- automation — `None`;
+- persistent runtime memory — `None`.
 
 Specifications, Registries, templates, and root `AGENTS.md` do not constitute runtime implementation for any other capability.
 

@@ -1,13 +1,15 @@
 # AMO OS — SESSION END HANDOFF SKILL
 
-Version: 0.1  
+Version: 0.2
 Skill ID: SKL-OPS-006  
 Owner: Amo  
 Maintainer: Chief Executive Agent, after approval  
 Reviewer: Amo or assigned project owner  
 Status: Active Draft  
+Registry Status: Implemented
+Execution Mode: Local / Manual / Restricted
 Initial Mode: Manual, Read-Only, Draft-Only  
-Last Updated: 2026-08-05  
+Last Updated: 2026-08-07
 Authoritative File: `10-skills/session-end-handoff/SKILL_SPEC.md`
 
 # 1. Purpose
@@ -37,17 +39,21 @@ It is designed for session continuity, not full project transfer.
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-07:
 
-- this Skill is not implemented;
-- no project or repository tools are connected;
-- no automatic session summary exists;
-- no handoff storage workflow is active;
-- no tests have been executed.
+- this Skill is implemented in the existing standard-library local runtime;
+- invocation is explicit and manual through the existing Skill runner;
+- a generated session ID links the start-brief run to the end-handoff run;
+- explicit work context and generated evidence stay under ignored `.amo-os/`;
+- canonical Foundation sources remain read-only during execution;
+- deterministic lifecycle, truthfulness, authority, and safety tests pass;
+- a real local start-to-end lifecycle produced a Ready handoff;
+- no Agent, network, provider, database, automation, financial action, or
+  persistent AI memory is connected.
 
 Current status:
 
-> Designing — Specification Draft.
+> Implemented — Local / Manual / Restricted; not Active.
 
 ---
 
@@ -73,10 +79,13 @@ REVIEWER:
 Amo or assigned project owner
 
 STATUS:
-Designing
+Implemented
 
-INITIAL MODE:
-Manual, Read-Only, and Draft-Only
+EXECUTION MODE:
+Local / Manual / Restricted
+
+AUTHORITY MODE:
+Read-Only and Draft-Only
 ```
 
 ---
@@ -730,7 +739,10 @@ ID:
 SKL-OPS-006
 
 STATUS:
-Designing
+Implemented
+
+MODE:
+Local / Manual / Restricted
 
 PURPOSE:
 Record the exact end state of a work session and define one reliable next action.
@@ -748,11 +760,30 @@ PRIMARY RULE:
 The next session must not need to reconstruct what happened.
 
 NEXT STEP:
-Use it during Amo OS Foundation packaging.
+Owner review before any Phase 5C implementation.
 ```
 
 ---
 
-# 37. Final Rule
+# 37. Phase 5B Implementation Evidence
+
+- Branch: `feat/session-end-handoff`.
+- Explicit runtime mapping: `session-end-handoff` only.
+- Generated session evidence: `.amo-os/sessions/`.
+- Generated run evidence: `.amo-os/runs/`.
+- Deterministic tests at transition: 29 passed.
+- Accepted start run: `RUN-SKL-OPS-001-20260807T191729Z-8ee3935d`.
+- Accepted end run: `RUN-SKL-OPS-006-20260807T191739Z-ab338e44`.
+- Accepted handoff status: `Ready`.
+- External connections: None.
+- Automation: None.
+- Persistent runtime memory: None.
+
+This evidence proves manual local execution only. It does not activate the
+Skill, start the ten-session pilot automatically, or authorize another Skill.
+
+---
+
+# 38. Final Rule
 
 > Record only what changed, state exactly where the work stopped, preserve every important limitation, and leave one next action that another approved session can begin without guessing.

@@ -1,6 +1,6 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.5  
+Version: 0.6
 Status: Canonical Active Draft  
 State Date: 2026-08-07  
 Owner: Amo
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 5A Minimum Local Runtime — Implemented on Feature Branch
+> Phase 5B Basic Session Lifecycle — Implemented on Feature Branch
 
 Exact next milestone:
 
-> Phase 5B — Implement `session-end-handoff` and validate the basic session lifecycle, only after successful Owner review.
+> Phase 5C — Implement `manage-task-lifecycle` and introduce controlled task-state transitions, only after successful Owner review.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -100,7 +100,8 @@ Sixteen detailed Skill specifications exist.
 Current lifecycle status:
 
 - `prepare-session-start-brief` (`SKL-OPS-001`): `Implemented`;
-- the other 15 detailed Skills: `Designing`;
+- `session-end-handoff` (`SKL-OPS-006`): `Implemented`;
+- the other 14 detailed Skills: `Designing`;
 - all 16 Registry-only Skill candidates: `Designing`.
 
 Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
@@ -109,12 +110,12 @@ Registry-only Skill candidates are `Designing` with the separate condition `Spec
 
 Detailed and Registry Skill definitions exist.
 
-- Implemented Skills: 1 — `prepare-session-start-brief`
+- Implemented Skills: 2 — `prepare-session-start-brief` and `session-end-handoff`
 - Experimental Skills: 0
 - Active Skills: 0
-- Designing Skills: 31
+- Designing Skills: 30
 
-Successful manual invocation evidence proves only that the restricted local implementation works against the current Foundation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
+Successful manual lifecycle evidence proves only that the two restricted local implementations work against the current Foundation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
 
 ## 8. Repository State
 
@@ -126,7 +127,8 @@ Successful manual invocation evidence proves only that the restricted local impl
 | Remote `main` push | Verified |
 | Git clean-clone recovery verification | Passed |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
-| Phase 5A development branch | `feat/minimum-amo-runtime` — not merged into `main` |
+| Phase 5A runtime | Merged into local and remote `main` at `deb750b78c6f7e39214df6bf5339de2ea4810b3e` |
+| Phase 5B development branch | `feat/session-end-handoff` — not merged into `main` |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -137,14 +139,17 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Minimum local runtime | Implemented |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skill | `prepare-session-start-brief` (`SKL-OPS-001`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`) |
+| Basic session lifecycle | Implemented for manual local use |
+| Active Skills | None |
+| Agents implemented | None |
 | Chief Executive Agent runtime | Not Implemented |
 | Internal Systems Auditor runtime | Not Implemented |
 | External connections | None |
-| Automation | None Active |
-| Persistent runtime memory | None Active |
+| Automation | None |
+| Persistent runtime memory | None |
 
-The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
+The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/` and `.amo-os/sessions/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
 ## 10. Project Recovery
 
@@ -241,8 +246,8 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
 2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Review the Phase 5A feature branch, test evidence, and manual run output.
-4. Begin Phase 5B only after a successful Owner review and separate approval.
+3. Review the Phase 5B feature branch, test evidence, and linked start/end run output.
+4. Begin Phase 5C only after a successful Owner review and separate approval.
 5. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
@@ -256,8 +261,8 @@ High confidence:
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
 - all 17 Agents remain Designing;
-- `prepare-session-start-brief` is Implemented in local/manual/restricted mode;
-- the other 31 registered Skills remain Designing and no Skill is Active.
+- `prepare-session-start-brief` and `session-end-handoff` are Implemented in local/manual/restricted mode;
+- the other 30 registered Skills remain Designing and no Skill is Active.
 
 Unverified:
 

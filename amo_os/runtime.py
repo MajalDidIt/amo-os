@@ -10,13 +10,30 @@ import uuid
 
 from .foundation import Foundation
 from .registry import RegistryError, RegistryReader
-from .skills import SkillOutput, prepare_session_start_brief
+from .session import SessionContext, SessionError, SessionStore
+from .skills import (
+    SkillOutput,
+    prepare_session_start_brief,
+    session_end_handoff,
+)
 
 
-SkillImplementation = Callable[[Foundation, Optional[datetime]], SkillOutput]
+SkillImplementation = Callable[
+    [Foundation, Optional[datetime], Optional[SessionContext]],
+    SkillOutput,
+]
+
+
+def _prepare_session_start(
+    foundation: Foundation,
+    now: Optional[datetime],
+    session: Optional[SessionContext],
+) -> SkillOutput:
+    return prepare_session_start_brief(foundation, now)
 
 IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
-    "prepare-session-start-brief": prepare_session_start_brief,
+    "prepare-session-start-brief": _prepare_session_start,
+    "session-end-handoff": session_end_handoff,
 }
 
 
@@ -37,6 +54,8 @@ class SkillRunResult:
     output_path: Path
     record_path: Path
     output_sha256: str
+    session_id: Optional[str]
+    related_start_brief_run_id: Optional[str]
 
 
 def _utc_now() -> datetime:
@@ -51,6 +70,7 @@ class Runtime:
         foundation: Foundation,
         implementations: Optional[Dict[str, SkillImplementation]] = None,
         runs_root: Optional[Path] = None,
+        sessions_root: Optional[Path] = None,
         clock: Callable[[], datetime] = _utc_now,
         id_factory: Callable[[], str] = lambda: uuid.uuid4().hex[:8],
     ) -> None:
@@ -61,10 +81,15 @@ class Runtime:
         self.runs_root = Path(
             runs_root or (foundation.root / ".amo-os" / "runs")
         ).resolve()
+        self.session_store = SessionStore(foundation.root, sessions_root)
         self.clock = clock
         self.id_factory = id_factory
 
-    def run_skill(self, skill_name: str) -> SkillRunResult:
+    def run_skill(
+        self,
+        skill_name: str,
+        context_file: Optional[Path] = None,
+    ) -> SkillRunResult:
         """Run one explicitly mapped Skill and preserve a structured record."""
 
         timestamp = self.clock().astimezone(timezone.utc)
@@ -73,6 +98,7 @@ class Runtime:
         specification_path = "Unverified"
         input_sources = []
         error_summary = None
+        session_context: Optional[SessionContext] = None
 
         try:
             registry = RegistryReader(self.foundation)
@@ -83,6 +109,14 @@ class Runtime:
                 raise RegistryError(
                     f"Skill has no explicit implementation mapping: {entry.name}"
                 )
+            if context_file is not None and entry.name != "session-end-handoff":
+                raise SessionError(
+                    "--context-file is supported only for session-end-handoff."
+                )
+            if entry.name == "prepare-session-start-brief":
+                self.session_store.ensure_can_start()
+            elif entry.name == "session-end-handoff":
+                session_context = self.session_store.load_for_end(context_file)
         except Exception as exc:
             error_summary = str(exc)
             implementation = None
@@ -121,6 +155,22 @@ class Runtime:
             "error_summary": error_summary,
             "runtime_mode": "Local / Manual / Restricted",
             "external_connections": "None",
+            "session_id": (
+                session_context.session_id if session_context else None
+            ),
+            "related_start_brief_run_id": (
+                session_context.start_run_id if session_context else None
+            ),
+            "session_record_location": (
+                session_context.session_record_location
+                if session_context
+                else None
+            ),
+            "session_context_location": (
+                session_context.context_location
+                if session_context
+                else None
+            ),
         }
 
         if implementation is None:
@@ -131,12 +181,41 @@ class Runtime:
             raise SkillRunFailed(error_summary or "Skill execution refused.", record_path)
 
         try:
-            result = implementation(self.foundation, timestamp)
+            result = implementation(
+                self.foundation,
+                timestamp,
+                session_context,
+            )
             input_sources = list(result.input_sources)
             output_path.write_text(result.text, encoding="utf-8")
             output_hash = hashlib.sha256(
                 result.text.encode("utf-8")
             ).hexdigest()
+            if entry and entry.name == "prepare-session-start-brief":
+                session_context = self.session_store.start(
+                    timestamp=timestamp,
+                    timestamp_text=timestamp_text,
+                    start_run_id=run_id,
+                    start_run_record=record_path,
+                    start_output_path=output_path,
+                    start_output=result.text,
+                )
+            elif entry and entry.name == "session-end-handoff":
+                assert session_context is not None
+                handoff_status = (
+                    "Ready"
+                    if "Handoff Status: Ready" in result.text
+                    else "Draft"
+                )
+                self.session_store.record_end(
+                    context=session_context,
+                    timestamp_text=timestamp_text,
+                    end_run_id=run_id,
+                    end_run_record=record_path,
+                    output_path=output_path,
+                    output_sha256=output_hash,
+                    handoff_status=handoff_status,
+                )
             record.update(
                 {
                     "input_source_paths": input_sources,
@@ -148,6 +227,26 @@ class Runtime:
                     ),
                     "output_sha256": output_hash,
                     "error_summary": None,
+                    "session_id": (
+                        session_context.session_id
+                        if session_context
+                        else None
+                    ),
+                    "related_start_brief_run_id": (
+                        session_context.start_run_id
+                        if session_context
+                        else None
+                    ),
+                    "session_record_location": (
+                        session_context.session_record_location
+                        if session_context
+                        else None
+                    ),
+                    "session_context_location": (
+                        session_context.context_location
+                        if session_context
+                        else None
+                    ),
                 }
             )
             record_path.write_text(
@@ -160,6 +259,14 @@ class Runtime:
                 output_path=output_path,
                 record_path=record_path,
                 output_sha256=output_hash,
+                session_id=(
+                    session_context.session_id if session_context else None
+                ),
+                related_start_brief_run_id=(
+                    session_context.start_run_id
+                    if session_context
+                    else None
+                ),
             )
         except Exception as exc:
             record["input_source_paths"] = input_sources

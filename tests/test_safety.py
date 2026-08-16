@@ -44,10 +44,10 @@ class SafetyTests(unittest.TestCase):
                     elif isinstance(node.func, ast.Attribute):
                         self.assertNotIn(node.func.attr, BANNED_ATTRIBUTES)
 
-    def test_only_one_skill_and_no_agent_is_executable(self) -> None:
+    def test_only_two_skills_and_no_agent_are_executable(self) -> None:
         self.assertEqual(
             set(IMPLEMENTATIONS),
-            {"prepare-session-start-brief"},
+            {"prepare-session-start-brief", "session-end-handoff"},
         )
 
     def test_skill_run_does_not_modify_canonical_sources(self) -> None:

@@ -1,13 +1,13 @@
 # AMO OS FOUNDATION
 
-Version: 0.2  
+Version: 0.3
 Status: Canonical Active Draft  
 Canonicalization Date: 2026-08-07  
 Owner: Amo
 
 ## Purpose
 
-Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime now provides read-only Foundation health checks and one manually invoked Skill.
+Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime now provides read-only Foundation health checks and two manually invoked Skills supporting a basic session lifecycle.
 
 It is not a normal portfolio project and does not compete with Atlas, Morteza Carwash, Tarane Tattoo, or Alireza / Personal Platform in project priority rankings.
 
@@ -33,11 +33,11 @@ Read these root files first:
 - `08-templates/` — approved reusable templates.
 - `09-agents/` — detailed Agent specifications.
 - `10-skills/` — detailed Skill specifications and deferred capability placeholders.
-- `amo_os/` — minimum local Python runtime and the single explicit Skill implementation.
+- `amo_os/` — minimum local Python runtime and two explicit Skill implementations.
 - `tests/` — deterministic local runtime and safety tests.
 - `archive/` — protected canonicalization evidence and historical sources; not current authority.
 
-Generated runtime evidence is written under `.amo-os/runs/`. That directory is ignored by Git and is not canonical authority.
+Generated runtime evidence is written under `.amo-os/runs/` and `.amo-os/sessions/`. The `.amo-os/` tree is ignored by Git and is not canonical authority.
 
 ## Authority Rules
 
@@ -53,7 +53,7 @@ Generated runtime evidence is written under `.amo-os/runs/`. That directory is i
 
 All 17 Agents remain `Designing` and none is implemented or active.
 
-`prepare-session-start-brief` (`SKL-OPS-001`) is `Implemented` for local, manual, restricted invocation. The other 31 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
+`prepare-session-start-brief` (`SKL-OPS-001`) and `session-end-handoff` (`SKL-OPS-006`) are `Implemented` for local, manual, restricted invocation. The other 30 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
 
 ## Minimum Local Runtime
 
@@ -69,11 +69,30 @@ Health check:
 python3 -m amo_os doctor
 ```
 
-Manual Skill invocation:
+Start a manual session:
 
 ```bash
 python3 -m amo_os skill prepare-session-start-brief
 ```
+
+The start run creates an explicit local session ID and a generated context
+template under `.amo-os/sessions/`. Record only the current session's
+non-secret work context there, or provide an equivalent JSON file explicitly.
+
+End the current manual session:
+
+```bash
+python3 -m amo_os skill session-end-handoff
+```
+
+Optional controlled context input:
+
+```bash
+python3 -m amo_os skill session-end-handoff --context-file /path/to/context.json
+```
+
+The runtime copies validated context into ignored generated evidence. It does
+not automatically update `CURRENT_STATE.md` or any Register.
 
 Run deterministic tests:
 
@@ -81,7 +100,7 @@ Run deterministic tests:
 python3 -m unittest discover -s tests -v
 ```
 
-The runtime does not create Agents, network connections, databases, schedules, automation, financial actions, or persistent memory.
+The runtime does not create Agents, network connections, databases, schedules, automation, financial actions, or persistent AI memory.
 
 ## Privacy Boundary
 

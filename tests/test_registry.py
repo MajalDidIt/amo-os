@@ -19,7 +19,7 @@ class RegistryTests(unittest.TestCase):
 
             skill = registry.skill("prepare-session-start-brief")
             self.assertEqual(skill.identifier, "SKL-OPS-001")
-            self.assertEqual(skill.status, "Designing")
+            self.assertEqual(skill.status, "Implemented")
             self.assertEqual(
                 registry.validate_specification(skill),
                 "10-skills/prepare-session-start-brief/SKILL_SPEC.md",
@@ -51,10 +51,10 @@ class RegistryTests(unittest.TestCase):
                     registry.skill("prepare-session-start-brief")
                 )
 
-    def test_implementation_map_is_explicit_and_single_skill(self) -> None:
+    def test_implementation_map_is_explicit_and_limited_to_two_skills(self) -> None:
         self.assertEqual(
             list(IMPLEMENTATIONS),
-            ["prepare-session-start-brief"],
+            ["prepare-session-start-brief", "session-end-handoff"],
         )
 
 
