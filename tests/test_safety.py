@@ -35,9 +35,15 @@ class SafetyTests(unittest.TestCase):
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
-                        self.assertNotIn(alias.name.split(".")[0], BANNED_IMPORTS)
+                        if alias.name.split(".")[0] == "urllib":
+                            self.assertEqual(path.name, "local.py")
+                        else:
+                            self.assertNotIn(alias.name.split(".")[0], BANNED_IMPORTS)
                 elif isinstance(node, ast.ImportFrom) and node.module:
-                    self.assertNotIn(node.module.split(".")[0], BANNED_IMPORTS)
+                    if node.module.split(".")[0] == "urllib":
+                        self.assertEqual(path.name, "local.py")
+                    else:
+                        self.assertNotIn(node.module.split(".")[0], BANNED_IMPORTS)
                 elif isinstance(node, ast.Call):
                     if isinstance(node.func, ast.Name):
                         self.assertNotIn(node.func.id, BANNED_CALLS)
@@ -105,6 +111,16 @@ class SafetyTests(unittest.TestCase):
         source = "\n".join(path.read_text(encoding="utf-8") for path in agent_root.glob("*.py"))
         for forbidden in ("threading", "asyncio", "schedule", "multiprocessing", "subprocess"):
             self.assertNotIn(forbidden, source)
+
+    def test_llm_network_boundary_is_single_local_loopback_provider(self) -> None:
+        root = Path(__file__).resolve().parents[1] / "amo_os" / "llm"
+        local = (root / "providers" / "local.py").read_text(encoding="utf-8")
+        self.assertIn("127.0.0.1", local)
+        self.assertIn("localhost", local)
+        self.assertNotIn("https://", local)
+        for path in root.rglob("*.py"):
+            if path.name != "local.py":
+                self.assertNotIn("urllib", path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

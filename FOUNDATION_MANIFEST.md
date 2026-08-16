@@ -166,6 +166,7 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Controlled decision promotion | Implemented for manual proposal plus exact explicit apply on `feat/decision-promotion`; Decision Log plus narrow current-state/portfolio allowlist only |
 | Chief Executive Agent runtime | Implemented — Local / Manual / Restricted; explicit four-Skill coordinator only |
 | Internal Systems Auditor runtime | Implemented — Local / Manual / Read-Only / Restricted; independent, explicit one-Skill mapping, zero canonical-write authority |
+| LLM advisory layer | Implemented on `feat/restricted-llm-advisory` — provider-neutral, advisory-only, local loopback configuration only; no local model is connected |
 | External connections | None |
 | Automation | None |
 | Persistent runtime memory | None |

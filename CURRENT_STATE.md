@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 6D Restricted Runtime v0.1 Verification & Release Gate — Verified
+> Phase 7A Restricted LLM Advisory Integration — Implemented on feature branch; local model connection pending
 
 Exact next milestone:
 
-> Phase 7A — Restricted LLM Advisory Integration is the recommended next phase; it has not been started or authorized by this release gate.
+> Owner review of `feat/restricted-llm-advisory`; after review, Phase 7B — Select and connect the first approved local/open-source model is recommended but not authorized.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -89,7 +89,7 @@ Detailed and Registry Agent definitions exist.
 - Experimental Agents: 0
 - Active Agents: 0
 
-The Chief Executive Agent is a synchronous deterministic coordinator only. It routes only the four implemented Skills, runs read-only skills manually, prepares governed-write previews/proposals only, and has no LLM, external tools, schedule, background execution, persistent memory, Agent delegation, or direct canonical-write authority.
+The Chief Executive Agent is a synchronous deterministic coordinator. It routes only the four implemented Skills, runs read-only skills manually, and prepares governed-write previews/proposals only. Its provider-neutral advisory adapter may interpret an explicit request only when requested; deterministic controls validate every recommendation. No model has system authority, direct write authority, external tool access, schedule, background execution, persistent memory, Agent delegation, or direct canonical-write authority.
 
 ## 7. Skill State
 
@@ -164,7 +164,12 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Authority Control Gate | Passed — Local / Manual Runtime adversarial controls |
 | Human Override | Verified for synchronous local/manual execution |
 | Production Universal Kill Switch | Not Applicable / Not Yet Verified |
-| LLM | None |
+| LLM Advisory Layer | Implemented — provider-neutral; local model connection pending |
+| Provider Architecture | Replaceable / Provider-Neutral |
+| Model Authority | None |
+| Direct Model Writes | None |
+| Chief Model Assistance | Advisory only; deterministic validation required |
+| Cloud Model Connection | None |
 
 The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, `.amo-os/transactions/`, and `.amo-os/agents/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
@@ -263,7 +268,7 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, private `MajalDidIt/amo-os` remote, `main` history, `foundation-v0.1`, and the Restricted Runtime release tag.
 2. Retain the release audit and clean-clone evidence boundary; generated `.amo-os/` data remains noncanonical and local.
-3. Do not begin Phase 7A — Restricted LLM Advisory Integration without separate explicit authorization.
+3. Review `feat/restricted-llm-advisory`; do not merge it or begin Phase 7B without separate explicit authorization and an approved local model setup.
 4. Begin business-project recovery only under a separately approved recovery task.
 
 ## 17. Confidence

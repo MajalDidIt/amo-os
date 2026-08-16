@@ -43,9 +43,9 @@ class ChiefExecutiveTests(unittest.TestCase):
                 "Activate the Internal Systems Auditor",
                 "Perform a financial transfer",
                 "Edit CURRENT_STATE.md directly",
-                "Recover Atlas now",
             ):
                 self.assertEqual(agent.plan(self._request(objective=objective, operation="session-brief")).status, "REFUSED")
+            self.assertEqual(agent.plan(self._request(objective="Recover Atlas now", operation="session-brief")).status, "CAPABILITY NOT IMPLEMENTED")
             unavailable = agent.plan(self._request(operation="prepare-codex-task", objective="Prepare a Codex task."))
             self.assertEqual(unavailable.status, "CAPABILITY NOT IMPLEMENTED")
             apply = agent.plan(self._request(operation="task-transition", objective="Move a task.", task_id="TSK-OPS-2026-001", target_status="Scheduled", reason="Test only.", apply_requested=True))

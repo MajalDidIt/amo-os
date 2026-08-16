@@ -2816,6 +2816,48 @@ or verify business repositories, databases, providers, deployments, or backups.
 
 ---
 
+## CHG-RUNTIME-2026-009 — Restricted LLM Advisory Integration
+
+### Status
+
+Completed on `feat/restricted-llm-advisory`; awaiting Owner review. No model
+service is configured or connected.
+
+### Scope and Outcome
+
+A provider-neutral advisory layer was added outside the deterministic Agent and
+Skill maps. It supports one explicitly configured local loopback provider path
+only; remote providers and cloud fallback are rejected. The Chief can optionally
+request concise structured advisory interpretation, then deterministically
+validates action, Skill, implementation state, and existing approval boundaries
+before any route is selected.
+
+### Controls and Evidence
+
+The model receives minimized context only: the explicit request, implemented
+Skill catalog, project-name/status category, and authority summary. Secret-like
+input is filtered before provider invocation. Model output is strict JSON with
+no hidden reasoning record. Generated Agent evidence records advisory request,
+provider/model classification, context categories, schema result, recommended
+action and Skill, authority validation, final route, and failure category under
+ignored `.amo-os/` evidence.
+
+Unauthorized `APPLY`, activation, arbitrary write, financial, external,
+Designing/unknown capability, shell, contradictory, malformed, empty,
+low-confidence, unavailable, oversized, and prompt-injection cases fail closed
+or use existing deterministic routing where it is already safe. No model output
+can apply a canonical change or override Amo OS authority.
+
+### Limitations
+
+No real local model endpoint was available or connected. The Chief remains
+Implemented, not Active, and its existing mode is retained; the Auditor and all
+five implemented Skills are unchanged. This change adds no new Agent, Skill,
+automation, persistent memory, cloud connection, business recovery, or model
+tool access.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

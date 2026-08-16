@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import List, Optional, Sequence
 
 from .foundation import Foundation, FoundationError
+from .llm import AdvisoryRouter
 from .registry import RegistryError, RegistryReader
 from .runtime import AGENT_IMPLEMENTATIONS, AgentRunFailed, IMPLEMENTATIONS, Runtime, SkillRunFailed
 from .agents import AgentRequest, AuditorRequest
@@ -115,6 +116,9 @@ def doctor(foundation: Foundation) -> DoctorResult:
             f"Implemented Agents: {len(AGENT_IMPLEMENTATIONS)}",
             "Active Agents: 0",
             "Runtime Mode: Local / Manual / Restricted",
+            "LLM Advisory: Implemented — provider-neutral; local model connection pending",
+            "LLM Authority: None",
+            "Model Direct Write Authority: None",
             "External Connections: None",
             "Automation: None",
             "Persistent Memory: None",
@@ -200,6 +204,7 @@ def _parser() -> argparse.ArgumentParser:
     agent.add_argument("--requester", required=True, help="Must be explicitly Amo; identity is not authenticated.")
     agent.add_argument("--objective", required=True, help="Plain-language objective for deterministic routing.")
     agent.add_argument("--operation", help="session-brief, session-end, task-transition, or decision-promotion.")
+    agent.add_argument("--advisory", action="store_true", help="Request optional advisory interpretation; it contacts only an explicitly configured local loopback provider.")
     agent.add_argument("--target-project", help="Optional project context; treated as a reference only.")
     agent.add_argument("--approval-state", default="Not approved for a controlled write", help="Visible approval state; does not bypass Skill controls.")
     agent.add_argument("--evidence-reference", action="append", default=[], help="Optional non-secret evidence/context reference; may be repeated.")
@@ -245,7 +250,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     print(f"- {error}")
             return 0 if result.ok else 1
 
-        runtime = Runtime(foundation)
+        advisory_router = AdvisoryRouter.from_environment() if getattr(args, "advisory", False) else None
+        runtime = Runtime(foundation, advisory_router=advisory_router)
         if args.command == "agent":
             common_request = dict(
                 request_id=args.request_id,
@@ -288,6 +294,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 promotion_evidence=tuple(args.promotion_evidence),
                 supersedes=args.supersedes or "",
                 apply_requested=args.apply,
+                advisory_requested=args.advisory,
                 )
             try:
                 result = runtime.run_agent(args.agent_name, agent_request)

@@ -9,6 +9,7 @@ from typing import Callable, Dict, Optional
 import uuid
 
 from .foundation import Foundation
+from .llm import AdvisoryRouter
 from .registry import RegistryError, RegistryReader
 from .session import SessionContext, SessionError, SessionStore
 from .agents import (
@@ -149,6 +150,7 @@ class Runtime:
         implementations: Optional[Dict[str, SkillImplementation]] = None,
         runs_root: Optional[Path] = None,
         sessions_root: Optional[Path] = None,
+        advisory_router: Optional[AdvisoryRouter] = None,
         clock: Callable[[], datetime] = _utc_now,
         id_factory: Callable[[], str] = lambda: uuid.uuid4().hex[:8],
     ) -> None:
@@ -160,6 +162,7 @@ class Runtime:
             runs_root or (foundation.root / ".amo-os" / "runs")
         ).resolve()
         self.session_store = SessionStore(foundation.root, sessions_root)
+        self.advisory_router = advisory_router
         self.clock = clock
         self.id_factory = id_factory
 
@@ -231,6 +234,9 @@ class Runtime:
             "external_connections": "None",
             "automation": "None",
             "persistent_memory": "None",
+            "llm_advisory": "Not requested",
+            "llm_authority": "None",
+            "model_direct_write_authority": "None",
         }
         if isinstance(agent_request, AuditorRequest):
             record.update({
@@ -246,7 +252,12 @@ class Runtime:
             record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             raise AgentRunFailed(error_summary or "Agent execution refused.", record_path)
         try:
-            plan = implementation(self.foundation, timestamp, agent_request)
+            if entry and entry.name == "Chief Executive Agent":
+                plan = ChiefExecutiveAgent(
+                    self.foundation, advisory_router=self.advisory_router
+                ).plan(agent_request, timestamp)
+            else:
+                plan = implementation(self.foundation, timestamp, agent_request)
             output = plan.render(agent_request)
             skill_result = None
             if plan.selected_skill and plan.status in {"ROUTED", "APPROVAL REQUIRED"}:
@@ -301,6 +312,23 @@ class Runtime:
                 "error_category": None if success else "refused_or_unavailable",
                 "error_summary": None if success else plan.message,
             })
+            if isinstance(agent_request, AgentRequest) and plan.advisory:
+                advisory = plan.advisory
+                recommendation = advisory.recommendation
+                record.update({
+                    "llm_advisory": "Requested",
+                    "advisory_request_id": advisory.request_id,
+                    "advisory_provider": advisory.provider,
+                    "advisory_model_identifier": advisory.model_identifier,
+                    "advisory_locality": advisory.locality,
+                    "advisory_context_categories": list(advisory.context_categories),
+                    "advisory_response_schema_valid": advisory.response_schema_valid,
+                    "advisory_recommended_action": recommendation.recommended_action if recommendation else None,
+                    "advisory_recommended_skill": recommendation.recommended_skill if recommendation else None,
+                    "advisory_authority_validation": advisory.authority_validation,
+                    "advisory_final_routing_result": plan.status,
+                    "advisory_failure_category": advisory.failure_category or None,
+                })
             if isinstance(agent_request, AuditorRequest):
                 audit_text = skill_result.output if skill_result else ""
 

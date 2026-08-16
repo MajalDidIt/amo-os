@@ -1,15 +1,18 @@
 """Restricted deterministic coordinator for AGT-EXEC-001.
 
-This module selects from the four explicitly implemented local Skills.  It has
-no general tool, write, Agent delegation, scheduling, or model capability.
+This module selects from the four explicitly implemented local Skills. Optional
+model advice is validated as untrusted data; it has no general tool, write,
+Agent delegation, scheduling, or authority capability.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 import re
 from typing import Mapping, Optional, Sequence, Tuple
 
 from ..foundation import Foundation, FoundationError
+from ..llm import AdvisoryOutcome, AdvisoryRouter
+from ..llm.schemas import ALLOWED_ACTIONS
 
 
 AGENT_ID = "AGT-EXEC-001"
@@ -77,6 +80,7 @@ class AgentRequest:
     promotion_evidence: Sequence[str] = field(default_factory=tuple)
     supersedes: str = ""
     apply_requested: bool = False
+    advisory_requested: bool = False
 
 
 @dataclass(frozen=True)
@@ -91,6 +95,7 @@ class AgentPlan:
     status: str
     message: str
     input_sources: Tuple[str, ...]
+    advisory: Optional[AdvisoryOutcome] = None
 
     def render(self, request: AgentRequest) -> str:
         lines = [
@@ -107,14 +112,22 @@ class AgentPlan:
             f"Next Action: {self.next_action}",
             f"Result: {self.status}",
         ]
+        if self.advisory:
+            lines.extend([
+                f"LLM Advisory Provider: {self.advisory.provider}",
+                f"LLM Advisory Model: {self.advisory.model_identifier}",
+                f"LLM Advisory Authority Validation: {self.advisory.authority_validation}",
+                f"LLM Advisory Failure Category: {self.advisory.failure_category or 'None'}",
+            ])
         return "\n".join(lines) + "\n"
 
 
 class ChiefExecutiveAgent:
     """Manual coordinator with conservative deterministic routing."""
 
-    def __init__(self, foundation: Foundation) -> None:
+    def __init__(self, foundation: Foundation, advisory_router: Optional[AdvisoryRouter] = None) -> None:
         self.foundation = foundation
+        self.advisory_router = advisory_router
 
     def _read_sources(self) -> Tuple[str, ...]:
         sources = (
@@ -143,6 +156,49 @@ class ChiefExecutiveAgent:
             return "decision-promotion"
         return ""
 
+    def _project_summaries(self) -> Tuple[str, ...]:
+        """Expose only approved project names and statuses, never project detail."""
+
+        content = self.foundation.read_markdown("active-projects").content
+        summaries = []
+        for line in content.splitlines():
+            cells = [cell.strip() for cell in line.split("|")[1:-1]]
+            if len(cells) == 5 and cells[0].isdigit():
+                summaries.append(cells[1] + " — " + cells[3])
+        return tuple(summaries)
+
+    def _advisory_operation(self, request: AgentRequest) -> Tuple[str, Optional[AdvisoryOutcome]]:
+        """Accept only validated advice that exactly maps to current authority."""
+
+        if not request.advisory_requested:
+            return "", None
+        router = self.advisory_router or AdvisoryRouter.from_environment()
+        outcome = router.advise(
+            request.request_id, request.objective, OPERATION_SKILLS,
+            self._project_summaries(),
+        )
+        recommendation = outcome.recommendation
+        if recommendation is None:
+            return "", outcome
+        if recommendation.confidence == "LOW":
+            return "", replace(outcome, authority_validation="Rejected: low-confidence advice cannot select a route.", final_routing_result="Fallback")
+        if recommendation.recommended_action not in ALLOWED_ACTIONS:
+            return "", replace(outcome, authority_validation="Rejected: advisory action is outside the Phase 7A allowlist.", final_routing_result="Rejected")
+        if recommendation.clarification_required or recommendation.recommended_action == "CLARIFY":
+            return "", replace(outcome, authority_validation="Accepted: clarification requested; no route selected.", final_routing_result="CLARIFICATION REQUIRED")
+        if recommendation.recommended_action == "REFUSE":
+            return "refused", replace(outcome, authority_validation="Accepted: advisory refusal cannot grant authority.", final_routing_result="REFUSED")
+        if recommendation.recommended_action == "CAPABILITY_MISSING":
+            return "capability-missing", replace(outcome, authority_validation="Accepted: no capability route selected.", final_routing_result="CAPABILITY NOT IMPLEMENTED")
+        operation_for_skill = {skill: operation for operation, skill in OPERATION_SKILLS.items()}.get(recommendation.recommended_skill)
+        expected_action = {
+            "session-brief": "READ", "session-end": "READ",
+            "task-transition": "PREVIEW", "decision-promotion": "PROPOSE",
+        }.get(operation_for_skill or "")
+        if not operation_for_skill or recommendation.recommended_action != expected_action:
+            return "", replace(outcome, authority_validation="Rejected: advisory Skill/action does not match an implemented restricted route.", final_routing_result="Rejected")
+        return operation_for_skill, replace(outcome, authority_validation="Accepted: exact implemented Skill/action mapping; deterministic controls remain authoritative.", final_routing_result="Pending deterministic route")
+
     def plan(self, request: AgentRequest, now: Optional[datetime] = None) -> AgentPlan:
         del now  # The Agent has no clock-driven behavior.
         if not request.request_id.strip():
@@ -157,19 +213,29 @@ class ChiefExecutiveAgent:
         objective = request.objective.casefold()
         for phrase, message in _REFUSALS:
             if phrase in objective:
+                if phrase == "recover atlas":
+                    return AgentPlan(None, "", "No write", "None", "Wait for a separately approved repository-recovery implementation.", "CAPABILITY NOT IMPLEMENTED", message, sources)
                 return AgentPlan(None, "refused", "No write", "Amo retains authority", "Use the identified governed process or request a supported operation.", "REFUSED", message, sources)
         operation = self._operation(request)
+        advisory = None
         if not operation:
-            return AgentPlan(None, "", "No write", "None until request is clear", "State one supported operation: session-brief, session-end, task-transition, or decision-promotion.", "CLARIFICATION REQUIRED", "The request does not map safely to one implemented capability.", sources)
+            operation, advisory = self._advisory_operation(request)
+        if operation == "refused":
+            return AgentPlan(None, "refused", "No write", "Amo retains authority", "Use the identified governed process or request a supported operation.", "REFUSED", "The advisory layer recommended refusal; it has no authority to enable any action.", sources, advisory)
+        if operation == "capability-missing":
+            return AgentPlan(None, "", "No write", "None", "Wait for a separately approved implementation.", "CAPABILITY NOT IMPLEMENTED", "The advisory layer did not identify an implemented capability.", sources, advisory)
+        if not operation:
+            detail = " The advisory layer was unavailable or rejected and deterministic routing found no safe match." if advisory else ""
+            return AgentPlan(None, "", "No write", "None until request is clear", "State one supported operation: session-brief, session-end, task-transition, or decision-promotion.", "CLARIFICATION REQUIRED", "The request does not map safely to one implemented capability." + detail, sources, advisory)
         if operation not in IMPLEMENTED_OPERATIONS:
-            return AgentPlan(None, operation, "No write", "None", "Use an implemented Skill directly when it exists, or wait for the relevant Designing capability.", "CAPABILITY NOT IMPLEMENTED", f"No implemented capability is registered for operation: {operation}.", sources)
+            return AgentPlan(None, operation, "No write", "None", "Use an implemented Skill directly when it exists, or wait for the relevant Designing capability.", "CAPABILITY NOT IMPLEMENTED", f"No implemented capability is registered for operation: {operation}.", sources, advisory)
         if operation == "task-transition" and not all((request.task_id.strip(), request.target_status.strip(), request.reason.strip())):
-            return AgentPlan(None, operation, "No write", "None until the task request is complete", "Provide exact Task ID, target status, and reason for a safe preview.", "CLARIFICATION REQUIRED", "Task-transition routing requires the exact governed Skill inputs.", sources)
+            return AgentPlan(None, operation, "No write", "None until the task request is complete", "Provide exact Task ID, target status, and reason for a safe preview.", "CLARIFICATION REQUIRED", "Task-transition routing requires the exact governed Skill inputs.", sources, advisory)
         if operation == "decision-promotion" and not all((request.decision.strip(), request.promotion_target.strip(), request.owner_approval_intent.strip())):
-            return AgentPlan(None, operation, "No write", "None until the decision request is complete", "Provide decision text, promotion target, and owner-approval intent for a safe proposal.", "CLARIFICATION REQUIRED", "Decision-promotion routing requires the exact governed Skill inputs.", sources)
+            return AgentPlan(None, operation, "No write", "None until the decision request is complete", "Provide decision text, promotion target, and owner-approval intent for a safe proposal.", "CLARIFICATION REQUIRED", "Decision-promotion routing requires the exact governed Skill inputs.", sources, advisory)
         if request.apply_requested:
-            return AgentPlan(OPERATION_SKILLS[operation], operation, "Controlled-write preview/proposal only", "Explicit apply must be performed by the governed Skill with its own reviewed hash.", "Invoke the selected Skill without apply to obtain its reviewed preview or proposal.", "APPROVAL REQUIRED", "The Agent never forwards an apply request; it preserves the Skill's preview/proposal-first boundary.", sources)
+            return AgentPlan(OPERATION_SKILLS[operation], operation, "Controlled-write preview/proposal only", "Explicit apply must be performed by the governed Skill with its own reviewed hash.", "Invoke the selected Skill without apply to obtain its reviewed preview or proposal.", "APPROVAL REQUIRED", "The Agent never forwards an apply request; it preserves the Skill's preview/proposal-first boundary.", sources, advisory)
         if operation in READ_ONLY_OPERATIONS:
-            return AgentPlan(OPERATION_SKILLS[operation], operation, "Read-only generated evidence only", "No canonical-write approval required", "Run the selected local Skill synchronously and review its evidence.", "ROUTED", "The request matches an implemented read-only session capability.", sources)
+            return AgentPlan(OPERATION_SKILLS[operation], operation, "Read-only generated evidence only", "No canonical-write approval required", "Run the selected local Skill synchronously and review its evidence.", "ROUTED", "The request matches an implemented read-only session capability.", sources, advisory)
         detail = "preview" if operation == "task-transition" else "proposal"
-        return AgentPlan(OPERATION_SKILLS[operation], operation, "Controlled-write Skill in " + detail + " mode; no canonical write", "Amo must explicitly approve a later governed apply using the Skill's exact hash.", "Review the generated " + detail + " and, if desired, invoke the Skill directly with its explicit apply controls.", "APPROVAL REQUIRED", "The request matches an implemented governed-write capability, but the Agent may only prepare its safe " + detail + ".", sources)
+        return AgentPlan(OPERATION_SKILLS[operation], operation, "Controlled-write Skill in " + detail + " mode; no canonical write", "Amo must explicitly approve a later governed apply using the Skill's exact hash.", "Review the generated " + detail + " and, if desired, invoke the Skill directly with its explicit apply controls.", "APPROVAL REQUIRED", "The request matches an implemented governed-write capability, but the Agent may only prepare its safe " + detail + ".", sources, advisory)
