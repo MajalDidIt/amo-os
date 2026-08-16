@@ -2548,6 +2548,87 @@ It is not Active and must not be merged or followed by Phase 5D automatically.
 
 ---
 
+## CHG-RUNTIME-2026-004 — Add Controlled Decision Promotion
+
+### Category
+
+Technical, Governance, Skill, and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Requested By and Approval
+
+Amo through the approved Phase 5D controlled decision-promotion scope. The
+Source of Truth Policy and Decision Policy remain authoritative.
+
+### Capability
+
+Implement `SKL-GOV-001` as Local / Manual / Restricted decision promotion.
+A “chat decision” is explicit structured local input, not chat scraping,
+message ingestion, external connection, or persistent memory.
+
+### Proposal and Apply Controls
+
+- proposal is the default and makes zero canonical writes;
+- a proposal shows the target authority, decision, rationale, exact patch,
+  affected files, supersession, conflict result, risk, before/after hashes,
+  and immutable proposal hash;
+- apply requires explicit `--apply`, exact reviewed `--proposal-hash`, and
+  visible owner-approval intent;
+- stale or concurrently changed authoritative files fail closed.
+
+### Authority and Routing
+
+- write allowlist is Decision Log only, or Decision Log paired transactionally
+  with Current State or Active Projects;
+- archive, snapshots, pre-canonicalization sources, generated evidence,
+  fixtures, and arbitrary paths are rejected;
+- task status changes route to `manage-task-lifecycle`;
+- Agent/Skill activation, financial records, secrets/access, and foundational
+  governance modifications are rejected for their specialized processes;
+- unsupported factual claims require evidence, duplicates/conflicts require
+  Owner review, and superseded decisions remain traceable.
+
+### Transaction Safety and Evidence
+
+All affected canonical files are hashed and snapshotted before apply, rechecked
+for concurrent changes, atomically replaced, reread exactly, and rolled back
+if a later write or validation fails. Run and transaction evidence is recorded
+only under ignored `.amo-os/`; it is not canonical authority.
+
+### Validation
+
+- proposal, explicit apply, target-boundary, conflict, routing, factual-truth,
+  Decision Log, multi-file, concurrency, write-failure, rollback, runtime/CLI,
+  static safety, and regression tests passed;
+- no network, provider, LLM API, database, Agent execution, automation, or
+  persistent memory was added;
+- no live business decision was applied for validation.
+
+### Files
+
+- runtime and CLI: `amo_os/runtime.py`, `amo_os/cli.py`;
+- Skill: `amo_os/skills/promote_chat_decisions.py` and package exports;
+- tests and temporary Foundation fixture: `tests/test_promote_chat_decisions.py`,
+  `tests/support.py`, and explicit registry/safety expectations;
+- canonical truth: `CURRENT_STATE.md`, `07-registers/SKILL_REGISTRY.md`,
+  `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md`, this
+  Change Register, Manifest, Inventory, and README.
+
+### Branch and Outcome
+
+`feat/decision-promotion`. `SKL-GOV-001` is Implemented in
+Local / Manual / Restricted mode, not Active. It must not be merged or followed
+by Phase 6A automatically.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

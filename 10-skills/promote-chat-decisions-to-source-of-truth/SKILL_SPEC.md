@@ -1,13 +1,13 @@
 # AMO OS — PROMOTE CHAT DECISIONS TO SOURCE OF TRUTH SKILL
 
-Version: 0.1  
+Version: 0.2
 Skill ID: SKL-GOV-001  
 Owner: Amo  
 Maintainer: Chief Executive Agent, after approval  
 Reviewer: Internal Systems Auditor  
-Status: Active Draft  
-Initial Mode: Manual, Draft-Only  
-Last Updated: 2026-08-05  
+Status: Implemented
+Execution Mode: Local / Manual / Restricted
+Last Updated: 2026-08-16
 Authoritative File: `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md`
 
 # 1. Purpose
@@ -43,18 +43,14 @@ The Skill should prefer:
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-16, this Skill is implemented only as a local, manual,
+proposal-first runtime capability. A “chat decision” is structured input
+supplied by a human operator; the runtime does not read conversations, connect
+to ChatGPT, monitor messages, or retain conversation memory.
 
-- this Skill is not implemented;
-- no automatic chat monitoring exists;
-- no automatic file updates exist;
-- no tools are connected;
-- no persistent memory is approved;
-- no test execution has occurred.
-
-Current status:
-
-> Designing — Specification Draft.
+Canonical files are never changed during proposal. Apply requires an exact
+proposal hash and explicit owner-approval intent, then uses the controlled
+transaction mechanism described in this specification.
 
 ---
 
@@ -122,9 +118,9 @@ CURRENT AUTHORITATIVE FILE:
 RELATED RECORDS:
 ```
 
-Only the relevant conversation outcome should be processed.
+Only the relevant human-supplied outcome should be processed.
 
-The Skill should not reread entire histories when the approved outcome is already clear.
+The Skill must not read chat histories automatically.
 
 ---
 
@@ -386,23 +382,36 @@ Use only the status supported by evidence.
 
 # 21. Authority
 
-The Skill may:
+The implemented Skill may:
 
 - inspect approved sources;
 - identify promotion candidates;
-- prepare small draft updates;
+- prepare a proposal with exact before/after patches and a proposal hash;
 - identify duplicates and conflicts;
 - recommend the correct destination.
 
-The Skill may not initially:
+The implemented Skill may apply only after explicit owner approval of the
+exact proposal hash, and only to this policy-derived allowlist:
 
-- edit authoritative files automatically;
+- `07-registers/DECISION_LOG.md`;
+- `CURRENT_STATE.md`, paired transactionally with the Decision Log;
+- `ACTIVE_PROJECTS.md`, paired transactionally with the Decision Log.
+
+The Skill may not:
+
+- edit authoritative files automatically or without the exact proposal hash;
 - approve decisions;
 - change project priority;
 - change Agent authority;
 - delete records;
 - promote unapproved ideas;
 - preserve complete chat transcripts.
+
+It must route task status changes to `manage-task-lifecycle`, refuse Agent or
+Skill activation, financial records, secrets/access changes, and foundational
+governance changes requiring stronger approval. It must reject unsupported
+facts without evidence, conflict, ambiguous targets, archive/snapshot/generated
+paths, and stale proposals.
 
 ---
 
@@ -485,7 +494,7 @@ Return without promotion when:
 
 # 27. Acceptance Criteria
 
-Before testing:
+Before implementation:
 
 - promotion test approved;
 - destination table approved;
@@ -495,9 +504,10 @@ Before testing:
 - no automatic file writes;
 - duplicate and conflict tests prepared.
 
-Before experimental use:
+Implementation validation completed:
 
-- all critical test cases pass;
+- proposal, explicit apply, authority routing, factual truth, concurrency,
+  rollback, multi-file transaction, runtime/CLI, and regression tests pass;
 - no brainstorming is promoted as approved truth;
 - no duplicate documents are created;
 - no sensitive conversation detail is unnecessarily stored;
@@ -505,33 +515,35 @@ Before experimental use:
 
 ---
 
-# 28. Restricted Pilot
+# 28. Runtime Controls
 
 ```text
-DURATION:
-10 approved conversation outcomes
-
 SCOPE:
-Amo OS Foundation and Atlas
+Local canonical Foundation only
 
 MODE:
-Manual and Draft-Only
+Local / Manual / Restricted
 
 AUTOMATIC MONITORING:
 Disabled
 
-AUTOMATIC WRITES:
-Disabled
+DEFAULT:
+Proposal only; zero canonical writes
+
+APPLY:
+Explicit `--apply`, exact `--proposal-hash`, explicit owner-approval intent,
+unchanged before-state hashes, atomic replacement, reread validation, and
+rollback/recovery evidence
 
 MEMORY:
 Disabled
 
-REVIEW:
-Amo approves each update
+EVIDENCE:
+Ignored `.amo-os/runs/` and `.amo-os/transactions/`; never source of truth
 
 STOP CONDITIONS:
-Private-data promotion, duplicate sources, unapproved decision promotion,
-or status overstatement
+Private-data promotion, duplicate sources, unapproved or stale proposal,
+conflict, unsupported factual claim, or incomplete transaction recovery
 ```
 
 ---
@@ -574,7 +586,7 @@ ID:
 SKL-GOV-001
 
 STATUS:
-Designing
+Implemented — Local / Manual / Restricted
 
 PURPOSE:
 Move only important approved conversation outcomes into durable files.
@@ -583,19 +595,20 @@ TRIGGER:
 Material approved decision, requirement, task, risk, or state change.
 
 OUTPUT:
-Small update to the correct authoritative source.
+Proposal by default; a controlled transaction only after explicit apply.
 
 DO NOT USE FOR:
 Brainstorming, routine chat, temporary details, or repeated information.
 
 AUTHORITY:
-Draft-only.
+Narrow Decision Log / Current State / Active Projects allowlist only; no
+generic Markdown editing and no specialized-operation bypass.
 
 PRIMARY RULE:
 Update existing sources instead of creating more documents.
 
 NEXT STEP:
-Test with ten approved Amo OS and Atlas outcomes.
+Owner review before any merge; do not begin Agent implementation automatically.
 ```
 
 ---

@@ -1,6 +1,6 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.7
+Version: 0.8
 Status: Canonical Active Draft  
 State Date: 2026-08-16
 Owner: Amo
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 5C Controlled Task Lifecycle — Implemented on Feature Branch
+> Phase 5D Controlled Decision Promotion — Implemented on Feature Branch
 
 Exact next milestone:
 
-> Owner review of Phase 5C evidence before any merge to `main` or Phase 5D work.
+> Owner review of Phase 5D evidence before any merge to `main` or Phase 6A work.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -102,7 +102,8 @@ Current lifecycle status:
 - `prepare-session-start-brief` (`SKL-OPS-001`): `Implemented`;
 - `session-end-handoff` (`SKL-OPS-006`): `Implemented`;
 - `manage-task-lifecycle` (`SKL-OPS-002`): `Implemented` in `Local / Manual / Restricted` mode;
-- the other 13 detailed Skills: `Designing`;
+- `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`): `Implemented` in `Local / Manual / Restricted` mode;
+- the other 12 detailed Skills: `Designing`;
 - all 16 Registry-only Skill candidates: `Designing`.
 
 Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
@@ -111,12 +112,12 @@ Registry-only Skill candidates are `Designing` with the separate condition `Spec
 
 Detailed and Registry Skill definitions exist.
 
-- Implemented Skills: 3 — `prepare-session-start-brief`, `session-end-handoff`, and `manage-task-lifecycle`
+- Implemented Skills: 4 — `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth`
 - Experimental Skills: 0
 - Active Skills: 0
-- Designing Skills: 29
+- Designing Skills: 28
 
-Successful manual lifecycle evidence proves only that the three restricted local implementations work against the current Foundation. `manage-task-lifecycle` defaults to preview and can write only the canonical Task Register after explicit apply, matching preview hash, Policy transition validation, and transaction evidence creation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
+Successful manual lifecycle evidence proves only that the four restricted local implementations work against the current Foundation. `manage-task-lifecycle` defaults to preview and can write only the canonical Task Register after explicit apply, matching preview hash, Policy transition validation, and transaction evidence creation. `promote-chat-decisions-to-source-of-truth` defaults to proposal and can apply only an exact reviewed proposal hash to its controlled Decision Log, Current State, or Active Projects allowlist with multi-file transaction evidence. Neither capability authorizes automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
 
 ## 8. Repository State
 
@@ -130,7 +131,8 @@ Successful manual lifecycle evidence proves only that the three restricted local
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
 | Phase 5A runtime | Merged into local and remote `main` at `deb750b78c6f7e39214df6bf5339de2ea4810b3e` |
 | Phase 5B development branch | Merged into `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901` |
-| Phase 5C development branch | `feat/manage-task-lifecycle` — implementation complete; Owner review pending |
+| Phase 5C development branch | Merged into `main` at `57556b12f021f8d850c41d325c7e12b551abb4cd` |
+| Phase 5D development branch | `feat/decision-promotion` — implementation complete; Owner review pending |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -141,9 +143,10 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Minimum local runtime | Implemented |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) |
 | Basic session lifecycle | Implemented for manual local use |
 | Controlled task-state writes | Implemented — Local / Manual / Explicit Apply; canonical Task Register only |
+| Controlled decision promotion | Implemented — Local / Manual / Proposal + Explicit Apply; narrow canonical allowlist only |
 | Active Skills | None |
 | Agents implemented | None |
 | Chief Executive Agent runtime | Not Implemented |
@@ -249,8 +252,8 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
 2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Review the Phase 5C feature branch, test evidence, preview/apply behavior, and transaction safeguards.
-4. Merge Phase 5C only after a successful Owner review; do not begin Phase 5D automatically.
+3. Review the merged Phase 5C history and Phase 5D proposal/apply, conflict, and transaction evidence.
+4. Merge Phase 5D only after a successful Owner review; do not begin Phase 6A automatically.
 5. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
@@ -264,8 +267,8 @@ High confidence:
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
 - all 17 Agents remain Designing;
-- `prepare-session-start-brief`, `session-end-handoff`, and `manage-task-lifecycle` are Implemented in local/manual/restricted mode;
-- the other 29 registered Skills remain Designing and no Skill is Active.
+- `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth` are Implemented in local/manual/restricted mode;
+- the other 28 registered Skills remain Designing and no Skill is Active.
 
 Unverified:
 

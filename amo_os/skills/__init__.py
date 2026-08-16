@@ -6,6 +6,7 @@ from .prepare_session_start_brief import (
 )
 from .session_end_handoff import session_end_handoff
 from .manage_task_lifecycle import TaskLifecycleRequest, manage_task_lifecycle
+from .promote_chat_decisions import DecisionPromotionRequest, promote_chat_decisions
 
 __all__ = [
     "SkillOutput",
@@ -13,4 +14,6 @@ __all__ = [
     "session_end_handoff",
     "TaskLifecycleRequest",
     "manage_task_lifecycle",
+    "DecisionPromotionRequest",
+    "promote_chat_decisions",
 ]

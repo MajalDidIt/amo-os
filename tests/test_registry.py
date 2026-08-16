@@ -51,13 +51,14 @@ class RegistryTests(unittest.TestCase):
                     registry.skill("prepare-session-start-brief")
                 )
 
-    def test_implementation_map_is_explicit_and_limited_to_three_skills(self) -> None:
+    def test_implementation_map_is_explicit_and_limited_to_four_skills(self) -> None:
         self.assertEqual(
             list(IMPLEMENTATIONS),
             [
                 "prepare-session-start-brief",
                 "session-end-handoff",
                 "manage-task-lifecycle",
+                "promote-chat-decisions-to-source-of-truth",
             ],
         )
 

@@ -14,7 +14,9 @@ from .session import SessionContext, SessionError, SessionStore
 from .skills import (
     SkillOutput,
     TaskLifecycleRequest,
+    DecisionPromotionRequest,
     manage_task_lifecycle,
+    promote_chat_decisions,
     prepare_session_start_brief,
     session_end_handoff,
 )
@@ -41,10 +43,19 @@ def _manage_task_lifecycle(
 ) -> SkillOutput:
     return manage_task_lifecycle(foundation, now, request)
 
+
+def _promote_chat_decisions(
+    foundation: Foundation,
+    now: Optional[datetime],
+    request: object,
+) -> SkillOutput:
+    return promote_chat_decisions(foundation, now, request)
+
 IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
     "prepare-session-start-brief": _prepare_session_start,
     "session-end-handoff": session_end_handoff,
     "manage-task-lifecycle": _manage_task_lifecycle,
+    "promote-chat-decisions-to-source-of-truth": _promote_chat_decisions,
 }
 
 
@@ -101,6 +112,7 @@ class Runtime:
         skill_name: str,
         context_file: Optional[Path] = None,
         task_request: Optional[TaskLifecycleRequest] = None,
+        decision_request: Optional[DecisionPromotionRequest] = None,
     ) -> SkillRunResult:
         """Run one explicitly mapped Skill and preserve a structured record."""
 
@@ -129,6 +141,10 @@ class Runtime:
                 raise RegistryError(
                     "Task transition arguments are supported only for manage-task-lifecycle."
                 )
+            if decision_request is not None and entry.name != "promote-chat-decisions-to-source-of-truth":
+                raise RegistryError(
+                    "Decision-promotion arguments are supported only for promote-chat-decisions-to-source-of-truth."
+                )
             if entry.name == "prepare-session-start-brief":
                 self.session_store.ensure_can_start()
             elif entry.name == "session-end-handoff":
@@ -136,6 +152,10 @@ class Runtime:
             elif entry.name == "manage-task-lifecycle" and task_request is None:
                 raise RegistryError(
                     "manage-task-lifecycle requires task transition arguments."
+                )
+            elif entry.name == "promote-chat-decisions-to-source-of-truth" and decision_request is None:
+                raise RegistryError(
+                    "promote-chat-decisions-to-source-of-truth requires decision-promotion arguments."
                 )
         except Exception as exc:
             error_summary = str(exc)
@@ -206,6 +226,9 @@ class Runtime:
             if entry and entry.name == "manage-task-lifecycle":
                 assert task_request is not None
                 execution_context = replace(task_request, run_id=run_id)
+            elif entry and entry.name == "promote-chat-decisions-to-source-of-truth":
+                assert decision_request is not None
+                execution_context = replace(decision_request, run_id=run_id)
             result = implementation(
                 self.foundation,
                 timestamp,

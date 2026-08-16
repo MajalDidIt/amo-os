@@ -7,7 +7,7 @@ Owner: Amo
 
 ## Purpose
 
-Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime now provides read-only Foundation health checks and two manually invoked Skills supporting a basic session lifecycle.
+Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime provides Foundation health checks and four manually invoked, restricted Skills.
 
 It is not a normal portfolio project and does not compete with Atlas, Morteza Carwash, Tarane Tattoo, or Alireza / Personal Platform in project priority rankings.
 
@@ -33,7 +33,7 @@ Read these root files first:
 - `08-templates/` — approved reusable templates.
 - `09-agents/` — detailed Agent specifications.
 - `10-skills/` — detailed Skill specifications and deferred capability placeholders.
-- `amo_os/` — minimum local Python runtime and two explicit Skill implementations.
+- `amo_os/` — minimum local Python runtime and four explicit Skill implementations.
 - `tests/` — deterministic local runtime and safety tests.
 - `archive/` — protected canonicalization evidence and historical sources; not current authority.
 
@@ -53,7 +53,7 @@ Generated runtime evidence is written under `.amo-os/runs/` and `.amo-os/session
 
 All 17 Agents remain `Designing` and none is implemented or active.
 
-`prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), and `manage-task-lifecycle` (`SKL-OPS-002`) are `Implemented` for local, manual, restricted invocation. The other 29 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
+`prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), and `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) are `Implemented` for local, manual, restricted invocation. The other 28 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
 
 ## Minimum Local Runtime
 
@@ -114,6 +114,29 @@ python3 -m amo_os skill manage-task-lifecycle \
   --target-status Waiting \
   --reason "Waiting for the recorded dependency." \
   --apply --expected-sha256 <preview-before-sha256>
+```
+
+Propose a human-supplied decision (this never writes canonical sources):
+
+```bash
+python3 -m amo_os skill promote-chat-decisions-to-source-of-truth \
+  --decision "Amo OS remains in restricted local runtime mode." \
+  --promotion-target current-state \
+  --source-reference "Owner review" \
+  --owner-approval-intent "Amo approval will be supplied before apply."
+```
+
+Only an exact reviewed proposal hash can be applied. The Skill never reads a
+chat automatically, cannot edit arbitrary Markdown, and records the Decision
+Log plus a permitted Current State or Active Projects update as one transaction:
+
+```bash
+python3 -m amo_os skill promote-chat-decisions-to-source-of-truth \
+  --decision "Amo OS remains in restricted local runtime mode." \
+  --promotion-target current-state \
+  --source-reference "Owner review" \
+  --owner-approval-intent "Amo explicitly approved this proposal." \
+  --apply --proposal-hash <proposal-hash>
 ```
 
 Run deterministic tests:

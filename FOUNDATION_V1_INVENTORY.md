@@ -180,7 +180,7 @@ Populated:
 - `10-skills/prepare-project-handoff/SKILL_SPEC.md` — `SKL-OPS-005` — Designing
 - `10-skills/session-end-handoff/SKILL_SPEC.md` — `SKL-OPS-006` — Implemented; Local / Manual / Restricted
 - `10-skills/prepare-codex-task/SKILL_SPEC.md` — `SKL-DEV-001` — Designing
-- `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` — `SKL-GOV-001` — Designing
+- `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` — `SKL-GOV-001` — Implemented; Local / Manual / Restricted
 - `10-skills/verify-backup-package/SKILL_SPEC.md` — `SKL-REC-001` — Designing
 - `10-skills/recover-and-verify-repository/SKILL_SPEC.md` — `SKL-REC-002` — Designing
 
@@ -215,10 +215,11 @@ Verified minimum runtime controls:
 
 - minimum local runtime — `Implemented`; Phase 5A merged into `main`;
 - runtime mode — `Local / Manual / Restricted`;
-- implemented Skills — `prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), and `manage-task-lifecycle` (`SKL-OPS-002`);
-- explicit implementation mapping — three Skills only;
+- implemented Skills — `prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), and `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`);
+- explicit implementation mapping — four Skills only;
 - basic session lifecycle — implemented for manual local use on `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901`;
 - controlled task-state writes — implemented for manual explicit apply on `feat/manage-task-lifecycle`; canonical Task Register only;
+- controlled decision promotion — implemented for manual proposal plus exact explicit apply on `feat/decision-promotion`; Decision Log plus narrow current-state/portfolio allowlist only;
 - external connections — `None`;
 - generated evidence — ignored `.amo-os/runs/`, `.amo-os/sessions/`, and `.amo-os/transactions/`, not canonical authority.
 

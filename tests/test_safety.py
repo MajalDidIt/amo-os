@@ -44,13 +44,14 @@ class SafetyTests(unittest.TestCase):
                     elif isinstance(node.func, ast.Attribute):
                         self.assertNotIn(node.func.attr, BANNED_ATTRIBUTES)
 
-    def test_only_three_skills_and_no_agent_are_executable(self) -> None:
+    def test_only_four_skills_and_no_agent_are_executable(self) -> None:
         self.assertEqual(
             set(IMPLEMENTATIONS),
             {
                 "prepare-session-start-brief",
                 "session-end-handoff",
                 "manage-task-lifecycle",
+                "promote-chat-decisions-to-source-of-truth",
             },
         )
 

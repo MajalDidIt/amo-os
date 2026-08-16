@@ -48,6 +48,15 @@ Business recovery:
 | `SKL-OPS-001` | prepare-session-start-brief | Implemented | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
 | `SKL-OPS-002` | manage-task-lifecycle | Implemented | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
 | `SKL-OPS-006` | session-end-handoff | Implemented | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
+| `SKL-GOV-001` | promote-chat-decisions-to-source-of-truth | Implemented | Detailed | `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` |
+""",
+    "07-registers/DECISION_LOG.md": """# DECISION LOG
+
+## DEC-ORG-001 — Existing approved direction
+
+### Decision Statement
+
+Atlas remains the first project to recover.
 """,
     "10-skills/prepare-session-start-brief/SKILL_SPEC.md": (
         "# PREPARE SESSION START BRIEF\n\nSkill ID: SKL-OPS-001\n"
@@ -57,6 +66,9 @@ Business recovery:
     ),
     "10-skills/session-end-handoff/SKILL_SPEC.md": (
         "# SESSION END HANDOFF\n\nSkill ID: SKL-OPS-006\n"
+    ),
+    "10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md": (
+        "# DECISION PROMOTION\n\nSkill ID: SKL-GOV-001\n"
     ),
     "05-operations/TASK_MANAGEMENT_POLICY.md": """# TASK MANAGEMENT POLICY
 

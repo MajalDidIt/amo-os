@@ -8,7 +8,7 @@ from typing import List, Optional, Sequence
 from .foundation import Foundation, FoundationError
 from .registry import RegistryError, RegistryReader
 from .runtime import IMPLEMENTATIONS, Runtime, SkillRunFailed
-from .skills import TaskLifecycleRequest
+from .skills import DecisionPromotionRequest, TaskLifecycleRequest
 
 
 @dataclass(frozen=True)
@@ -154,6 +154,15 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Explicitly apply a previously previewed task transition.",
     )
+    skill.add_argument("--decision", help="Explicit human-supplied decision text for decision promotion.")
+    skill.add_argument("--promotion-target", help="Decision-promotion target: decision-log, current-state, or active-projects.")
+    skill.add_argument("--rationale", help="Optional concise rationale for decision promotion.")
+    skill.add_argument("--source-reference", help="Optional source/context reference; no chat is read automatically.")
+    skill.add_argument("--effective-date", help="Optional effective date in YYYY-MM-DD.")
+    skill.add_argument("--owner-approval-intent", help="Required human approval intent/reference for decision promotion.")
+    skill.add_argument("--promotion-evidence", action="append", default=[], help="Evidence reference for a factual decision claim; may be repeated.")
+    skill.add_argument("--supersedes", help="Optional existing Decision ID superseded by this promotion.")
+    skill.add_argument("--proposal-hash", help="Required with --apply for decision promotion; copy it from the proposal.")
     return parser
 
 
@@ -174,6 +183,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         runtime = Runtime(foundation)
         task_request = None
+        decision_request = None
         if args.skill_name == "manage-task-lifecycle":
             task_request = TaskLifecycleRequest(
                 task_id=args.task_id or "",
@@ -183,11 +193,25 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 apply=args.apply,
                 expected_sha256=args.expected_sha256,
             )
+        if args.skill_name == "promote-chat-decisions-to-source-of-truth":
+            decision_request = DecisionPromotionRequest(
+                decision=args.decision or "",
+                target=args.promotion_target or "",
+                rationale=args.rationale or "",
+                source_reference=args.source_reference or "",
+                effective_date=args.effective_date or "",
+                owner_approval_intent=args.owner_approval_intent or "",
+                evidence_references=tuple(args.promotion_evidence),
+                supersedes=args.supersedes or "",
+                apply=args.apply,
+                proposal_hash=args.proposal_hash,
+            )
         try:
             result = runtime.run_skill(
                 args.skill_name,
                 context_file=args.context_file,
                 task_request=task_request,
+                decision_request=decision_request,
             )
         except SkillRunFailed as exc:
             print(f"Skill: {args.skill_name}")
