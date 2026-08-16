@@ -26,7 +26,7 @@ Use these primary routes:
 
 Specifications prove design, not implementation. Never mark anything Implemented, Experimental, Active, Tested, Verified, Recovered, Deployed, Reconciled, or Complete without the required evidence.
 
-All 17 Agents remain `Designing`. `prepare-session-start-brief` (`SKL-OPS-001`) and `session-end-handoff` (`SKL-OPS-006`) are `Implemented` for local, manual, restricted invocation; the other 30 registered Skills remain `Designing`. No Agent or Skill is `Active`. Lifecycle changes require evidence, the approved lifecycle, and Owner approval.
+`AGT-EXEC-001` and `AGT-AUDIT-001` are `Implemented` in restricted local/manual modes; the other 15 Agents remain `Designing`. `prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`), and read-only `audit-completion-claim` (`SKL-AUDIT-001`) are `Implemented`; the other 27 registered Skills remain `Designing`. No Agent or Skill is `Active`. Lifecycle changes require evidence, the approved lifecycle, and Owner approval.
 
 ## Safety and Scope
 

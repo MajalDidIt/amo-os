@@ -1,6 +1,6 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.9
+Version: 1.0
 Status: Canonical Active Draft  
 State Date: 2026-08-16
 Owner: Amo
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 6A Restricted Chief Executive Agent — Implemented on Feature Branch
+> Phase 6B Restricted Internal Systems Auditor — Implemented on Feature Branch
 
 Exact next milestone:
 
-> Owner review of Phase 6A evidence before any merge to `main` or Phase 6B work.
+> Owner review of Phase 6B evidence before any merge to `main` or Phase 6C work.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -79,13 +79,13 @@ Two detailed Agent specifications exist:
 - Internal Systems Auditor — `AGT-AUDIT-001`.
 
 Chief Executive Agent: `Implemented` in `Local / Manual / Restricted` mode.
-Internal Systems Auditor: `Designing`.
+Internal Systems Auditor: `Implemented` in `Local / Manual / Read-Only / Restricted` mode.
 
 Registry-only Agent candidates are `Designing` with the separate condition `Specification Missing`.
 
 Detailed and Registry Agent definitions exist.
 
-- Implemented Agents: 1
+- Implemented Agents: 2
 - Experimental Agents: 0
 - Active Agents: 0
 
@@ -101,7 +101,8 @@ Current lifecycle status:
 - `session-end-handoff` (`SKL-OPS-006`): `Implemented`;
 - `manage-task-lifecycle` (`SKL-OPS-002`): `Implemented` in `Local / Manual / Restricted` mode;
 - `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`): `Implemented` in `Local / Manual / Restricted` mode;
-- the other 12 detailed Skills: `Designing`;
+- `audit-completion-claim` (`SKL-AUDIT-001`): `Implemented` in `Local / Manual / Read-Only / Restricted` mode;
+- the other 11 detailed Skills: `Designing`;
 - all 16 Registry-only Skill candidates: `Designing`.
 
 Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
@@ -110,12 +111,12 @@ Registry-only Skill candidates are `Designing` with the separate condition `Spec
 
 Detailed and Registry Skill definitions exist.
 
-- Implemented Skills: 4 — `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth`
+- Implemented Skills: 5 — `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, `promote-chat-decisions-to-source-of-truth`, and `audit-completion-claim`
 - Experimental Skills: 0
 - Active Skills: 0
-- Designing Skills: 28
+- Designing Skills: 27
 
-Successful manual lifecycle evidence proves only that the four restricted local implementations work against the current Foundation. `manage-task-lifecycle` defaults to preview and can write only the canonical Task Register after explicit apply, matching preview hash, Policy transition validation, and transaction evidence creation. `promote-chat-decisions-to-source-of-truth` defaults to proposal and can apply only an exact reviewed proposal hash to its controlled Decision Log, Current State, or Active Projects allowlist with multi-file transaction evidence. Neither capability authorizes automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
+Successful manual lifecycle evidence proves only that the five restricted local implementations work against the current Foundation. `manage-task-lifecycle` defaults to preview and can write only the canonical Task Register after explicit apply, matching preview hash, Policy transition validation, and transaction evidence creation. `promote-chat-decisions-to-source-of-truth` defaults to proposal and can apply only an exact reviewed proposal hash to its controlled Decision Log, Current State, or Active Projects allowlist with multi-file transaction evidence. `audit-completion-claim` is read-only: it evaluates explicit local canonical or `.amo-os/` evidence and writes generated audit output only. None authorizes automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
 
 ## 8. Repository State
 
@@ -131,7 +132,8 @@ Successful manual lifecycle evidence proves only that the four restricted local 
 | Phase 5B development branch | Merged into `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901` |
 | Phase 5C development branch | Merged into `main` at `57556b12f021f8d850c41d325c7e12b551abb4cd` |
 | Phase 5D development branch | Merged into `main` at `3d5a8a8bbfe62feee6581c3b3f8d12378b6a07bb` |
-| Phase 6A development branch | `feat/restricted-chief-executive` — implementation complete; Owner review pending |
+| Phase 6A development branch | Merged into `main` at `e839c92a18e93f5446198bccabc93d3e08d6b999` after revalidation |
+| Phase 6B development branch | `feat/restricted-internal-auditor` — implementation complete; Owner review pending |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -142,14 +144,14 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Minimum local runtime | Implemented |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`); `audit-completion-claim` (`SKL-AUDIT-001`) |
 | Basic session lifecycle | Implemented for manual local use |
 | Controlled task-state writes | Implemented — Local / Manual / Explicit Apply; canonical Task Register only |
 | Controlled decision promotion | Implemented — Local / Manual / Proposal + Explicit Apply; narrow canonical allowlist only |
 | Active Skills | None |
-| Agents implemented | 1 — Chief Executive Agent (`AGT-EXEC-001`) |
+| Agents implemented | 2 — Chief Executive Agent (`AGT-EXEC-001`) and Internal Systems Auditor (`AGT-AUDIT-001`) |
 | Chief Executive Agent runtime | Implemented — Local / Manual / Restricted |
-| Internal Systems Auditor runtime | Not Implemented |
+| Internal Systems Auditor runtime | Implemented — Local / Manual / Read-Only / Restricted; independent single-Skill auditor with no canonical-write authority |
 | External connections | None |
 | Automation | None |
 | Persistent runtime memory | None |
@@ -253,8 +255,8 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
 2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Review the merged Phase 5D history and Phase 6A Agent routing, approval-boundary, and execution evidence.
-4. Merge Phase 6A only after a successful Owner review; do not begin Phase 6B automatically.
+3. Review the merged Phase 6A history and Phase 6B Auditor evidence, boundaries, and execution results.
+4. Merge Phase 6B only after a successful Owner review; do not begin Phase 6C automatically.
 5. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
@@ -267,9 +269,9 @@ High confidence:
 - the private Git repository, matching remote `main`, and clean-clone recovery result;
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
-- Chief Executive Agent is Implemented in Local / Manual / Restricted mode; the other 16 Agents remain Designing and none is Active;
-- `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth` are Implemented in local/manual/restricted mode;
-- the other 28 registered Skills remain Designing and no Skill is Active.
+- Chief Executive Agent is Implemented in Local / Manual / Restricted mode and Internal Systems Auditor is Implemented in Local / Manual / Read-Only / Restricted mode; the other 15 Agents remain Designing and none is Active;
+- `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, `promote-chat-decisions-to-source-of-truth`, and `audit-completion-claim` are Implemented in their restricted local/manual modes;
+- the other 27 registered Skills remain Designing and no Skill is Active.
 
 Unverified:
 

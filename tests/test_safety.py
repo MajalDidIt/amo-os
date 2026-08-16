@@ -44,7 +44,7 @@ class SafetyTests(unittest.TestCase):
                     elif isinstance(node.func, ast.Attribute):
                         self.assertNotIn(node.func.attr, BANNED_ATTRIBUTES)
 
-    def test_only_four_skills_and_no_agent_are_executable(self) -> None:
+    def test_only_five_skills_and_two_agents_are_executable(self) -> None:
         self.assertEqual(
             set(IMPLEMENTATIONS),
             {
@@ -52,9 +52,13 @@ class SafetyTests(unittest.TestCase):
                 "session-end-handoff",
                 "manage-task-lifecycle",
                 "promote-chat-decisions-to-source-of-truth",
+                "audit-completion-claim",
             },
         )
-        self.assertEqual(AGENT_IMPLEMENTATIONS, {"Chief Executive Agent": AGENT_IMPLEMENTATIONS["Chief Executive Agent"]})
+        self.assertEqual(
+            set(AGENT_IMPLEMENTATIONS),
+            {"Chief Executive Agent", "Internal Systems Auditor"},
+        )
 
     def test_skill_run_does_not_modify_canonical_sources(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -97,7 +101,8 @@ class SafetyTests(unittest.TestCase):
         self.assertIn(".amo-os/", gitignore)
 
     def test_agent_has_no_background_or_scheduler_mechanism(self) -> None:
-        source = (Path(__file__).resolve().parents[1] / "amo_os" / "agents" / "chief_executive.py").read_text(encoding="utf-8")
+        agent_root = Path(__file__).resolve().parents[1] / "amo_os" / "agents"
+        source = "\n".join(path.read_text(encoding="utf-8") for path in agent_root.glob("*.py"))
         for forbidden in ("threading", "asyncio", "schedule", "multiprocessing", "subprocess"):
             self.assertNotIn(forbidden, source)
 

@@ -1,13 +1,13 @@
 # AMO OS — AUDIT COMPLETION CLAIM SKILL
 
-Version: 0.1  
+Version: 0.2
 Skill ID: SKL-AUDIT-001  
 Owner: Amo  
 Maintainer: Internal Systems Auditor, after approval  
 Reviewer: Amo  
 Status: Active Draft  
-Initial Mode: Manual, Read-Only, Draft-Only  
-Last Updated: 2026-08-05  
+Initial Mode: Local / Manual / Read-Only / Restricted
+Last Updated: 2026-08-16
 Authoritative File: `10-skills/audit-completion-claim/SKILL_SPEC.md`
 
 # 1. Purpose
@@ -38,17 +38,13 @@ It exists to prevent status labels from becoming more confident than reality.
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-16, this Skill is implemented only as a deterministic Local / Manual / Read-Only / Restricted audit.
 
-- this Skill is not implemented;
-- no automatic audit trigger exists;
-- no tools are connected;
-- no audit register integration exists;
-- no tests have been executed.
-
-Current status:
-
-> Designing — Specification Draft.
+- no automatic trigger, schedule, external tool, network access, audit-register integration, or persistent memory exists;
+- it accepts only explicit claim inputs and local canonical or `.amo-os/` evidence references;
+- it writes generated evidence only under ignored `.amo-os/` runtime paths and makes zero canonical writes;
+- it cannot fix findings, promote decisions, transition tasks, or change any Agent/Skill status;
+- deterministic tests cover supported, missing, false-status, specification-only, backup, recovery, task, and conflicting-evidence claims.
 
 ---
 
@@ -74,10 +70,10 @@ REVIEWER:
 Amo
 
 STATUS:
-Designing
+Implemented — not Active
 
 INITIAL MODE:
-Manual, Read-Only, and Draft-Only
+Local / Manual / Read-Only / Restricted
 ```
 
 ---
@@ -559,7 +555,7 @@ ID:
 SKL-AUDIT-001
 
 STATUS:
-Designing
+Implemented — not Active
 
 PURPOSE:
 Check whether Done, Active, Recovered, Verified, or Closed claims are true.

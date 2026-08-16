@@ -1,6 +1,6 @@
 # AMO OS — INTERNAL SYSTEMS AUDITOR SPECIFICATION
 
-Version: 0.1  
+Version: 0.2
 Agent ID: AGT-AUDIT-001  
 Owner: Amo  
 Final Human Authority: Amo  
@@ -12,14 +12,14 @@ Supported Scope: Amo OS Foundation, Agents, Skills, projects, registers, reposit
 Primary Language: English  
 Specification Status: Active Draft  
 Proposed Registry Status: Designing  
-Initial Operating Mode: Read-Only Audit and Recommendation  
-Last Updated: 2026-08-05  
+Initial Operating Mode: Local / Manual / Read-Only / Restricted
+Last Updated: 2026-08-16
 Next Review: Before controlled testing  
 Authoritative File: `09-agents/internal-systems-auditor/AGENT_SPEC.md`
 
 ## 1. Purpose
 
-This specification defines the proposed Internal Systems Auditor for Amo OS.
+This specification defines the restricted implemented Internal Systems Auditor for Amo OS.
 
 The Agent exists to independently review whether:
 
@@ -88,23 +88,15 @@ The final principle is:
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-16, the Auditor is technically implemented only as a deterministic Local / Manual / Read-Only / Restricted coordinator for `SKL-AUDIT-001`.
 
-- this Auditor is not technically implemented;
-- no runtime has been selected;
-- no model has been approved;
-- no tools are connected;
-- no audit schedule is active;
-- no audit log exists;
-- no technical kill switch has been tested;
-- no access-control implementation exists;
-- no audit cases have been executed;
-- no performance record exists;
-- the Agent must not be described as Active.
-
-Current truthful status:
-
-> Designing — Specification Draft.
+- no LLM or model is connected;
+- no external tools or services are connected;
+- no audit schedule, background worker, queue, persistent memory, or Agent-to-Agent delegation exists;
+- generated run evidence is stored only under ignored `.amo-os/` paths;
+- the Auditor has zero canonical-write authority and cannot implement, approve, close, or self-certify corrections;
+- its first completion-claim audit cases and read-only guarantees are deterministically tested;
+- the Agent is `Implemented`, not `Active`.
 
 ---
 
@@ -139,10 +131,10 @@ FINAL HUMAN AUTHORITY:
 Amo
 
 CURRENT STATUS:
-Designing
+Implemented — not Active
 
 INITIAL OPERATING MODE:
-Read-Only Audit and Recommendation
+Local / Manual / Read-Only / Restricted
 ```
 
 ---
@@ -1488,7 +1480,7 @@ Proposed Skills:
 | SKL-AUDIT-007 | `verify-incident-closure` | Review incident closure evidence |
 | SKL-AUDIT-008 | `verify-human-override` | Test pause and reactivation controls |
 
-These Skills are not yet implemented.
+Only `SKL-AUDIT-001` is implemented for the restricted pilot. `SKL-AUDIT-002` through `SKL-AUDIT-008` remain Designing and cannot be routed or executed.
 
 ---
 
@@ -2125,6 +2117,7 @@ The Auditor may not approve its own specification changes.
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 2026-08-05 | Initial complete design specification | Active Draft |
+| 0.2 | 2026-08-16 | Phase 6B restricted local manual read-only implementation of `SKL-AUDIT-001`; no activation or expanded authority | Implemented / Not Active |
 
 ---
 
@@ -2326,7 +2319,7 @@ ID:
 AGT-AUDIT-001
 
 STATUS:
-Designing
+Implemented — not Active
 
 MISSION:
 Independently verify evidence, authority, control, completion, and recoverability.
@@ -2353,7 +2346,7 @@ MAIN RISK:
 Losing independence or creating unsupported findings
 
 CURRENT RESTRICTIONS:
-Manual, read-only, no persistent memory, no tools, no external communication
+Local, manual, read-only, no persistent memory, no external tools or communication, and one explicit completion-claim Skill only
 
 NEXT STEP:
 Prepare synthetic audit cases and audit the Foundation packaging process

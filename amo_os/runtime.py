@@ -11,13 +11,22 @@ import uuid
 from .foundation import Foundation
 from .registry import RegistryError, RegistryReader
 from .session import SessionContext, SessionError, SessionStore
-from .agents import AgentPlan, AgentRequest, ChiefExecutiveAgent
+from .agents import (
+    AgentPlan,
+    AgentRequest,
+    AuditorPlan,
+    AuditorRequest,
+    ChiefExecutiveAgent,
+    InternalSystemsAuditor,
+)
 from .skills import (
+    AuditCompletionClaimRequest,
     SkillOutput,
     TaskLifecycleRequest,
     DecisionPromotionRequest,
     manage_task_lifecycle,
     promote_chat_decisions,
+    audit_completion_claim,
     prepare_session_start_brief,
     session_end_handoff,
 )
@@ -27,7 +36,7 @@ SkillImplementation = Callable[
     [Foundation, Optional[datetime], Optional[SessionContext]],
     SkillOutput,
 ]
-AgentImplementation = Callable[[Foundation, Optional[datetime], AgentRequest], AgentPlan]
+AgentImplementation = Callable[[Foundation, Optional[datetime], object], object]
 
 
 def _prepare_session_start(
@@ -61,17 +70,30 @@ def _chief_executive(
 ) -> AgentPlan:
     return ChiefExecutiveAgent(foundation).plan(request, now)
 
+
+def _internal_systems_auditor(
+    foundation: Foundation,
+    now: Optional[datetime],
+    request: AuditorRequest,
+) -> AuditorPlan:
+    return InternalSystemsAuditor(foundation).plan(request, now)
+
 IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
     "prepare-session-start-brief": _prepare_session_start,
     "session-end-handoff": session_end_handoff,
     "manage-task-lifecycle": _manage_task_lifecycle,
     "promote-chat-decisions-to-source-of-truth": _promote_chat_decisions,
+    "audit-completion-claim": audit_completion_claim,
 }
 
 AGENT_IMPLEMENTATIONS: Dict[str, AgentImplementation] = {
     "Chief Executive Agent": _chief_executive,
+    "Internal Systems Auditor": _internal_systems_auditor,
 }
-AGENT_COMMAND_ALIASES = {"chief-executive": "Chief Executive Agent"}
+AGENT_COMMAND_ALIASES = {
+    "chief-executive": "Chief Executive Agent",
+    "internal-systems-auditor": "Internal Systems Auditor",
+}
 
 
 class SkillRunFailed(RuntimeError):
@@ -144,7 +166,7 @@ class Runtime:
     def run_agent(
         self,
         agent_name: str,
-        agent_request: AgentRequest,
+        agent_request: object,
     ) -> AgentRunResult:
         """Run one explicitly mapped Agent; no background continuation exists."""
 
@@ -188,15 +210,15 @@ class Runtime:
             "agent_id": agent_id,
             "agent_name": agent_name,
             "timestamp": timestamp_text,
-            "request_id": agent_request.request_id,
-            "requester": agent_request.requester,
+            "request_id": getattr(agent_request, "request_id", "Unverified"),
+            "requester": getattr(agent_request, "requester", "Unverified"),
             "objective": (
                 "[REDACTED: possible secret]"
-                if any(marker in agent_request.objective for marker in ("ghp_", "sk-", "AKIA", "PRIVATE KEY"))
-                else agent_request.objective
+                if any(marker in getattr(agent_request, "objective", "") for marker in ("ghp_", "sk-", "AKIA", "PRIVATE KEY"))
+                else getattr(agent_request, "objective", "Unverified")
             ),
-            "target_project": agent_request.target_project or None,
-            "approval_state": agent_request.approval_state,
+            "target_project": getattr(agent_request, "target_project", "") or None,
+            "approval_state": getattr(agent_request, "approval_state", "Read-only audit only"),
             "specification_path": specification_path,
             "selected_skill": None,
             "skill_run_id": None,
@@ -210,6 +232,16 @@ class Runtime:
             "automation": "None",
             "persistent_memory": "None",
         }
+        if isinstance(agent_request, AuditorRequest):
+            record.update({
+                "audit_id": agent_request.audit_id,
+                "claim": agent_request.claim,
+                "evidence_references": list(agent_request.evidence_references),
+                "audit_result": None,
+                "missing_evidence": None,
+                "conflicts": None,
+                "recommendation": None,
+            })
         if implementation is None:
             record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             raise AgentRunFailed(error_summary or "Agent execution refused.", record_path)
@@ -248,6 +280,12 @@ class Runtime:
                             apply=False,
                         ),
                     )
+                elif plan.operation == "audit-completion-claim":
+                    assert isinstance(agent_request, AuditorRequest)
+                    skill_result = self.run_skill(
+                        plan.selected_skill,
+                        audit_request=agent_request.to_skill_request(),
+                    )
             if skill_result is not None:
                 output += "\nSELECTED SKILL RESULT\n\n" + skill_result.output
             output_path.write_text(output, encoding="utf-8")
@@ -255,12 +293,42 @@ class Runtime:
             record.update({
                 "selected_skill": plan.selected_skill,
                 "skill_run_id": skill_result.run_id if skill_result else None,
-                "read_write_classification": plan.write_classification,
+                "read_write_classification": getattr(
+                    plan, "write_classification", "Read-only generated audit evidence only"
+                ),
                 "result": plan.status,
                 "success": success,
                 "error_category": None if success else "refused_or_unavailable",
                 "error_summary": None if success else plan.message,
             })
+            if isinstance(agent_request, AuditorRequest):
+                audit_text = skill_result.output if skill_result else ""
+
+                def audit_section(label: str, next_labels: tuple[str, ...]) -> str:
+                    marker = f"{label}:\n"
+                    if marker not in audit_text:
+                        return "Unverified"
+                    value = audit_text.split(marker, 1)[1]
+                    for next_label in next_labels:
+                        for separator in (
+                            f"\n{next_label}:\n",
+                            f"\n{next_label}: ",
+                        ):
+                            value = value.split(separator, 1)[0]
+                    return value.strip()
+
+                def audit_line(label: str) -> str:
+                    marker = f"{label}: "
+                    if marker not in audit_text:
+                        return "Unverified"
+                    return audit_text.split(marker, 1)[1].splitlines()[0].strip()
+
+                record.update({
+                    "audit_result": audit_line("Result"),
+                    "missing_evidence": audit_section("Missing Evidence", ("Conflicts",)),
+                    "conflicts": audit_section("Conflicts", ("Result",)),
+                    "recommendation": audit_line("Recommended Corrective Action"),
+                })
             record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             return AgentRunResult(run_id, output, output_path, record_path, success)
         except Exception as exc:
@@ -275,6 +343,7 @@ class Runtime:
         context_file: Optional[Path] = None,
         task_request: Optional[TaskLifecycleRequest] = None,
         decision_request: Optional[DecisionPromotionRequest] = None,
+        audit_request: Optional[AuditCompletionClaimRequest] = None,
     ) -> SkillRunResult:
         """Run one explicitly mapped Skill and preserve a structured record."""
 
@@ -307,6 +376,10 @@ class Runtime:
                 raise RegistryError(
                     "Decision-promotion arguments are supported only for promote-chat-decisions-to-source-of-truth."
                 )
+            if audit_request is not None and entry.name != "audit-completion-claim":
+                raise RegistryError(
+                    "Audit arguments are supported only for audit-completion-claim."
+                )
             if entry.name == "prepare-session-start-brief":
                 self.session_store.ensure_can_start()
             elif entry.name == "session-end-handoff":
@@ -318,6 +391,10 @@ class Runtime:
             elif entry.name == "promote-chat-decisions-to-source-of-truth" and decision_request is None:
                 raise RegistryError(
                     "promote-chat-decisions-to-source-of-truth requires decision-promotion arguments."
+                )
+            elif entry.name == "audit-completion-claim" and audit_request is None:
+                raise RegistryError(
+                    "audit-completion-claim requires explicit audit arguments."
                 )
         except Exception as exc:
             error_summary = str(exc)
@@ -391,6 +468,9 @@ class Runtime:
             elif entry and entry.name == "promote-chat-decisions-to-source-of-truth":
                 assert decision_request is not None
                 execution_context = replace(decision_request, run_id=run_id)
+            elif entry and entry.name == "audit-completion-claim":
+                assert audit_request is not None
+                execution_context = audit_request
             result = implementation(
                 self.foundation,
                 timestamp,

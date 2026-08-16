@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION MANIFEST
 
-Version: 0.6
+Version: 0.7
 Status: Canonical Active Draft  
 Freeze Date: 2026-08-07  
 Owner: Amo
@@ -96,10 +96,10 @@ There are no optional live documents in this freeze set.
 | `08-templates/PROJECT_HANDOFF_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/SKILL_SPEC_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
 | `09-agents/chief-executive-agent/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Implemented — Local / Manual / Restricted |
-| `09-agents/internal-systems-auditor/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Designing |
+| `09-agents/internal-systems-auditor/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Implemented / Not Active |
 | `10-skills/audit-agent-authority/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/audit-backup-evidence/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
-| `10-skills/audit-completion-claim/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
+| `10-skills/audit-completion-claim/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Implemented / Not Active |
 | `10-skills/audit-financial-logic/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/audit-repository-recovery/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/audit-source-of-truth/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
@@ -160,12 +160,12 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Minimum local runtime | Implemented; Phase 5A merged into `main` |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`); `audit-completion-claim` (`SKL-AUDIT-001`, read-only) |
 | Basic session lifecycle | Implemented for manual local use on `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901` |
 | Controlled task-state writes | Implemented for manual explicit apply on `feat/manage-task-lifecycle`; canonical Task Register only |
 | Controlled decision promotion | Implemented for manual proposal plus exact explicit apply on `feat/decision-promotion`; Decision Log plus narrow current-state/portfolio allowlist only |
 | Chief Executive Agent runtime | Implemented — Local / Manual / Restricted; explicit four-Skill coordinator only |
-| Internal Systems Auditor runtime | Not Implemented |
+| Internal Systems Auditor runtime | Implemented — Local / Manual / Read-Only / Restricted; independent, explicit one-Skill mapping, zero canonical-write authority |
 | External connections | None |
 | Automation | None |
 | Persistent runtime memory | None |
@@ -180,8 +180,8 @@ The Phase 4A freeze passes only when:
 - no unexpected populated duplicate exists;
 - 17 Agent IDs and 32 Skill IDs are unique;
 - every detailed specification path resolves;
-- Chief Executive Agent is Implemented in Local / Manual / Restricted mode; the other 16 Agents remain Designing and none is Active;
-- `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth` are Implemented, the other 28 registered Skills remain Designing, and no Skill is Active;
+- Chief Executive Agent and Internal Systems Auditor are Implemented in their restricted manual modes; the other 15 Agents remain Designing and none is Active;
+- `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, `promote-chat-decisions-to-source-of-truth`, and `audit-completion-claim` are Implemented, the other 27 registered Skills remain Designing, and no Skill is Active;
 - references, provenance, privacy, and high-confidence secret scans pass;
 - the Manifest and Inventory match the filesystem;
 - `foundation-v0.1` remains fixed at the verified documentation Foundation while local and remote `main` may advance only through approved runtime changes;

@@ -1,13 +1,13 @@
 # AMO OS FOUNDATION
 
-Version: 0.3
+Version: 0.4
 Status: Canonical Active Draft  
 Canonicalization Date: 2026-08-07  
 Owner: Amo
 
 ## Purpose
 
-Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime provides Foundation health checks and four manually invoked, restricted Skills.
+Amo OS Foundation is the operating framework and prerequisite for Amo's project portfolio. It defines authority, governance, operating controls, continuity, registers, templates, and Agent and Skill capabilities. A minimum local runtime provides Foundation health checks, five manually invoked restricted Skills, and two independent restricted Agents.
 
 It is not a normal portfolio project and does not compete with Atlas, Morteza Carwash, Tarane Tattoo, or Alireza / Personal Platform in project priority rankings.
 
@@ -33,7 +33,7 @@ Read these root files first:
 - `08-templates/` — approved reusable templates.
 - `09-agents/` — detailed Agent specifications.
 - `10-skills/` — detailed Skill specifications and deferred capability placeholders.
-- `amo_os/` — minimum local Python runtime and four explicit Skill implementations.
+- `amo_os/` — minimum local Python runtime, five explicit Skill implementations, and two explicit Agent mappings.
 - `tests/` — deterministic local runtime and safety tests.
 - `archive/` — protected canonicalization evidence and historical sources; not current authority.
 
@@ -51,9 +51,9 @@ Generated runtime evidence is written under `.amo-os/runs/` and `.amo-os/session
 
 ## Capability Truth
 
-`AGT-EXEC-001` — Chief Executive Agent is `Implemented` for local, manual, restricted coordination; the other 16 Agents remain `Designing`, and no Agent is `Active`.
+`AGT-EXEC-001` — Chief Executive Agent is `Implemented` for local, manual, restricted coordination. `AGT-AUDIT-001` — Internal Systems Auditor is `Implemented` for local, manual, read-only, restricted completion-claim audits. The other 15 Agents remain `Designing`, and no Agent is `Active`.
 
-`prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), and `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) are `Implemented` for local, manual, restricted invocation. The other 28 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
+`prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`), and `audit-completion-claim` (`SKL-AUDIT-001`) are `Implemented` for local, manual, restricted invocation. The audit Skill is read-only. The other 27 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
 
 ## Minimum Local Runtime
 
@@ -93,6 +93,23 @@ python3 -m amo_os skill session-end-handoff --context-file /path/to/context.json
 
 The runtime copies validated context into ignored generated evidence. It does
 not automatically update `CURRENT_STATE.md` or any Register.
+
+Run a manual, read-only completion-claim audit:
+
+```bash
+python3 -m amo_os agent internal-systems-auditor \
+  --request-id REQ-AUDIT-001 --requester Amo \
+  --objective "Audit an Agent status claim." \
+  --audit-id AUD-ORG-001 \
+  --claim "AGT-EXEC-001 is Implemented but not Active." \
+  --subject AGT-EXEC-001 --claimed-status Implemented \
+  --audit-evidence 07-registers/AGENT_REGISTRY.md \
+  --audit-evidence 09-agents/chief-executive-agent/AGENT_SPEC.md
+```
+
+This route evaluates supplied local evidence and writes only ignored generated
+audit evidence. It cannot change a Registry, Task, Decision, finding, or other
+canonical source.
 
 Preview a controlled Task Register transition (this never writes):
 

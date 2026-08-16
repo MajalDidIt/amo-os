@@ -1,6 +1,6 @@
 # AMO OS — CHANGE REGISTER
 
-Version: 0.4
+Version: 0.5
 Owner: Amo  
 Authority: Central Organizational Change Record  
 Primary Language: English  
@@ -2685,6 +2685,70 @@ README were updated on `feat/restricted-chief-executive`.
 
 `AGT-EXEC-001` is Implemented in Local / Manual / Restricted mode, not Active
 or autonomous. The other 16 Agents remain Designing.
+
+---
+
+## CHG-RUNTIME-2026-006 — Add Restricted Internal Systems Auditor
+
+### Category
+
+Technical, Agent, Skill, Governance, and Assurance.
+
+### Impact
+
+C2 — Major.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Purpose
+
+Implement the first independent Auditor, `AGT-AUDIT-001`, and only
+`SKL-AUDIT-001` to determine whether explicit completion claims are supported
+by local evidence.
+
+### Authority and Independence
+
+- the Auditor is Local / Manual / Read-Only / Restricted and reports directly
+  to Amo; it has no dependency on Chief approval or output;
+- explicit implementation maps reject unknown modules and every Designing audit
+  Skill; only `audit-completion-claim` can be routed;
+- it reads only live canonical sources or explicitly supplied local `.amo-os/`
+  evidence, never external systems, secrets, archives as authority, or arbitrary
+  file paths;
+- it has zero canonical-write authority and cannot fix findings, transition
+  tasks, promote decisions, close its own finding, modify its specification, or
+  expand its permissions.
+
+### Validation and Real Audit Scope
+
+- deterministic tests cover supported, missing, false-status, specification-only,
+  backup, recovery, task, and conflicting-evidence claims, explicit registration,
+  read-only byte preservation, independence, no background work, and prior
+  runtime regression;
+- each run is synchronous, manually initiated, and writes only ignored generated
+  evidence under `.amo-os/runs/` and `.amo-os/agents/`;
+- controlled real audits evaluate `AGT-EXEC-001` as Implemented but not Active
+  and reject an unsupported Atlas repository-recovery claim without modifying
+  any canonical record.
+
+### Limitations
+
+The Auditor implements no other audit Skill, has no LLM, network, external
+service, automation, schedule, persistent memory, Agent delegation, finding
+register, remediation capability, or Active status.
+
+### Files and Outcome
+
+`amo_os/agents/internal_systems_auditor.py`,
+`amo_os/skills/audit_completion_claim.py`, the existing runtime/CLI/registry,
+Auditor tests, Current State, both Registries, both specifications, this Change
+Register, Manifest, Inventory, and README were updated on
+`feat/restricted-internal-auditor`.
+
+`AGT-AUDIT-001` and `SKL-AUDIT-001` are Implemented, not Active. The remaining
+15 Agents and 27 Skills are Designing.
 
 ---
 

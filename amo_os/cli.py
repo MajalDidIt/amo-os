@@ -8,8 +8,8 @@ from typing import List, Optional, Sequence
 from .foundation import Foundation, FoundationError
 from .registry import RegistryError, RegistryReader
 from .runtime import AGENT_IMPLEMENTATIONS, AgentRunFailed, IMPLEMENTATIONS, Runtime, SkillRunFailed
-from .agents import AgentRequest
-from .skills import DecisionPromotionRequest, TaskLifecycleRequest
+from .agents import AgentRequest, AuditorRequest
+from .skills import AuditCompletionClaimRequest, DecisionPromotionRequest, TaskLifecycleRequest
 
 
 @dataclass(frozen=True)
@@ -183,6 +183,17 @@ def _parser() -> argparse.ArgumentParser:
     skill.add_argument("--promotion-evidence", action="append", default=[], help="Evidence reference for a factual decision claim; may be repeated.")
     skill.add_argument("--supersedes", help="Optional existing Decision ID superseded by this promotion.")
     skill.add_argument("--proposal-hash", help="Required with --apply for decision promotion; copy it from the proposal.")
+    skill.add_argument("--audit-id", help="Required audit request ID for audit-completion-claim.")
+    skill.add_argument("--claim", help="Required claim text for audit-completion-claim.")
+    skill.add_argument("--subject", help="Required subject of the audit claim.")
+    skill.add_argument("--claimed-status", help="Required status or result being audited.")
+    skill.add_argument("--audit-evidence", action="append", default=[], help="Required canonical or local generated evidence reference; may be repeated.")
+    skill.add_argument("--completion-criteria", help="Optional explicit completion criteria for the audit.")
+    skill.add_argument("--definition-of-done-source", help="Optional authoritative Definition-of-Done source reference.")
+    skill.add_argument("--test-evidence", action="append", default=[], help="Optional test evidence reference; may be repeated.")
+    skill.add_argument("--approval-reference", action="append", default=[], help="Optional approval evidence reference; may be repeated.")
+    skill.add_argument("--commit-reference", action="append", default=[], help="Optional local commit/reference evidence; may be repeated.")
+    skill.add_argument("--known-limitations", help="Optional known limitation statement; not treated as proof.")
     agent = subparsers.add_parser("agent", help="Invoke one mapped Agent manually")
     agent.add_argument("agent_name", help="Explicitly mapped Agent name")
     agent.add_argument("--request-id", required=True, help="Stable request ID supplied by the human operator.")
@@ -205,6 +216,17 @@ def _parser() -> argparse.ArgumentParser:
     agent.add_argument("--promotion-evidence", action="append", default=[], help="Decision evidence reference; may be repeated.")
     agent.add_argument("--supersedes", help="Decision ID potentially superseded by the proposal.")
     agent.add_argument("--apply", action="store_true", help="Rejected by the Agent; invoke the governed Skill directly for any apply.")
+    agent.add_argument("--audit-id", help="Required audit ID for the Internal Systems Auditor.")
+    agent.add_argument("--claim", help="Required audit claim for the Internal Systems Auditor.")
+    agent.add_argument("--subject", help="Required audit subject for the Internal Systems Auditor.")
+    agent.add_argument("--claimed-status", help="Required claimed status/result for the Internal Systems Auditor.")
+    agent.add_argument("--audit-evidence", action="append", default=[], help="Required canonical or .amo-os evidence reference; may be repeated.")
+    agent.add_argument("--completion-criteria", help="Optional explicit completion criteria.")
+    agent.add_argument("--definition-of-done-source", help="Optional Definition-of-Done source reference.")
+    agent.add_argument("--test-evidence", action="append", default=[], help="Optional test evidence reference; may be repeated.")
+    agent.add_argument("--approval-reference", action="append", default=[], help="Optional approval reference; may be repeated.")
+    agent.add_argument("--commit-reference", action="append", default=[], help="Optional local commit/reference; may be repeated.")
+    agent.add_argument("--known-limitations", help="Optional known limitations; not treated as proof.")
     return parser
 
 
@@ -225,10 +247,30 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         runtime = Runtime(foundation)
         if args.command == "agent":
-            agent_request = AgentRequest(
+            common_request = dict(
                 request_id=args.request_id,
                 requester=args.requester,
                 objective=args.objective,
+            )
+            if args.agent_name == "internal-systems-auditor":
+                agent_request = AuditorRequest(
+                    **common_request,
+                    operation=args.operation or "",
+                    audit_id=args.audit_id or "",
+                    claim=args.claim or "",
+                    subject=args.subject or "",
+                    claimed_status=args.claimed_status or "",
+                    evidence_references=tuple(args.audit_evidence),
+                    completion_criteria=args.completion_criteria or "",
+                    definition_of_done_source=args.definition_of_done_source or "",
+                    test_evidence=tuple(args.test_evidence),
+                    approval_references=tuple(args.approval_reference),
+                    commit_references=tuple(args.commit_reference),
+                    known_limitations=args.known_limitations or "",
+                )
+            else:
+                agent_request = AgentRequest(
+                **common_request,
                 operation=args.operation or "",
                 target_project=args.target_project or "",
                 approval_state=args.approval_state,
@@ -246,7 +288,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 promotion_evidence=tuple(args.promotion_evidence),
                 supersedes=args.supersedes or "",
                 apply_requested=args.apply,
-            )
+                )
             try:
                 result = runtime.run_agent(args.agent_name, agent_request)
             except AgentRunFailed as exc:
@@ -264,6 +306,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         task_request = None
         decision_request = None
+        audit_request = None
         if args.skill_name == "manage-task-lifecycle":
             task_request = TaskLifecycleRequest(
                 task_id=args.task_id or "",
@@ -286,12 +329,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 apply=args.apply,
                 proposal_hash=args.proposal_hash,
             )
+        if args.skill_name == "audit-completion-claim":
+            audit_request = AuditCompletionClaimRequest(
+                audit_id=args.audit_id or "",
+                claim=args.claim or "",
+                subject=args.subject or "",
+                claimed_status=args.claimed_status or "",
+                evidence_references=tuple(args.audit_evidence),
+                completion_criteria=args.completion_criteria or "",
+                definition_of_done_source=args.definition_of_done_source or "",
+                test_evidence=tuple(args.test_evidence),
+                approval_references=tuple(args.approval_reference),
+                commit_references=tuple(args.commit_reference),
+                known_limitations=args.known_limitations or "",
+            )
         try:
             result = runtime.run_skill(
                 args.skill_name,
                 context_file=args.context_file,
                 task_request=task_request,
                 decision_request=decision_request,
+                audit_request=audit_request,
             )
         except SkillRunFailed as exc:
             print(f"Skill: {args.skill_name}")

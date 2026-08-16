@@ -1,6 +1,6 @@
 # AMO OS — FOUNDATION V1 INVENTORY
 
-Version: 0.6
+Version: 0.7
 Status: Canonical Active Draft  
 Inventory Date: 2026-08-07  
 Owner: Amo
@@ -161,13 +161,13 @@ Deferred zero-byte:
 ## 11. Agents — 2 populated
 
 - `09-agents/chief-executive-agent/AGENT_SPEC.md` — `AGT-EXEC-001` — Implemented; Local / Manual / Restricted
-- `09-agents/internal-systems-auditor/AGENT_SPEC.md` — `AGT-AUDIT-001` — Designing
+- `09-agents/internal-systems-auditor/AGENT_SPEC.md` — `AGT-AUDIT-001` — Implemented; Local / Manual / Read-Only / Restricted; not Active
 
 ## 12. Skills — 16 populated, 1 deferred
 
 Populated:
 
-- `10-skills/audit-completion-claim/SKILL_SPEC.md` — `SKL-AUDIT-001` — Designing
+- `10-skills/audit-completion-claim/SKILL_SPEC.md` — `SKL-AUDIT-001` — Implemented; Local / Manual / Read-Only / Restricted; not Active
 - `10-skills/audit-agent-authority/SKILL_SPEC.md` — `SKL-AUDIT-002` — Designing
 - `10-skills/audit-source-of-truth/SKILL_SPEC.md` — `SKL-AUDIT-003` — Designing
 - `10-skills/audit-backup-evidence/SKILL_SPEC.md` — `SKL-AUDIT-004` — Designing
@@ -226,7 +226,7 @@ Verified minimum runtime controls:
 The following capabilities remain unimplemented:
 
 - Chief Executive Agent runtime — `Implemented`; Local / Manual / Restricted; explicit four-Skill coordinator only;
-- Internal Systems Auditor runtime — `Not Implemented`;
+- Internal Systems Auditor runtime — `Implemented`; Local / Manual / Read-Only / Restricted; explicit one-Skill independent auditor, zero canonical-write authority;
 - automation — `None`;
 - persistent runtime memory — `None`.
 

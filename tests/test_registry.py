@@ -64,7 +64,7 @@ class RegistryTests(unittest.TestCase):
                     registry.skill("prepare-session-start-brief")
                 )
 
-    def test_implementation_map_is_explicit_and_limited_to_four_skills(self) -> None:
+    def test_implementation_map_is_explicit_and_limited_to_five_skills(self) -> None:
         self.assertEqual(
             list(IMPLEMENTATIONS),
             [
@@ -72,11 +72,15 @@ class RegistryTests(unittest.TestCase):
                 "session-end-handoff",
                 "manage-task-lifecycle",
                 "promote-chat-decisions-to-source-of-truth",
+                "audit-completion-claim",
             ],
         )
 
-    def test_agent_implementation_map_is_explicit_and_singleton(self) -> None:
-        self.assertEqual(list(AGENT_IMPLEMENTATIONS), ["Chief Executive Agent"])
+    def test_agent_implementation_map_is_explicit_and_limited_to_two_agents(self) -> None:
+        self.assertEqual(
+            list(AGENT_IMPLEMENTATIONS),
+            ["Chief Executive Agent", "Internal Systems Auditor"],
+        )
 
 
 if __name__ == "__main__":

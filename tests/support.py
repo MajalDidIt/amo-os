@@ -40,9 +40,13 @@ Business recovery:
 | Agent ID | Name | Type | Criticality | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|---|---|
 | `AGT-EXEC-001` | Chief Executive Agent | Executive | Tier 1 | Implemented | Detailed | `09-agents/chief-executive-agent/AGENT_SPEC.md` |
+| `AGT-AUDIT-001` | Internal Systems Auditor | Independent Audit | Tier 0 | Implemented | Detailed | `09-agents/internal-systems-auditor/AGENT_SPEC.md` |
 """,
     "09-agents/chief-executive-agent/AGENT_SPEC.md": (
         "# CHIEF EXECUTIVE AGENT\n\nAgent ID: AGT-EXEC-001\n"
+    ),
+    "09-agents/internal-systems-auditor/AGENT_SPEC.md": (
+        "# INTERNAL SYSTEMS AUDITOR\n\nAgent ID: AGT-AUDIT-001\n"
     ),
     "07-registers/SKILL_REGISTRY.md": """# SKILL REGISTRY
 
@@ -52,6 +56,7 @@ Business recovery:
 | `SKL-OPS-002` | manage-task-lifecycle | Implemented | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
 | `SKL-OPS-006` | session-end-handoff | Implemented | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
 | `SKL-GOV-001` | promote-chat-decisions-to-source-of-truth | Implemented | Detailed | `10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md` |
+| `SKL-AUDIT-001` | audit-completion-claim | Implemented | Detailed | `10-skills/audit-completion-claim/SKILL_SPEC.md` |
 """,
     "07-registers/DECISION_LOG.md": """# DECISION LOG
 
@@ -72,6 +77,9 @@ Atlas remains the first project to recover.
     ),
     "10-skills/promote-chat-decisions-to-source-of-truth/SKILL_SPEC.md": (
         "# DECISION PROMOTION\n\nSkill ID: SKL-GOV-001\n"
+    ),
+    "10-skills/audit-completion-claim/SKILL_SPEC.md": (
+        "# AUDIT COMPLETION CLAIM\n\nSkill ID: SKL-AUDIT-001\n"
     ),
     "05-operations/TASK_MANAGEMENT_POLICY.md": """# TASK MANAGEMENT POLICY
 

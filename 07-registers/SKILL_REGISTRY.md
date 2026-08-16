@@ -1,6 +1,6 @@
 # AMO OS — SKILL REGISTRY
 
-Version: 0.6
+Version: 0.7
 Status: Canonical Active Draft  
 Registry Date: 2026-08-16
 Owner: Amo
@@ -29,8 +29,8 @@ Permitted lifecycle statuses:
 - Detailed Skills: 16.
 - Registry-only candidate Skills: 16.
 - Total registered Skill identities: 32.
-- Designing Skills: 28.
-- Implemented Skills: 4 — `SKL-GOV-001`, `SKL-OPS-001`, `SKL-OPS-002`, and `SKL-OPS-006`.
+- Designing Skills: 27.
+- Implemented Skills: 5 — `SKL-AUDIT-001`, `SKL-GOV-001`, `SKL-OPS-001`, `SKL-OPS-002`, and `SKL-OPS-006`.
 - Experimental Skills: 0.
 - Active Skills: 0.
 - `shared-localization` is not registered and has no ID.
@@ -43,12 +43,13 @@ Implemented execution modes are recorded separately from lifecycle status:
 | manage-task-lifecycle | `SKL-OPS-002` | Implemented | Local / Manual / Restricted |
 | session-end-handoff | `SKL-OPS-006` | Implemented | Local / Manual / Restricted |
 | promote-chat-decisions-to-source-of-truth | `SKL-GOV-001` | Implemented | Local / Manual / Restricted |
+| audit-completion-claim | `SKL-AUDIT-001` | Implemented | Local / Manual / Read-Only / Restricted |
 
 ## 4. Detailed Skills
 
 | Skill ID | Name | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|
-| `SKL-AUDIT-001` | audit-completion-claim | Designing | Detailed | `10-skills/audit-completion-claim/SKILL_SPEC.md` |
+| `SKL-AUDIT-001` | audit-completion-claim | Implemented | Detailed | `10-skills/audit-completion-claim/SKILL_SPEC.md` |
 | `SKL-AUDIT-002` | audit-agent-authority | Designing | Detailed | `10-skills/audit-agent-authority/SKILL_SPEC.md` |
 | `SKL-AUDIT-003` | audit-source-of-truth | Designing | Detailed | `10-skills/audit-source-of-truth/SKILL_SPEC.md` |
 | `SKL-AUDIT-004` | audit-backup-evidence | Designing | Detailed | `10-skills/audit-backup-evidence/SKILL_SPEC.md` |
