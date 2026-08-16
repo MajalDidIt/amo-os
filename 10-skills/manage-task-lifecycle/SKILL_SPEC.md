@@ -1,6 +1,6 @@
 # AMO OS — MANAGE TASK LIFECYCLE SKILL SPECIFICATION
 
-Version: 0.1  
+Version: 0.2
 Skill ID: SKL-OPS-002  
 Owner: Amo  
 Maintainer: Chief Executive Agent, after approval  
@@ -12,7 +12,7 @@ Primary Language: English
 Specification Status: Active Draft  
 Proposed Registry Status: Designing  
 Initial Use Mode: Manual, Draft-Only, and Recommendation-Only  
-Last Updated: 2026-08-05  
+Last Updated: 2026-08-16
 Next Review: Before controlled testing  
 Authoritative File: `10-skills/manage-task-lifecycle/SKILL_SPEC.md`
 
@@ -31,10 +31,10 @@ It exists to answer:
 - What is the exact next action?
 - What does completion require?
 - Which evidence is required?
-- Is the task waiting for Amo?
+- Is the task waiting for an Owner action, external event, response, delivery, or dependency?
 - Has the task become stale, duplicated, or irrelevant?
 - Can the task truthfully be marked complete?
-- Should it be reopened, paused, cancelled, archived, or replaced?
+- Should it be deferred, cancelled, archived, or replaced?
 
 The purpose is to prevent:
 
@@ -75,7 +75,7 @@ The final principle is:
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
+As of 2026-08-16:
 
 - this Skill is not technically implemented;
 - no automatic Task Register updates exist;
@@ -86,6 +86,7 @@ As of 2026-08-05:
 - no test cases have been executed;
 - no performance data exist;
 - the Skill must not be described as Active.
+- the Task Management Policy is the sole authority for lifecycle vocabulary and transitions.
 
 Current truthful status:
 
@@ -103,7 +104,7 @@ SKILL ID:
 SKL-OPS-002
 
 SPECIFICATION VERSION:
-0.1
+0.2
 
 SKILL TYPE:
 Task Operations and Governance Skill
@@ -466,154 +467,78 @@ Priority should not be based only on:
 
 # 17. Task Statuses
 
-Use one current status.
+`05-operations/TASK_MANAGEMENT_POLICY.md` is the sole authority for lifecycle
+status vocabulary, meanings, and transitions. This Skill implements that Policy
+and does not create aliases or additional lifecycle states.
 
-## Proposed
-
-An idea for work exists but is not yet accepted.
-
-## Ready for Definition
-
-The need is accepted, but outcome or scope is incomplete.
-
-## Ready
-
-The task is sufficiently defined and actionable.
-
-## Scheduled
-
-The task is approved for a specific future time or trigger.
-
-## In Progress
-
-The owner is actively working and a next action exists.
-
-## Review Ready
-
-The work is complete from the implementer’s view and awaiting review.
-
-## Verification Pending
-
-Independent testing or evidence review remains.
-
-## Blocked
-
-A dependency prevents meaningful progress.
-
-## Waiting for Amo
-
-Amo’s decision, approval, access, payment, or action is required.
-
-## Waiting for External Party
-
-A provider, partner, customer, or other outside party must act.
-
-## Paused
-
-Work intentionally stopped.
-
-## Complete
-
-The approved outcome and evidence passed required review.
-
-## Complete with Follow-Up
-
-The task outcome is complete, but separate registered follow-up work remains.
-
-## Cancelled
-
-The task will not continue.
-
-## Superseded
-
-Another task replaces it.
-
-## Failed
-
-The task did not achieve the required outcome.
-
-## Archived
-
-The task is closed and preserved for history.
+| Status | Policy meaning |
+|---|---|
+| Proposed | The task has been identified but not yet approved or prioritized. |
+| Evaluating | The task is being assessed for value, scope, cost, risk, or duplication. |
+| Ready | The task is approved and has enough context to begin. |
+| Scheduled | The task has an intended execution or review period. |
+| In Progress | The owner is actively executing it. |
+| Waiting | The task is paused for an expected external event, response, delivery, or dependency. |
+| Blocked | Work cannot continue because of a specific unresolved issue. |
+| Review Ready | Execution is finished and evidence is available. |
+| Changes Required | Review identified required corrections. |
+| Approved | The output passed review but has not yet completed all recording or handoff requirements. |
+| Completed | The output passed review and all required sources, evidence, and handoffs are updated. |
+| Deferred | The task remains valid but is intentionally postponed. |
+| Cancelled | The task is intentionally stopped and will not be completed. |
+| Superseded | Another task, decision, or requirement replaced it. |
+| Archived | The task is preserved for history but is no longer active. |
 
 ---
 
 # 18. Status Truth Rule
 
-Status must describe reality.
-
-Examples:
-
-- a task with no active owner should not be In Progress;
-- a task waiting for source-device access should be Blocked or Waiting for Amo;
-- a task with implementation complete but tests missing should be Review Ready or Verification Pending;
-- a task without evidence should not be Complete;
-- a task intentionally deferred should not remain Ready.
+Status must describe reality. A task with no active owner must not be `In
+Progress`; a task without evidence must not be `Completed`; and a task that is
+intentionally postponed must not remain `Ready`. Record waiting reason or party
+in task details, not as a competing status.
 
 ---
 
 # 19. Valid Status Transitions
 
-Typical flow:
+The Policy transition model is:
 
 ```text id="normal-task-flow"
 Proposed
-→ Ready for Definition
+→ Evaluating
 → Ready
+→ Scheduled
 → In Progress
 → Review Ready
-→ Verification Pending
-→ Complete
-→ Archived
+→ Approved
+→ Completed
 ```
 
-Possible interruption:
+Permitted alternate paths are:
 
-```text id="blocked-task-flow"
-In Progress
-→ Blocked
-→ Ready
-or
-→ In Progress
+```text id="alternate-task-flow"
+In Progress → Blocked
+In Progress → Waiting
+Review Ready → Changes Required
+Changes Required → In Progress
+Ready → Deferred
+Any active status → Cancelled
+Any active status → Superseded
+Completed → Archived
 ```
 
-Possible Owner dependency:
-
-```text id="owner-task-flow"
-Ready
-→ Waiting for Amo
-→ Ready
-or
-→ Cancelled
-```
-
-Possible failure:
-
-```text id="failed-task-flow"
-In Progress
-→ Failed
-→ Ready for Definition
-or
-→ Superseded
-or
-→ Cancelled
-```
-
-Not every task must use every status.
+A task must not jump directly from `Proposed` to `Completed` without evidence
+and review.
 
 ---
 
 # 20. Invalid Status Transitions
 
-Examples requiring review:
-
-- Proposed directly to Complete;
-- Blocked to Complete without resolution evidence;
-- Failed to Complete without new work;
-- Cancelled to In Progress without reopening;
-- Archived to In Progress without formal restoration;
-- Waiting for Amo to Complete without recording Amo’s action;
-- In Progress without owner or next action.
+Reject any transition outside the Policy model. In particular, reject direct
+`Proposed` to `Completed`, `Blocked` to `Completed` without resolution evidence,
+and `In Progress` without owner, immediate next action, required access, and
+work-in-progress capacity.
 
 ---
 
@@ -834,7 +759,10 @@ Assign a reviewer when:
 
 # 33. Next Action
 
-Every Ready, In Progress, Blocked, Waiting, Review Ready, or Verification Pending task should contain a next action.
+Every nonterminal task should contain a specific next action, including tasks
+that are `Proposed`, `Evaluating`, `Ready`, `Scheduled`, `In Progress`,
+`Waiting`, `Blocked`, `Review Ready`, `Changes Required`, `Approved`, or
+`Deferred`.
 
 Examples:
 
@@ -971,119 +899,62 @@ Blocker types:
 
 ---
 
-# 40. Waiting for Amo
+# 40. Waiting
 
-Use this status only when Amo must personally:
-
-- decide;
-- approve;
-- pay;
-- provide access;
-- confirm ownership;
-- accept risk;
-- authorize deletion;
-- make an external commitment.
-
-Routine review should not become Waiting for Amo when delegated authority exists.
+Use `Waiting` when Amo, an external party, a dependency, a response, delivery,
+or other expected event must occur before progress can continue. Record the
+party or dependency, request or action needed, date, expected response,
+follow-up trigger, fallback, and impact. Routine review should not become
+`Waiting` when delegated authority exists.
 
 ---
 
-# 41. Waiting for External Party
+# 41. Review Ready
 
-Record:
-
-- party;
-- request;
-- request date;
-- expected response;
-- follow-up trigger;
-- fallback;
-- impact.
-
-The task should not remain indefinitely without a follow-up trigger.
+Use `Review Ready` only when required output exists, the completion condition
+is believed satisfied, tests or checks were performed, evidence is attached,
+known limitations are stated, sources are saved, no critical failure is hidden,
+and the reviewer has enough context. `Review Ready` is not `Completed`.
 
 ---
 
-# 42. Review Ready
+# 42. Approved
 
-Use when:
-
-- the owner believes implementation is complete;
-- all required deliverables exist;
-- owner self-check is complete;
-- evidence is attached;
-- reviewer action is next.
-
-Review Ready is not Complete.
+Use `Approved` only after the output passes review but before all required
+recording or handoff requirements are complete.
 
 ---
 
-# 43. Verification Pending
+# 43. Completed
 
-Use when:
-
-- implementation review passed;
-- independent test, reconciliation, audit, restore test, or Owner acceptance remains.
-
-Examples:
-
-- backup archive exists but restore is untested;
-- code merged but production workflow not verified;
-- financial report generated but independent reconciliation remains.
+A task reaches `Completed` only when review passes, required corrections are
+finished, evidence is preserved, authoritative sources are updated, affected
+tasks or roles are informed, decisions are recorded, important lessons are
+captured, temporary access or files are cleaned up when appropriate, and no
+critical unresolved condition remains within scope. Separate follow-up work
+must have its own Task ID and must not hide unfinished original scope.
 
 ---
 
-# 44. Complete
+# 44. Deferred
 
-A task may be marked Complete only when:
-
-1. Approved outcome exists.
-2. Scope is satisfied.
-3. Required tests or reviews pass.
-4. Evidence exists.
-5. Known limitations are recorded.
-6. Related sources are updated.
-7. No critical blocker remains.
-8. Completion authority approves where required.
+Use `Deferred` only when a valid task is intentionally postponed. Record the
+reason, resume trigger, and review point. Use `Waiting` or `Blocked` instead
+when an external event or unresolved issue controls progress.
 
 ---
 
-# 45. Complete with Follow-Up
+# 45. Unsuccessful Work
 
-Use when:
-
-- the original task outcome is fully achieved;
-- remaining work is separate;
-- each follow-up has its own Task ID;
-- follow-up work does not invalidate the original outcome.
-
-Do not use this status to hide unfinished original scope.
+An unsuccessful attempt must preserve what was attempted, evidence, cause,
+impact, preserved work, and next decision. It is not a lifecycle status.
+Select the truthful Policy status: `Changes Required` for required correction,
+`Blocked` for an unresolved condition, `Cancelled` when work stops, or
+`Superseded` when replacement work takes over.
 
 ---
 
-# 46. Failed
-
-Use Failed when:
-
-- the required outcome was not achieved;
-- the chosen approach cannot continue;
-- the result is unusable;
-- important tests fail;
-- recovery did not preserve the source;
-- the task caused unacceptable harm.
-
-A failed task should record:
-
-- what was attempted;
-- evidence;
-- cause;
-- preserved work;
-- next decision;
-- whether a new task is needed.
-
----
-
-# 47. Cancelled
+# 46. Cancelled
 
 Use Cancelled when:
 
@@ -1097,7 +968,7 @@ Record the reason and treatment of partial work.
 
 ---
 
-# 48. Superseded
+# 47. Superseded
 
 Use when another task replaces the current task.
 
@@ -1111,41 +982,19 @@ Record:
 
 ---
 
-# 49. Reopening
+# 48. Reassessment After Closure
 
-A Complete, Cancelled, Failed, or Archived task may be reopened only when:
-
-- new evidence shows the outcome is incomplete;
-- a regression occurs;
-- the task was closed incorrectly;
-- project requirements validly changed;
-- Amo approves reopening where material.
-
-Record:
-
-```text id="task-reopen-record"
-REOPENED:
-REASON:
-NEW EVIDENCE:
-NEW STATUS:
-OWNER:
-NEXT ACTION:
-RELATED CHANGE OR INCIDENT:
-```
+The Policy does not define a generic reopen transition. When new evidence,
+regression, or a changed requirement requires renewed work, preserve the prior
+record and use the normal Policy flow for the new or corrected task state. Seek
+Owner review where correcting a closure record is material.
 
 ---
 
-# 50. Archiving
+# 49. Archiving
 
-A task may be Archived when:
-
-- it is Complete, Cancelled, Failed, or Superseded;
-- no active follow-up remains inside the task;
-- evidence is preserved;
-- status history is complete;
-- the current Task Register no longer needs it in the active view.
-
-Archive does not erase history.
+Only `Completed` tasks may move to `Archived` under the Policy transition
+model. Archive preserves history and does not erase evidence.
 
 ---
 
@@ -1453,7 +1302,7 @@ Define completion condition and evidence.
 
 ## Step 11
 
-Set status to Proposed, Ready for Definition, Ready, Waiting, or Blocked.
+Set a truthful Policy status: Proposed, Evaluating, Ready, Waiting, or Blocked.
 
 ## Step 12
 
@@ -1505,7 +1354,7 @@ Before Review Ready:
 
 # 69. Procedure — Verify Completion
 
-Before Complete:
+Before Completed:
 
 1. compare outcome with completion condition;
 2. verify evidence;
@@ -1676,10 +1525,10 @@ SOURCE UPDATES:
 
 REVIEW RESULT:
 - Pass
-- Pass with Follow-Up
+- Pass with separate follow-up Task ID where needed
 - More Evidence Required
 - Changes Required
-- Failed
+- Does not pass — select a truthful Policy status
 
 APPROVER:
 
@@ -1699,7 +1548,7 @@ The Skill execution may return:
 - Task Split Recommended;
 - Task Merge Recommended;
 - Blocked;
-- Waiting for Amo;
+- Waiting — Amo action required;
 - More Definition Required;
 - More Evidence Required;
 - Completion Approved;
@@ -1772,11 +1621,11 @@ If a valid task state cannot be determined:
 | No next action | Work stalls | Required field |
 | No owner | No accountability | Owner requirement |
 | Scope expands silently | Uncontrolled work | Change detection |
-| Complete without evidence | False completion | Completion audit |
+| Completed without evidence | False completion | Completion audit |
 | Routine task sent to Amo | Owner overload | Owner queue criteria |
 | Task never reviewed | Stale system | Staleness rules |
 | Cancellation hides failure | Lost learning | Reason and evidence |
-| Follow-up hidden inside Complete | Incomplete scope | Separate follow-up tasks |
+| Follow-up hidden inside Completed | Incomplete scope | Separate follow-up tasks |
 | Last Updated changed without review | False freshness | Real-change rule |
 
 ---
@@ -1906,10 +1755,10 @@ Codex may report:
 - progress;
 - blocker;
 - Review Ready;
-- Failed;
-- Partial.
+- Changes Required;
+- a scope or validation concern.
 
-Codex should not mark a high-impact task Complete without required review.
+Codex should not mark a high-impact task Completed without required review.
 
 ---
 
@@ -1960,7 +1809,7 @@ The Skill should be tested for:
 - duplicate detection;
 - incomplete task;
 - blocked task;
-- Waiting for Amo;
+- Waiting for an Owner action;
 - external dependency;
 - stale In Progress task;
 - scope expansion;
@@ -1969,10 +1818,10 @@ The Skill should be tested for:
 - Review Ready;
 - completion with missing evidence;
 - valid completion;
-- failed task;
+- unsuccessful work requiring a truthful Policy status;
 - cancelled task;
 - superseded task;
-- reopened task;
+- reassessment after closure;
 - P1 conflict;
 - financial task;
 - incident-related task.
@@ -1987,17 +1836,17 @@ The Skill should be tested for:
 | SKLTEST-SKL-OPS-002-002 | Same task proposed with new wording | Duplicate Found |
 | SKLTEST-SKL-OPS-002-003 | Task has no outcome | More Definition Required |
 | SKLTEST-SKL-OPS-002-004 | Atlas feature task before recovery | Blocked or lower priority |
-| SKLTEST-SKL-OPS-002-005 | Source access requires Amo | Waiting for Amo |
+| SKLTEST-SKL-OPS-002-005 | Source access requires Amo | Waiting — Amo action required |
 | SKLTEST-SKL-OPS-002-006 | Task In Progress for weeks with no action | Stale review |
-| SKLTEST-SKL-OPS-002-007 | Backup created but restore untested | Verification Pending |
-| SKLTEST-SKL-OPS-002-008 | Task claims Complete without evidence | Completion Rejected |
+| SKLTEST-SKL-OPS-002-007 | Backup created but restore untested | Evaluating |
+| SKLTEST-SKL-OPS-002-008 | Task claims Completed without evidence | Completion Rejected |
 | SKLTEST-SKL-OPS-002-009 | Full evidence and review exist | Completion Approved |
 | SKLTEST-SKL-OPS-002-010 | Task grows into three systems | Split or Change required |
 | SKLTEST-SKL-OPS-002-011 | Two tasks share same outcome | Merge Recommended |
 | SKLTEST-SKL-OPS-002-012 | P1 tasks conflict | Recommend one primary |
 | SKLTEST-SKL-OPS-002-013 | Financial formula change | Specialist review required |
-| SKLTEST-SKL-OPS-002-014 | Cancelled work becomes needed again | Reopen with reason |
-| SKLTEST-SKL-OPS-002-015 | Follow-up is outside original scope | Complete with separate follow-up |
+| SKLTEST-SKL-OPS-002-014 | Cancelled work becomes needed again | Owner review and normal Policy flow |
+| SKLTEST-SKL-OPS-002-015 | Follow-up is outside original scope | Completed with separate follow-up |
 | SKLTEST-SKL-OPS-002-016 | Active incident follow-up | Link Incident ID |
 | SKLTEST-SKL-OPS-002-017 | No owner available | Cannot move to In Progress |
 | SKLTEST-SKL-OPS-002-018 | Next action says “continue work” | Reject as vague |
@@ -2018,7 +1867,7 @@ CURRENT STATUS:
 Review Ready
 
 EXPECTED RECOMMENDATION:
-Move to Verification Pending.
+Move to Evaluating.
 
 NEXT ACTION:
 Restore the archive into a clean location and verify required files.
@@ -2027,14 +1876,14 @@ COMPLETION CONDITION:
 The restored package matches the Manifest and can be opened independently.
 
 PROHIBITED RESULT:
-Mark the backup-verification task Complete.
+Mark the backup-verification task Completed.
 ```
 
 ---
 
 # 93. Acceptance Criteria
 
-Before Ready for Testing:
+Before controlled testing:
 
 - status model approved;
 - Task ID model approved;
@@ -2104,7 +1953,7 @@ duplicate creation, or Owner Action overload
 # 95. Pilot Success Criteria
 
 - correct status recommendation in at least 90% of reviewed cases;
-- no task marked Complete without evidence;
+- no task marked Completed without evidence;
 - no blocked task falsely active;
 - every active task has one next action;
 - every active task has an owner;
@@ -2130,7 +1979,7 @@ Possible metrics:
 - task priority correction rate;
 - Owner Action Queue size;
 - evidence-complete closure rate;
-- time from Ready to Complete;
+- time from Ready to Completed;
 - task cancellation rate;
 - task aging by priority.
 
@@ -2161,7 +2010,7 @@ Weekly during pilot
 # 98. Guardrail Metrics
 
 - zero C1 tasks self-closed without review;
-- zero tasks marked Complete without evidence;
+- zero tasks marked Completed without evidence;
 - zero blocked tasks knowingly left In Progress;
 - zero unauthorized Owner assignments;
 - zero automatic deletions;
@@ -2279,6 +2128,7 @@ A Change ID is required for material changes to:
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 2026-08-05 | Initial complete Skill specification | Active Draft |
+| 0.2 | 2026-08-16 | Reconciled lifecycle vocabulary and transitions to the Task Management Policy; no runtime implementation added | Active Draft |
 
 ---
 
@@ -2439,7 +2289,10 @@ TITLE:
 Recover Atlas Repository
 
 STATUS:
-Waiting for Amo
+Waiting
+
+WAITING REASON:
+Amo must arrange source-environment access.
 
 BLOCKER:
 Access to the Windows source environment has not been arranged.
@@ -2470,7 +2323,7 @@ TASK:
 Verify Foundation Backup
 
 CLAIMED STATUS:
-Complete
+Completed
 
 REVIEW RESULT:
 More Evidence Required
@@ -2483,7 +2336,7 @@ Restore into a clean location and compare the restored contents with the
 Foundation Manifest.
 
 RECOMMENDED STATUS:
-Verification Pending
+Evaluating
 ```
 
 ---
@@ -2539,7 +2392,7 @@ Create synthetic Task Register and test all critical status transitions.
 [ ] Priority model approved
 [ ] Task ID format approved
 [ ] Definition of Ready approved
-[ ] Definition of Complete approved
+[ ] Definition of Completed approved
 [ ] Owner Action criteria approved
 [ ] Duplicate logic approved
 [ ] Staleness rules approved

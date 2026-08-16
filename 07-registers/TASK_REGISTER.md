@@ -1,11 +1,11 @@
 # AMO OS — TASK REGISTER
 
-Version: 0.1  
+Version: 0.2
 Owner: Amo  
 Authority: Central Organizational Task Record  
 Primary Language: English  
 Status: Active Draft  
-Last Updated: 2026-08-04
+Last Updated: 2026-08-16
 
 ## 1. Purpose
 
@@ -149,79 +149,73 @@ Strong task:
 
 # 6. Task Statuses
 
-Every task should use one current status.
+The Task Management Policy is the sole authority for task lifecycle status
+vocabulary, meanings, and transitions. This register stores task instances and
+uses the Policy terms exactly.
 
 ## Proposed
 
-The task has been identified but not accepted into the active system.
+The task has been identified but not yet approved or prioritized.
+
+## Evaluating
+
+The task is being assessed for value, scope, cost, risk, or duplication.
 
 ## Ready
 
-The task is sufficiently clear and may begin when prioritized.
+The task is approved and has enough context to begin.
 
 ## Scheduled
 
-The task is assigned to a specific work window, milestone, or release.
+The task has an intended execution or review period.
 
 ## In Progress
 
-The owner is actively working on it.
+The owner is actively executing it.
 
-## Waiting for Input
+## Waiting
 
-Material information or access is required.
-
-## Waiting for Approval
-
-Execution or completion depends on authorized approval.
+The task is paused for an expected external event, response, delivery, or
+dependency. Record the waiting reason, party, or dependency in the task
+details; do not create a competing waiting status.
 
 ## Blocked
 
-A dependency, failure, or external condition prevents progress.
+Work cannot continue because of a specific unresolved issue.
 
 ## Review Ready
 
-The owner believes execution is complete and evidence is available.
+Execution is finished and evidence is available.
 
 ## Changes Required
 
-The reviewer found issues requiring correction.
+Review identified required corrections.
 
-## Monitoring
+## Approved
 
-The task result is implemented but requires observation before closure.
+The output passed review but has not yet completed all recording or handoff
+requirements.
 
 ## Completed
 
-The completion condition has been met and review requirements passed.
-
-## Partially Completed
-
-Some value was delivered, but approved scope remains incomplete.
+The output passed review and all required sources, evidence, and handoffs are
+updated.
 
 ## Deferred
 
-The task remains valid but should not proceed now.
-
-## Paused
-
-Work has temporarily stopped.
+The task remains valid but is intentionally postponed.
 
 ## Cancelled
 
-The task is no longer worth completing.
+The task is intentionally stopped and will not be completed.
 
 ## Superseded
 
-A newer task replaced it.
-
-## Failed
-
-The attempted work did not achieve the required outcome.
+Another task, decision, or requirement replaced it.
 
 ## Archived
 
-The task is preserved for history and removed from normal active views.
+The task is preserved for history but is no longer active.
 
 ---
 
@@ -603,7 +597,7 @@ A task is Ready when:
 - completion condition is defined;
 - required source can be located.
 
-A task with missing material information should remain Proposed, Waiting for Input, or Blocked.
+A task with missing material information should remain Proposed, Evaluating, or Blocked.
 
 ---
 
@@ -740,11 +734,11 @@ The destination environment is verified but source access remains unavailable.
 
 ---
 
-# 25. Waiting for Input
+# 25. Waiting Status
 
-Use `Waiting for Input` when the task can continue after receiving specific information.
-
-The record should state exactly what is missing.
+Use `Waiting` when the task can continue after a specific input, approval,
+external event, response, delivery, or dependency. The record should state
+exactly what is missing and who or what is awaited.
 
 Weak:
 
@@ -756,20 +750,11 @@ Strong:
 
 ---
 
-# 26. Waiting for Approval
+# 26. Approval Context for `Waiting`
 
-Use `Waiting for Approval` when:
-
-- implementation is prepared;
-- authority is known;
-- one decision is needed.
-
-The task should state:
-
-- decision required;
-- recommendation;
-- deadline or trigger;
-- impact of delay.
+Use `Waiting` when implementation is prepared, authority is known, and one
+decision is needed. The task should state the decision required,
+recommendation, deadline or trigger, and impact of delay.
 
 ---
 
@@ -867,21 +852,13 @@ A task may be Completed only when:
 
 ---
 
-# 32. Partially Completed Status
+# 32. Incomplete Scope With Delivered Work
 
-Use Partially Completed when:
-
-- useful work was delivered;
-- approved scope remains unfinished;
-- the task will not immediately continue as originally planned.
-
-The record should state:
-
-- what is complete;
-- what is missing;
-- why;
-- next action;
-- whether a new task should replace the remainder.
+Delivered work does not create a separate lifecycle status. Preserve what was
+delivered, what is missing, and why in the task record, then select the
+truthful Policy status: `In Progress`, `Waiting`, `Blocked`, `Changes
+Required`, or `Deferred`. Create a separate follow-up task where the remaining
+work is distinct.
 
 ---
 
@@ -907,22 +884,12 @@ A task should be deferred when:
 
 ---
 
-# 34. Paused Tasks
+# 34. Deferred Tasks With a Resume Trigger
 
-Pause when:
-
-- temporary restriction exists;
-- incident interrupts work;
-- owner availability changes;
-- active review is needed;
-- project direction is being reconsidered.
-
-The task should define:
-
-- pause reason;
-- current state;
-- resume condition;
-- review date.
+Use `Deferred` when work is intentionally postponed. The task should define
+the postponement reason, current state, resume trigger, and review date. Use
+`Waiting` or `Blocked` instead when an external event or unresolved issue
+controls progress.
 
 ---
 
@@ -957,19 +924,14 @@ Do not delete old task history.
 
 ---
 
-# 37. Failed Tasks
+# 37. Unsuccessful Attempts
 
-A failed task should record:
-
-- attempted approach;
-- expected result;
-- actual result;
-- evidence;
-- impact;
-- lesson;
-- retry or replacement decision.
-
-Failure should not be hidden by changing the title or creating a new task without history.
+An unsuccessful attempt should record the attempted approach, expected result,
+actual result, evidence, impact, lesson, and retry or replacement decision.
+Select the truthful Policy status: `Changes Required` when correction is
+needed, `Blocked` when an unresolved condition prevents progress, `Cancelled`
+when work stops, or `Superseded` when replacement work takes over. Do not hide
+the history by changing the title or creating a new task without traceability.
 
 ---
 
@@ -1387,7 +1349,7 @@ P1.
 
 ### Status
 
-Waiting for Dependency.
+Waiting.
 
 ### Owner
 
@@ -1483,7 +1445,7 @@ P1 before migration.
 
 ### Status
 
-Waiting for Dependency.
+Waiting.
 
 ### Owner
 
@@ -1636,7 +1598,7 @@ P1 after recovery.
 
 ### Status
 
-Waiting for Dependency.
+Waiting.
 
 ### Dependency
 
@@ -1717,7 +1679,7 @@ P1 after source verification.
 
 ### Status
 
-Waiting for Dependency.
+Waiting.
 
 ### Dependencies
 
@@ -1750,7 +1712,7 @@ P1 before any capital-allocation plan.
 
 ### Status
 
-Waiting for Input.
+Waiting.
 
 ### Owner
 
@@ -2053,7 +2015,7 @@ P2 before customer-image implementation.
 
 ### Status
 
-Ready for Planning.
+Ready.
 
 ### Owner
 

@@ -1,11 +1,11 @@
 # AMO OS — CHANGE REGISTER
 
-Version: 0.2
+Version: 0.3
 Owner: Amo  
 Authority: Central Organizational Change Record  
 Primary Language: English  
 Status: Active Draft  
-Last Updated: 2026-08-07
+Last Updated: 2026-08-16
 
 ## 1. Purpose
 
@@ -2341,6 +2341,106 @@ Active.
 Implementation, deterministic tests, doctor, a real Ready start-to-end
 lifecycle, canonical status updates, integrity review, feature-branch commit,
 and push all pass while `foundation-v0.1` remains unchanged.
+
+---
+
+## CHG-GOV-2026-001 — Reconcile Task Lifecycle Authority
+
+### Category
+
+Governance and Documentation.
+
+### Impact
+
+C3 — Moderate.
+
+### Priority
+
+P2.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Requested By and Approval
+
+Amo through the approved Phase 5C-R task. Amo explicitly selected
+`05-operations/TASK_MANAGEMENT_POLICY.md` as the sole authority for task
+lifecycle statuses, meanings, transitions, and completion terminology.
+
+### Current State
+
+The Task Management Policy, Task Register, and
+`manage-task-lifecycle` specification used incompatible lifecycle vocabularies
+and transition graphs. The Skill remained Designing and no Phase 5C runtime
+code existed.
+
+### Proposed and Implemented State
+
+The Task Management Policy now governs the lifecycle model. The Task Register
+stores task instances using only Policy status terms, and the Skill
+specification implements the same terms and transition graph without creating
+aliases or additional lifecycle states.
+
+### Branch
+
+`feat/manage-task-lifecycle`.
+
+### Documents Aligned
+
+- `07-registers/TASK_REGISTER.md`;
+- `10-skills/manage-task-lifecycle/SKILL_SPEC.md`;
+- `07-registers/CHANGE_REGISTER.md`.
+
+### Task Record Terminology Migration
+
+This migration changes terminology only. It does not claim new work, change
+priority or ownership, create evidence, or resolve historical backlog items.
+
+| Task ID | Previous status | Canonical status | Reason preserved in record |
+|---|---|---|---|
+| `TSK-ORG-2026-002` | Waiting for Dependency | Waiting | Dependency: `TSK-ORG-2026-001`. |
+| `TSK-SEC-2026-002` | Waiting for Dependency | Waiting | Dependency: `TSK-SEC-2026-001`. |
+| `TSK-ATLAS-2026-001` | Waiting for Dependency | Waiting | Dependency: `TSK-DEV-2026-002`. |
+| `TSK-ATLAS-2026-003` | Waiting for Dependency | Waiting | Dependencies: `TSK-ATLAS-2026-001` and `TSK-ATLAS-2026-002`. |
+| `TSK-FIN-2026-001` | Waiting for Input | Waiting | Required financial inputs remain listed. |
+| `TSK-TARANE-2026-001` | Ready for Planning | Ready | The scoped planning task is actionable; no unresolved prerequisite was recorded. |
+
+### Ambiguities
+
+None found in live task records. No live record used `Partially Completed`,
+`Monitoring`, or another status requiring a non-deterministic mapping.
+
+### Safety and Authority Boundary
+
+- no runtime code changed;
+- `manage-task-lifecycle` remains Designing;
+- no Agent status changed;
+- no task was marked Completed, closed, or given manufactured evidence;
+- no historical backlog, incident, priority, or ownership cleanup occurred;
+- `foundation-v0.1` remains unchanged.
+
+### Validation
+
+- Policy/status/transition comparison completed;
+- Task Register scan confirmed only Policy status terms remain;
+- Skill specification scan confirmed only Policy status terms remain;
+- duplicate Task IDs, references, and existing Phase 5B regression tests are
+  rechecked before commit;
+- `python3 -m amo_os doctor` is rechecked before commit.
+
+### Limitations
+
+- this is documentation and terminology reconciliation only;
+- no authoritative runtime write capability exists yet;
+- no automated migration or historical reconciliation was performed;
+- Phase 5C implementation requires a separate approved retry after review.
+
+### Outcome
+
+One task lifecycle authority is established for the Foundation. The next
+permitted step is to retry Phase 5C on this branch after reconciliation review;
+do not begin implementation automatically.
 
 ---
 
