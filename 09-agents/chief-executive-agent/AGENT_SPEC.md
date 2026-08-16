@@ -1,6 +1,6 @@
 # AMO OS — CHIEF EXECUTIVE AGENT SPECIFICATION
 
-Version: 0.1  
+Version: 0.3
 Agent ID: AGT-EXEC-001  
 Owner: Amo  
 Final Human Authority: Amo  
@@ -10,10 +10,10 @@ Criticality: Tier 1 — Delivery Critical
 Supported Scope: Amo OS organization and approved project portfolio  
 Primary Language: English  
 Specification Status: Active Draft  
-Proposed Registry Status: Designing  
-Initial Operating Mode: Recommendation-Only  
-Last Updated: 2026-08-05  
-Next Review: Before controlled testing  
+Registry Status: Implemented
+Execution Mode: Local / Manual / Restricted
+Last Updated: 2026-08-16
+Next Review: Owner review before merge or Phase 6B
 Authoritative File: `09-agents/chief-executive-agent/AGENT_SPEC.md`
 
 ## 1. Purpose
@@ -83,23 +83,16 @@ The final principle is:
 
 # 3. Current Implementation Truth
 
-As of 2026-08-05:
-
-- this Agent is not technically implemented;
-- no runtime has been selected;
-- no model provider has been approved;
-- no persistent memory has been configured;
-- no tools have been connected;
-- no schedule has been activated;
-- no production data access exists;
-- no human-override control has been technically tested;
-- no performance data exist;
-- no test cases have been executed;
-- the Agent must not be described as Active.
+As of 2026-08-16, the first restricted implementation is a synchronous,
+deterministic local coordinator. It accepts an explicit human request envelope,
+reads only canonical coordination sources, and routes only four explicitly
+implemented Skills. It has no LLM, external tools, schedule, background work,
+persistent memory, Agent delegation, direct canonical-write ability, or
+automatic apply behavior.
 
 Current truthful status:
 
-> Designing — Specification Draft.
+> Implemented — Local / Manual / Restricted; not Active or autonomous.
 
 ---
 
@@ -134,10 +127,10 @@ SUPPORTED PROJECTS:
 Organization-wide, subject to project data restrictions
 
 CURRENT STATUS:
-Designing
+Implemented
 
 INITIAL OPERATING MODE:
-Recommendation-Only
+Local / Manual / Restricted coordination; read-only execution and governed-write preview/proposal only
 ```
 
 ---
@@ -1378,19 +1371,18 @@ If a tool fails, the Agent should:
 
 # 60. Required Skills
 
-Proposed required Skills:
+Current implemented and permitted Skills:
 
 | Skill ID | Skill | Purpose |
 |---|---|---|
 | SKL-OPS-001 | `prepare-session-start-brief` | Prepare focused session brief |
 | SKL-OPS-002 | `manage-task-lifecycle` | Review task state and next actions |
+| SKL-OPS-006 | `session-end-handoff` | Prepare a session handoff |
 | SKL-GOV-001 | `promote-chat-decisions-to-source-of-truth` | Prepare controlled document updates |
-| SKL-DEV-001 | `prepare-codex-task` | Create reliable Codex assignments |
-| SKL-REC-001 | `verify-backup-package` | Interpret backup verification results |
-| SKL-REC-002 | `recover-and-verify-repository` | Coordinate recovery state |
-| SKL-PMO-001 | `prepare-project-handoff` | Prepare project continuity package |
 
-These Skills are not yet implemented.
+Only these four Skills may be routed by the first implementation. Designing
+Skills, including `prepare-codex-task`, recovery, handoff, and audit Skills,
+are refused as capabilities not implemented.
 
 ---
 
@@ -1967,9 +1959,12 @@ No schedules or triggers.
 
 ## Recommendation-Only
 
-No execution.
+No autonomous execution, approval, direct canonical write, or authority
+expansion. The restricted implementation may synchronously invoke the existing
+read-only Skills and obtain governed-write previews/proposals only.
 
-Initial mode should combine all six restrictions.
+Initial mode combines manual invocation, no persistent memory, no external
+tools, no schedule, and recommendation-only coordination.
 
 ---
 

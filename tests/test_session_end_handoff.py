@@ -134,7 +134,10 @@ class SessionEndHandoffTests(unittest.TestCase):
             self.assertIn("Unverified — not recorded", result.text)
             self.assertIn("Handoff Status: Draft", result.text)
             self.assertIn("Unverified / Recovery Pending", result.text)
-            self.assertIn("Agents implemented or active: None", result.text)
+            self.assertIn(
+                "Agents: 1 implemented (AGT-EXEC-001, Local / Manual / Restricted); 0 active.",
+                result.text,
+            )
             self.assertIn(
                 "No current financial balance, debt, or reconciliation fact",
                 result.text,

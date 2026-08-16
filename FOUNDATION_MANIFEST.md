@@ -74,7 +74,7 @@ There are no optional live documents in this freeze set.
 | `06-continuity/BACKUP_AND_RECOVERY_POLICY.md` | Policy | Required Canonical | Present | Canonical; no explicit status field | N/A |
 | `06-continuity/PROJECT_HANDOFF_STANDARD.md` | Standard | Deferred | Present | Deferred Placeholder | N/A |
 | `06-continuity/REPOSITORY_RECOVERY_PROTOCOL.md` | Protocol | Required Canonical | Present | Active Draft | N/A |
-| `07-registers/AGENT_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 17 Agents; all Designing |
+| `07-registers/AGENT_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 17 Agents; 1 Implemented; 16 Designing |
 | `07-registers/ASSUMPTION_LOG.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/BACKUP_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/CHANGE_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
@@ -84,7 +84,7 @@ There are no optional live documents in this freeze set.
 | `07-registers/LESSONS_LEARNED.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/QUALITY_INCIDENT_LOG.md` | Register | Deferred | Present | Deferred Placeholder | N/A |
 | `07-registers/RISK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
-| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; 2 Implemented; 30 Designing |
+| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; 4 Implemented; 28 Designing |
 | `07-registers/TASK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/TOOL_AND_SUBSCRIPTION_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/AGENT_SPEC_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
@@ -95,7 +95,7 @@ There are no optional live documents in this freeze set.
 | `08-templates/PROJECT_DEFINITION_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/PROJECT_HANDOFF_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/SKILL_SPEC_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
-| `09-agents/chief-executive-agent/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Designing |
+| `09-agents/chief-executive-agent/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Implemented — Local / Manual / Restricted |
 | `09-agents/internal-systems-auditor/AGENT_SPEC.md` | Agent specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/audit-agent-authority/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
 | `10-skills/audit-backup-evidence/SKILL_SPEC.md` | Skill specification | Required Canonical | Present | Active Draft | Designing |
@@ -164,7 +164,7 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Basic session lifecycle | Implemented for manual local use on `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901` |
 | Controlled task-state writes | Implemented for manual explicit apply on `feat/manage-task-lifecycle`; canonical Task Register only |
 | Controlled decision promotion | Implemented for manual proposal plus exact explicit apply on `feat/decision-promotion`; Decision Log plus narrow current-state/portfolio allowlist only |
-| Chief Executive Agent runtime | Not Implemented |
+| Chief Executive Agent runtime | Implemented — Local / Manual / Restricted; explicit four-Skill coordinator only |
 | Internal Systems Auditor runtime | Not Implemented |
 | External connections | None |
 | Automation | None |
@@ -180,7 +180,7 @@ The Phase 4A freeze passes only when:
 - no unexpected populated duplicate exists;
 - 17 Agent IDs and 32 Skill IDs are unique;
 - every detailed specification path resolves;
-- all 17 Agents remain Designing;
+- Chief Executive Agent is Implemented in Local / Manual / Restricted mode; the other 16 Agents remain Designing and none is Active;
 - `prepare-session-start-brief`, `session-end-handoff`, `manage-task-lifecycle`, and `promote-chat-decisions-to-source-of-truth` are Implemented, the other 28 registered Skills remain Designing, and no Skill is Active;
 - references, provenance, privacy, and high-confidence secret scans pass;
 - the Manifest and Inventory match the filesystem;

@@ -1,6 +1,6 @@
 # AMO OS — AGENT REGISTRY
 
-Version: 0.2  
+Version: 0.3
 Status: Canonical Active Draft  
 Registry Date: 2026-08-07  
 Owner: Amo
@@ -29,8 +29,8 @@ Permitted lifecycle statuses:
 - Current detailed Agents: 2.
 - Registry-only candidate Agents: 15.
 - Total registered Agent identities: 17.
-- Every Agent lifecycle status: `Designing`.
-- Implemented Agents: 0.
+- Implemented Agents: 1 — `AGT-EXEC-001`.
+- Designing Agents: 16.
 - Experimental Agents: 0.
 - Active Agents: 0.
 
@@ -38,10 +38,16 @@ Permitted lifecycle statuses:
 
 | Agent ID | Name | Type | Criticality | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|---|---|
-| `AGT-EXEC-001` | Chief Executive Agent | Executive Coordination Agent | Tier 1 — Delivery Critical | Designing | Detailed | `09-agents/chief-executive-agent/AGENT_SPEC.md` |
+| `AGT-EXEC-001` | Chief Executive Agent | Executive Coordination Agent | Tier 1 — Delivery Critical | Implemented | Detailed | `09-agents/chief-executive-agent/AGENT_SPEC.md` |
 | `AGT-AUDIT-001` | Internal Systems Auditor | Independent Audit and Assurance Agent | Tier 0 — Governance Critical | Designing | Detailed | `09-agents/internal-systems-auditor/AGENT_SPEC.md` |
 
 The Auditor reports directly to Amo and may coordinate with the Chief without becoming subordinate to it.
+
+Implemented execution modes are recorded separately from lifecycle status:
+
+| Agent | Agent ID | Lifecycle status | Execution mode |
+|---|---|---|---|
+| Chief Executive Agent | `AGT-EXEC-001` | Implemented | Local / Manual / Restricted |
 
 ## 5. Registry-Only Candidates
 
@@ -111,4 +117,3 @@ Expected uniqueness result: 17 IDs, 17 names, no duplicates.
 ## 9. Change Rule
 
 Identity, mission, authority, status, specification path, tool access, data access, memory, reporting line, or shutdown changes require evidence, a controlled change record, and applicable Owner approval.
-

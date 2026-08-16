@@ -51,7 +51,7 @@ Generated runtime evidence is written under `.amo-os/runs/` and `.amo-os/session
 
 ## Capability Truth
 
-All 17 Agents remain `Designing` and none is implemented or active.
+`AGT-EXEC-001` — Chief Executive Agent is `Implemented` for local, manual, restricted coordination; the other 16 Agents remain `Designing`, and no Agent is `Active`.
 
 `prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), `manage-task-lifecycle` (`SKL-OPS-002`), and `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`) are `Implemented` for local, manual, restricted invocation. The other 28 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
 
@@ -146,6 +146,16 @@ python3 -m unittest discover -s tests -v
 ```
 
 The runtime does not create Agents, network connections, databases, schedules, automation, financial actions, or persistent AI memory.
+
+Run the restricted Chief Executive Agent manually. It routes only the four
+implemented Skills and cannot apply a controlled write:
+
+```bash
+python3 -m amo_os agent chief-executive \
+  --request-id REQ-EXAMPLE-001 --requester Amo \
+  --objective "Give me the current Amo OS session situation." \
+  --operation session-brief
+```
 
 ## Privacy Boundary
 

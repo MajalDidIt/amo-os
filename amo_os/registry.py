@@ -14,6 +14,10 @@ class UnknownSkill(RegistryError):
     """Raised when a requested Skill is not registered."""
 
 
+class UnknownAgent(RegistryError):
+    """Raised when a requested Agent is not registered."""
+
+
 class InvalidSpecification(RegistryError):
     """Raised when a detailed specification does not resolve safely."""
 
@@ -108,6 +112,12 @@ class RegistryReader:
         except KeyError as exc:
             raise UnknownSkill(f"Unknown Skill: {name}") from exc
 
+    def agent(self, name: str) -> RegistryEntry:
+        try:
+            return self._agents[name]
+        except KeyError as exc:
+            raise UnknownAgent(f"Unknown Agent: {name}") from exc
+
     def validate_specification(self, entry: RegistryEntry) -> str:
         """Verify a detailed specification path and identity."""
 
@@ -126,5 +136,26 @@ class RegistryReader:
         if entry.identifier not in document.content:
             raise InvalidSpecification(
                 f"Skill ID is missing from specification: {entry.name}"
+            )
+        return document.relative_path
+
+    def validate_agent_specification(self, entry: RegistryEntry) -> str:
+        """Verify an Agent's detailed canonical specification and identity."""
+
+        if entry.specification_condition != "Detailed":
+            raise InvalidSpecification(
+                f"Agent has no detailed specification: {entry.name}"
+            )
+        if not entry.specification_path.endswith(".md"):
+            raise InvalidSpecification(
+                f"Agent specification path is invalid: {entry.name}"
+            )
+        try:
+            document = self.foundation.read_markdown(entry.specification_path)
+        except FoundationError as exc:
+            raise InvalidSpecification(str(exc)) from exc
+        if entry.identifier not in document.content:
+            raise InvalidSpecification(
+                f"Agent ID is missing from specification: {entry.name}"
             )
         return document.relative_path

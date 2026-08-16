@@ -160,7 +160,7 @@ Deferred zero-byte:
 
 ## 11. Agents — 2 populated
 
-- `09-agents/chief-executive-agent/AGENT_SPEC.md` — `AGT-EXEC-001` — Designing
+- `09-agents/chief-executive-agent/AGENT_SPEC.md` — `AGT-EXEC-001` — Implemented; Local / Manual / Restricted
 - `09-agents/internal-systems-auditor/AGENT_SPEC.md` — `AGT-AUDIT-001` — Designing
 
 ## 12. Skills — 16 populated, 1 deferred
@@ -225,7 +225,7 @@ Verified minimum runtime controls:
 
 The following capabilities remain unimplemented:
 
-- Chief Executive Agent runtime — `Not Implemented`;
+- Chief Executive Agent runtime — `Implemented`; Local / Manual / Restricted; explicit four-Skill coordinator only;
 - Internal Systems Auditor runtime — `Not Implemented`;
 - automation — `None`;
 - persistent runtime memory — `None`.

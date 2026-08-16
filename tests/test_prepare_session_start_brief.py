@@ -55,7 +55,10 @@ class SessionStartBriefTests(unittest.TestCase):
             foundation = Foundation(build_foundation(Path(temporary)))
             text = prepare_session_start_brief(foundation, NOW).text
 
-            self.assertIn("No Agent implementation or execution.", text)
+            self.assertIn(
+                "No autonomous Agent execution; AGT-EXEC-001 is Local / Manual / Restricted only.",
+                text,
+            )
             self.assertNotRegex(
                 text,
                 re.compile(r"\bAgents?\s+(?:is|are)\s+Active\b", re.IGNORECASE),

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from amo_os.foundation import Foundation
-from amo_os.runtime import IMPLEMENTATIONS, Runtime
+from amo_os.runtime import AGENT_IMPLEMENTATIONS, IMPLEMENTATIONS, Runtime
 
 from tests.support import build_foundation
 
@@ -54,6 +54,7 @@ class SafetyTests(unittest.TestCase):
                 "promote-chat-decisions-to-source-of-truth",
             },
         )
+        self.assertEqual(AGENT_IMPLEMENTATIONS, {"Chief Executive Agent": AGENT_IMPLEMENTATIONS["Chief Executive Agent"]})
 
     def test_skill_run_does_not_modify_canonical_sources(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -94,6 +95,11 @@ class SafetyTests(unittest.TestCase):
         repository_root = Path(__file__).resolve().parents[1]
         gitignore = (repository_root / ".gitignore").read_text(encoding="utf-8")
         self.assertIn(".amo-os/", gitignore)
+
+    def test_agent_has_no_background_or_scheduler_mechanism(self) -> None:
+        source = (Path(__file__).resolve().parents[1] / "amo_os" / "agents" / "chief_executive.py").read_text(encoding="utf-8")
+        for forbidden in ("threading", "asyncio", "schedule", "multiprocessing", "subprocess"):
+            self.assertNotIn(forbidden, source)
 
 
 if __name__ == "__main__":

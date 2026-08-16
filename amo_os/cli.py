@@ -7,7 +7,8 @@ from typing import List, Optional, Sequence
 
 from .foundation import Foundation, FoundationError
 from .registry import RegistryError, RegistryReader
-from .runtime import IMPLEMENTATIONS, Runtime, SkillRunFailed
+from .runtime import AGENT_IMPLEMENTATIONS, AgentRunFailed, IMPLEMENTATIONS, Runtime, SkillRunFailed
+from .agents import AgentRequest
 from .skills import DecisionPromotionRequest, TaskLifecycleRequest
 
 
@@ -34,6 +35,7 @@ def doctor(foundation: Foundation) -> DoctorResult:
         "Agent Registry": "FAIL",
         "Skill Registry": "FAIL",
         "Implemented Skill Specifications": "FAIL",
+        "Implemented Agent Specifications": "FAIL",
         "Canonical Path Boundary": "FAIL",
     }
 
@@ -79,6 +81,22 @@ def doctor(foundation: Foundation) -> DoctorResult:
         errors.append(str(exc))
 
     try:
+        registries = RegistryReader(foundation)
+        for agent_name in AGENT_IMPLEMENTATIONS:
+            implemented = registries.agent(agent_name)
+            if implemented.status != "Implemented":
+                errors.append(
+                    f"Mapped Agent is not Implemented in the Registry: {agent_name}"
+                )
+            registries.validate_agent_specification(implemented)
+        if not errors:
+            checks["Implemented Agent Specifications"] = (
+                f"OK ({len(AGENT_IMPLEMENTATIONS)})"
+            )
+    except (FoundationError, RegistryError) as exc:
+        errors.append(str(exc))
+
+    try:
         foundation.resolve_canonical_path("CURRENT_STATE.md")
         try:
             foundation.resolve_canonical_path("archive/CURRENT_STATE.md")
@@ -94,6 +112,8 @@ def doctor(foundation: Foundation) -> DoctorResult:
     lines.extend(
         [
             f"Implemented Skills: {len(IMPLEMENTATIONS)}",
+            f"Implemented Agents: {len(AGENT_IMPLEMENTATIONS)}",
+            "Active Agents: 0",
             "Runtime Mode: Local / Manual / Restricted",
             "External Connections: None",
             "Automation: None",
@@ -163,6 +183,28 @@ def _parser() -> argparse.ArgumentParser:
     skill.add_argument("--promotion-evidence", action="append", default=[], help="Evidence reference for a factual decision claim; may be repeated.")
     skill.add_argument("--supersedes", help="Optional existing Decision ID superseded by this promotion.")
     skill.add_argument("--proposal-hash", help="Required with --apply for decision promotion; copy it from the proposal.")
+    agent = subparsers.add_parser("agent", help="Invoke one mapped Agent manually")
+    agent.add_argument("agent_name", help="Explicitly mapped Agent name")
+    agent.add_argument("--request-id", required=True, help="Stable request ID supplied by the human operator.")
+    agent.add_argument("--requester", required=True, help="Must be explicitly Amo; identity is not authenticated.")
+    agent.add_argument("--objective", required=True, help="Plain-language objective for deterministic routing.")
+    agent.add_argument("--operation", help="session-brief, session-end, task-transition, or decision-promotion.")
+    agent.add_argument("--target-project", help="Optional project context; treated as a reference only.")
+    agent.add_argument("--approval-state", default="Not approved for a controlled write", help="Visible approval state; does not bypass Skill controls.")
+    agent.add_argument("--evidence-reference", action="append", default=[], help="Optional non-secret evidence/context reference; may be repeated.")
+    agent.add_argument("--task-id", help="Exact Task ID for a task-transition preview.")
+    agent.add_argument("--target-status", help="Exact Policy status for a task-transition preview.")
+    agent.add_argument("--reason", help="Reason for a task-transition preview.")
+    agent.add_argument("--evidence", action="append", default=[], help="Task evidence reference; may be repeated.")
+    agent.add_argument("--decision", help="Decision text for a decision-promotion proposal.")
+    agent.add_argument("--promotion-target", help="Decision-promotion target allowlist name.")
+    agent.add_argument("--rationale", help="Decision-promotion rationale.")
+    agent.add_argument("--source-reference", help="Decision-promotion source/context reference.")
+    agent.add_argument("--effective-date", help="Decision-promotion effective date YYYY-MM-DD.")
+    agent.add_argument("--owner-approval-intent", help="Decision-promotion owner approval intent/reference.")
+    agent.add_argument("--promotion-evidence", action="append", default=[], help="Decision evidence reference; may be repeated.")
+    agent.add_argument("--supersedes", help="Decision ID potentially superseded by the proposal.")
+    agent.add_argument("--apply", action="store_true", help="Rejected by the Agent; invoke the governed Skill directly for any apply.")
     return parser
 
 
@@ -182,6 +224,44 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 0 if result.ok else 1
 
         runtime = Runtime(foundation)
+        if args.command == "agent":
+            agent_request = AgentRequest(
+                request_id=args.request_id,
+                requester=args.requester,
+                objective=args.objective,
+                operation=args.operation or "",
+                target_project=args.target_project or "",
+                approval_state=args.approval_state,
+                evidence_references=tuple(args.evidence_reference),
+                task_id=args.task_id or "",
+                target_status=args.target_status or "",
+                reason=args.reason or "",
+                task_evidence=tuple(args.evidence),
+                decision=args.decision or "",
+                promotion_target=args.promotion_target or "",
+                rationale=args.rationale or "",
+                source_reference=args.source_reference or "",
+                effective_date=args.effective_date or "",
+                owner_approval_intent=args.owner_approval_intent or "",
+                promotion_evidence=tuple(args.promotion_evidence),
+                supersedes=args.supersedes or "",
+                apply_requested=args.apply,
+            )
+            try:
+                result = runtime.run_agent(args.agent_name, agent_request)
+            except AgentRunFailed as exc:
+                print(f"Agent: {args.agent_name}")
+                print("Result: FAIL")
+                print(f"Error: {exc}")
+                if exc.record_path:
+                    print(f"Agent record: {exc.record_path}")
+                return 1
+            print(result.output, end="")
+            print(f"\nAgent Run ID: {result.run_id}")
+            print(f"Agent record: {result.record_path}")
+            print("Result: PASS" if result.success else "Result: REFUSED")
+            return 0 if result.success else 1
+
         task_request = None
         decision_request = None
         if args.skill_name == "manage-task-lifecycle":

@@ -39,8 +39,11 @@ Business recovery:
 
 | Agent ID | Name | Type | Criticality | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|---|---|
-| `AGT-EXEC-001` | Chief Executive Agent | Executive | Tier 1 | Designing | Detailed | `09-agents/chief-executive-agent/AGENT_SPEC.md` |
+| `AGT-EXEC-001` | Chief Executive Agent | Executive | Tier 1 | Implemented | Detailed | `09-agents/chief-executive-agent/AGENT_SPEC.md` |
 """,
+    "09-agents/chief-executive-agent/AGENT_SPEC.md": (
+        "# CHIEF EXECUTIVE AGENT\n\nAgent ID: AGT-EXEC-001\n"
+    ),
     "07-registers/SKILL_REGISTRY.md": """# SKILL REGISTRY
 
 | Skill ID | Name | Lifecycle status | Specification condition | Canonical specification |

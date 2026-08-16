@@ -140,7 +140,7 @@ def session_end_handoff(
         f"- Amo OS phase at invocation: {_phase(current)}",
         "- Business-project repository, deployment, database, and provider state: "
         "Unverified / Recovery Pending.",
-        "- Agents implemented or active: None.",
+        "- Agents: 1 implemented (AGT-EXEC-001, Local / Manual / Restricted); 0 active.",
         "- External connections: None.",
         "- Automation: None.",
         "- Persistent runtime memory: None.",

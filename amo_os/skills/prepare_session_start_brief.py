@@ -361,7 +361,7 @@ def prepare_session_start_brief(
         "- The generated run record and feature-branch commit.",
         "",
         "Current Operating Restrictions:",
-        "- No Agent implementation or execution.",
+        "- No autonomous Agent execution; AGT-EXEC-001 is Local / Manual / Restricted only.",
         "- No autonomous Skill triggering, scheduling, or background work.",
         "- No network, external provider, database, financial action, or persistent memory.",
         "",

@@ -2629,6 +2629,65 @@ by Phase 6A automatically.
 
 ---
 
+## CHG-RUNTIME-2026-005 — Add Restricted Chief Executive Agent
+
+### Category
+
+Technical, Agent, Governance, and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Purpose
+
+Implement the first Agent, `AGT-EXEC-001`, only as a Local / Manual /
+Restricted deterministic coordinator for the four existing implemented Skills.
+
+### Authority and Routing
+
+- explicit Agent Registry and implementation maps reject unknown IDs, arbitrary
+  module names, Designing Agents, and unimplemented capabilities;
+- the Agent routes only session brief, session end, task-transition preview,
+  and decision-promotion proposal operations;
+- it never forwards `apply`, changes status, edits Markdown, activates itself
+  or another Agent/Skill, delegates, performs finance/access work, or invokes a
+  Designing Skill;
+- requester, request ID, objective, operation, approval state, project, and
+  evidence references are recorded as a local request envelope.
+
+### Human Control and Evidence
+
+Each run is synchronous and manual. There is no LLM, external connection,
+background worker, scheduler, queue, self-reactivation, persistent memory, or
+Agent-to-Agent delegation. Agent output and run metadata are generated only
+under ignored `.amo-os/agents/`; they are not canonical authority.
+
+### Validation
+
+- registration, deterministic routing, authority refusals, preview/proposal
+  preservation, runtime/CLI evidence, truthfulness, secret rejection,
+  no-background static check, and all existing regressions passed;
+- a real read-only route executes `prepare-session-start-brief` and reports
+  its actual Skill run evidence;
+- controlled-write routing uses preview/proposal only; no business change was
+  applied.
+
+### Files and Outcome
+
+`amo_os/agents/`, runtime, CLI, registry validation, Agent tests, Current
+State, Agent Registry, this Agent specification, Manifest, Inventory, and
+README were updated on `feat/restricted-chief-executive`.
+
+`AGT-EXEC-001` is Implemented in Local / Manual / Restricted mode, not Active
+or autonomous. The other 16 Agents remain Designing.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

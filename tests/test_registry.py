@@ -5,8 +5,8 @@ import tempfile
 import unittest
 
 from amo_os.foundation import Foundation
-from amo_os.registry import InvalidSpecification, RegistryReader, UnknownSkill
-from amo_os.runtime import IMPLEMENTATIONS
+from amo_os.registry import InvalidSpecification, RegistryReader, UnknownAgent, UnknownSkill
+from amo_os.runtime import AGENT_IMPLEMENTATIONS, IMPLEMENTATIONS
 
 from tests.support import build_foundation
 
@@ -32,6 +32,19 @@ class RegistryTests(unittest.TestCase):
             )
             with self.assertRaises(UnknownSkill):
                 registry.skill("not-a-real-skill")
+
+    def test_known_agent_resolves_and_unknown_agent_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            registry = RegistryReader(Foundation(build_foundation(Path(temporary))))
+            agent = registry.agent("Chief Executive Agent")
+            self.assertEqual(agent.identifier, "AGT-EXEC-001")
+            self.assertEqual(agent.status, "Implemented")
+            self.assertEqual(
+                registry.validate_agent_specification(agent),
+                "09-agents/chief-executive-agent/AGENT_SPEC.md",
+            )
+            with self.assertRaises(UnknownAgent):
+                registry.agent("not-a-real-agent")
 
     def test_invalid_specification_path_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -61,6 +74,9 @@ class RegistryTests(unittest.TestCase):
                 "promote-chat-decisions-to-source-of-truth",
             ],
         )
+
+    def test_agent_implementation_map_is_explicit_and_singleton(self) -> None:
+        self.assertEqual(list(AGENT_IMPLEMENTATIONS), ["Chief Executive Agent"])
 
 
 if __name__ == "__main__":

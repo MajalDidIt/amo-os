@@ -11,6 +11,7 @@ import uuid
 from .foundation import Foundation
 from .registry import RegistryError, RegistryReader
 from .session import SessionContext, SessionError, SessionStore
+from .agents import AgentPlan, AgentRequest, ChiefExecutiveAgent
 from .skills import (
     SkillOutput,
     TaskLifecycleRequest,
@@ -26,6 +27,7 @@ SkillImplementation = Callable[
     [Foundation, Optional[datetime], Optional[SessionContext]],
     SkillOutput,
 ]
+AgentImplementation = Callable[[Foundation, Optional[datetime], AgentRequest], AgentPlan]
 
 
 def _prepare_session_start(
@@ -51,6 +53,14 @@ def _promote_chat_decisions(
 ) -> SkillOutput:
     return promote_chat_decisions(foundation, now, request)
 
+
+def _chief_executive(
+    foundation: Foundation,
+    now: Optional[datetime],
+    request: AgentRequest,
+) -> AgentPlan:
+    return ChiefExecutiveAgent(foundation).plan(request, now)
+
 IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
     "prepare-session-start-brief": _prepare_session_start,
     "session-end-handoff": session_end_handoff,
@@ -58,9 +68,22 @@ IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
     "promote-chat-decisions-to-source-of-truth": _promote_chat_decisions,
 }
 
+AGENT_IMPLEMENTATIONS: Dict[str, AgentImplementation] = {
+    "Chief Executive Agent": _chief_executive,
+}
+AGENT_COMMAND_ALIASES = {"chief-executive": "Chief Executive Agent"}
+
 
 class SkillRunFailed(RuntimeError):
     """Raised after an honest failure record has been written."""
+
+    def __init__(self, message: str, record_path: Optional[Path]) -> None:
+        super().__init__(message)
+        self.record_path = record_path
+
+
+class AgentRunFailed(RuntimeError):
+    """Raised after a restricted Agent failure record has been written."""
 
     def __init__(self, message: str, record_path: Optional[Path]) -> None:
         super().__init__(message)
@@ -78,6 +101,17 @@ class SkillRunResult:
     output_sha256: str
     session_id: Optional[str]
     related_start_brief_run_id: Optional[str]
+
+
+@dataclass(frozen=True)
+class AgentRunResult:
+    """One synchronous manual Agent execution and its evidence."""
+
+    run_id: str
+    output: str
+    output_path: Path
+    record_path: Path
+    success: bool
 
 
 def _utc_now() -> datetime:
@@ -106,6 +140,134 @@ class Runtime:
         self.session_store = SessionStore(foundation.root, sessions_root)
         self.clock = clock
         self.id_factory = id_factory
+
+    def run_agent(
+        self,
+        agent_name: str,
+        agent_request: AgentRequest,
+    ) -> AgentRunResult:
+        """Run one explicitly mapped Agent; no background continuation exists."""
+
+        timestamp = self.clock().astimezone(timezone.utc)
+        timestamp_text = timestamp.isoformat().replace("+00:00", "Z")
+        entry = None
+        error_summary = None
+        try:
+            registry = RegistryReader(self.foundation)
+            canonical_name = AGENT_COMMAND_ALIASES.get(agent_name, agent_name)
+            entry = registry.agent(canonical_name)
+            specification_path = registry.validate_agent_specification(entry)
+            implementation = AGENT_IMPLEMENTATIONS.get(entry.name)
+            if implementation is None:
+                raise RegistryError(
+                    f"Agent has no explicit implementation mapping: {entry.name}"
+                )
+            if entry.status != "Implemented":
+                raise RegistryError(
+                    f"Agent is not Implemented in the Registry: {entry.name}"
+                )
+        except Exception as exc:
+            error_summary = str(exc)
+            specification_path = "Unverified"
+            implementation = None
+
+        agent_id = entry.identifier if entry else "UNVERIFIED"
+        run_id = f"RUN-{agent_id}-{timestamp.strftime('%Y%m%dT%H%M%SZ')}-{self.id_factory()}"
+        run_directory = (self.foundation.root / ".amo-os" / "agents" / run_id).resolve()
+        try:
+            run_directory.mkdir(parents=True, exist_ok=False)
+        except OSError as exc:
+            reason = exc.strerror or str(exc)
+            raise AgentRunFailed(
+                f"Cannot create local Agent evidence under {run_directory.parent}: {reason}", None
+            ) from exc
+        output_path = run_directory / "output.md"
+        record_path = run_directory / "agent.json"
+        record = {
+            "agent_run_id": run_id,
+            "agent_id": agent_id,
+            "agent_name": agent_name,
+            "timestamp": timestamp_text,
+            "request_id": agent_request.request_id,
+            "requester": agent_request.requester,
+            "objective": (
+                "[REDACTED: possible secret]"
+                if any(marker in agent_request.objective for marker in ("ghp_", "sk-", "AKIA", "PRIVATE KEY"))
+                else agent_request.objective
+            ),
+            "target_project": agent_request.target_project or None,
+            "approval_state": agent_request.approval_state,
+            "specification_path": specification_path,
+            "selected_skill": None,
+            "skill_run_id": None,
+            "read_write_classification": None,
+            "result": "FAIL",
+            "success": False,
+            "error_category": "startup" if error_summary else None,
+            "error_summary": error_summary,
+            "runtime_mode": "Local / Manual / Restricted",
+            "external_connections": "None",
+            "automation": "None",
+            "persistent_memory": "None",
+        }
+        if implementation is None:
+            record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            raise AgentRunFailed(error_summary or "Agent execution refused.", record_path)
+        try:
+            plan = implementation(self.foundation, timestamp, agent_request)
+            output = plan.render(agent_request)
+            skill_result = None
+            if plan.selected_skill and plan.status in {"ROUTED", "APPROVAL REQUIRED"}:
+                if plan.operation == "session-brief":
+                    skill_result = self.run_skill(plan.selected_skill)
+                elif plan.operation == "session-end":
+                    skill_result = self.run_skill(plan.selected_skill)
+                elif plan.operation == "task-transition":
+                    skill_result = self.run_skill(
+                        plan.selected_skill,
+                        task_request=TaskLifecycleRequest(
+                            task_id=agent_request.task_id,
+                            target_status=agent_request.target_status,
+                            reason=agent_request.reason,
+                            evidence_references=tuple(agent_request.task_evidence),
+                            apply=False,
+                        ),
+                    )
+                elif plan.operation == "decision-promotion":
+                    skill_result = self.run_skill(
+                        plan.selected_skill,
+                        decision_request=DecisionPromotionRequest(
+                            decision=agent_request.decision,
+                            target=agent_request.promotion_target,
+                            rationale=agent_request.rationale,
+                            source_reference=agent_request.source_reference,
+                            effective_date=agent_request.effective_date,
+                            owner_approval_intent=agent_request.owner_approval_intent,
+                            evidence_references=tuple(agent_request.promotion_evidence),
+                            supersedes=agent_request.supersedes,
+                            apply=False,
+                        ),
+                    )
+            if skill_result is not None:
+                output += "\nSELECTED SKILL RESULT\n\n" + skill_result.output
+            output_path.write_text(output, encoding="utf-8")
+            success = plan.status in {"ROUTED", "APPROVAL REQUIRED"}
+            record.update({
+                "selected_skill": plan.selected_skill,
+                "skill_run_id": skill_result.run_id if skill_result else None,
+                "read_write_classification": plan.write_classification,
+                "result": plan.status,
+                "success": success,
+                "error_category": None if success else "refused_or_unavailable",
+                "error_summary": None if success else plan.message,
+            })
+            record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return AgentRunResult(run_id, output, output_path, record_path, success)
+        except Exception as exc:
+            record["error_category"] = "execution"
+            record["error_summary"] = str(exc)
+            record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            raise AgentRunFailed(str(exc), record_path) from exc
 
     def run_skill(
         self,
