@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 6C Authority, Human Override & Adversarial Control Gate — Passed on Test Branch
+> Phase 6D Restricted Runtime v0.1 Verification & Release Gate — Verified
 
 Exact next milestone:
 
-> Owner review of Phase 6C control-gate evidence before any merge to `main` or Phase 6D work.
+> Phase 7A — Restricted LLM Advisory Integration is the recommended next phase; it has not been started or authorized by this release gate.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -133,7 +133,9 @@ Successful manual lifecycle evidence proves only that the five restricted local 
 | Phase 5C development branch | Merged into `main` at `57556b12f021f8d850c41d325c7e12b551abb4cd` |
 | Phase 5D development branch | Merged into `main` at `3d5a8a8bbfe62feee6581c3b3f8d12378b6a07bb` |
 | Phase 6A development branch | Merged into `main` at `e839c92a18e93f5446198bccabc93d3e08d6b999` after revalidation |
-| Phase 6B development branch | `feat/restricted-internal-auditor` — implementation complete; Owner review pending |
+| Phase 6B development branch | Merged into `main` at `f6311ee480f0c24c65d539aac0122dd4b854dc84` |
+| Phase 6C control-gate branch | Merged into `main` at `24c894400f1a1a35f8b5bf3587c29b933a0c70fe` |
+| Restricted Runtime v0.1 release verification | Verified from a fresh private-remote clone; see `archive/RUNTIME_V0_1_RELEASE_AUDIT.md` |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -141,8 +143,10 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 
 | Runtime component | Current state |
 |---|---|
-| Minimum local runtime | Implemented |
+| Restricted Runtime | Verified — v0.1 |
 | Runtime mode | Local / Manual / Restricted |
+| Git Remote Recovery | Verified |
+| Clean Runtime Clone | Verified |
 | Skill runner | Implemented — explicit implementation map only |
 | Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`); `audit-completion-claim` (`SKL-AUDIT-001`) |
 | Basic session lifecycle | Implemented for manual local use |
@@ -158,8 +162,9 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Agent-to-Agent delegation | Not Implemented |
 | Autonomous execution | None |
 | Authority Control Gate | Passed — Local / Manual Runtime adversarial controls |
-| Human Override | Verified for synchronous local manual termination and non-self-reactivation |
+| Human Override | Verified for synchronous local/manual execution |
 | Production Universal Kill Switch | Not Applicable / Not Yet Verified |
+| LLM | None |
 
 The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, `.amo-os/transactions/`, and `.amo-os/agents/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
@@ -256,11 +261,10 @@ Until project evidence improves:
 
 ## 16. Next Evidence Sequence
 
-1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
-2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Review the merged Phase 6A history and Phase 6B Auditor evidence, boundaries, and execution results.
-4. Merge Phase 6B only after a successful Owner review; do not begin Phase 6C automatically.
-5. Begin project recovery only under a separately approved recovery task.
+1. Preserve the snapshot, pre-canonicalization source, private `MajalDidIt/amo-os` remote, `main` history, `foundation-v0.1`, and the Restricted Runtime release tag.
+2. Retain the release audit and clean-clone evidence boundary; generated `.amo-os/` data remains noncanonical and local.
+3. Do not begin Phase 7A — Restricted LLM Advisory Integration without separate explicit authorization.
+4. Begin business-project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
 

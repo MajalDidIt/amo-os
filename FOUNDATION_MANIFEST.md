@@ -74,7 +74,7 @@ There are no optional live documents in this freeze set.
 | `06-continuity/BACKUP_AND_RECOVERY_POLICY.md` | Policy | Required Canonical | Present | Canonical; no explicit status field | N/A |
 | `06-continuity/PROJECT_HANDOFF_STANDARD.md` | Standard | Deferred | Present | Deferred Placeholder | N/A |
 | `06-continuity/REPOSITORY_RECOVERY_PROTOCOL.md` | Protocol | Required Canonical | Present | Active Draft | N/A |
-| `07-registers/AGENT_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 17 Agents; 1 Implemented; 16 Designing |
+| `07-registers/AGENT_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 17 Agents; 2 Implemented; 15 Designing; 0 Active |
 | `07-registers/ASSUMPTION_LOG.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/BACKUP_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/CHANGE_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
@@ -84,7 +84,7 @@ There are no optional live documents in this freeze set.
 | `07-registers/LESSONS_LEARNED.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/QUALITY_INCIDENT_LOG.md` | Register | Deferred | Present | Deferred Placeholder | N/A |
 | `07-registers/RISK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
-| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; 4 Implemented; 28 Designing |
+| `07-registers/SKILL_REGISTRY.md` | Register | Required Canonical | Present | Canonical Active Draft | 32 Skills; 5 Implemented; 27 Designing; 0 Active |
 | `07-registers/TASK_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `07-registers/TOOL_AND_SUBSCRIPTION_REGISTER.md` | Register | Required Canonical | Present | Active Draft | N/A |
 | `08-templates/AGENT_SPEC_TEMPLATE.md` | Template | Required Canonical | Present | Active Draft | N/A |
@@ -155,9 +155,9 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Default branch | `main` |
 | Amo-controlled GitHub repository | Verified — private `MajalDidIt/amo-os` |
 | Remote `main` push | Verified |
-| Git clean-clone recovery verification | Passed |
+| Git clean-clone recovery verification | Verified, including Restricted Runtime v0.1 clean-clone operation |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
-| Minimum local runtime | Implemented; Phase 5A merged into `main` |
+| Restricted Runtime v0.1 | Verified — Local / Manual / Restricted |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
 | Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`); `promote-chat-decisions-to-source-of-truth` (`SKL-GOV-001`); `audit-completion-claim` (`SKL-AUDIT-001`, read-only) |

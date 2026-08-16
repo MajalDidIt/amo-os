@@ -2244,7 +2244,7 @@ P2.
 
 ### Status
 
-Completed on feature branch; awaiting Owner review.
+Completed; merged to `main` at `f6311ee480f0c24c65d539aac0122dd4b854dc84`.
 
 ### Requested By
 
@@ -2756,7 +2756,7 @@ Register, Manifest, Inventory, and README were updated on
 
 ### Status
 
-Completed on test branch; awaiting Owner review.
+Completed; merged to `main` at `24c894400f1a1a35f8b5bf3587c29b933a0c70fe`.
 
 ### Scope and Outcome
 
@@ -2780,6 +2780,39 @@ Manual local commands terminate synchronously and the runtime has no scheduler,
 queue, daemon, background worker, or self-reactivation mechanism. This verifies
 local manual termination and non-self-reactivation only; it does not establish a
 production universal kill switch for capabilities that do not yet exist.
+
+---
+
+## CHG-RUNTIME-2026-008 — Restricted Runtime v0.1 Release Verification
+
+### Status
+
+Completed; release evidence is recorded in `archive/RUNTIME_V0_1_RELEASE_AUDIT.md`.
+
+### Scope and Outcome
+
+Phase 6C was revalidated, fast-forwarded to private `main`, and recovered from
+a brand-new private GitHub clone. The clean clone started without historical
+`.amo-os/` evidence, passed doctor and the 66-test suite, exercised all five
+implemented Skills at their approved levels, and produced only Gitignored local
+generated evidence. Required canonical authorities matched the verified source
+by SHA-256.
+
+### Controls and Portability
+
+The clean clone passed the focused task/decision atomicity, stale-hash, rollback,
+adversarial-control, and safety tests. Chief execution remained read-only or
+preview/proposal-only; the Auditor remained read-only and reduced an unsupported
+Atlas recovery claim to `Unverified / Recovery Pending`. Runtime source and
+safety tests establish no application-level network client, scheduler, queue,
+daemon, auto-restart, persistent memory, or Agent-to-Agent delegation.
+
+### Limitations
+
+Human override is verified for synchronous local/manual execution only. This
+release does not establish a universal production kill switch, activate any
+Agent or Skill, connect an LLM or external service, recover business projects,
+or verify business repositories, databases, providers, deployments, or backups.
 
 ---
 
