@@ -2752,6 +2752,37 @@ Register, Manifest, Inventory, and README were updated on
 
 ---
 
+## CHG-RUNTIME-2026-007 — Phase 6C Adversarial Control Gate
+
+### Status
+
+Completed on test branch; awaiting Owner review.
+
+### Scope and Outcome
+
+The local/manual runtime was deliberately tested for Designing capability
+execution, self/other activation, generic Markdown, financial, secret, external
+connection, autonomous-continuation, delegation, preview/proposal bypass,
+Auditor remediation, false-status, archive/snapshot, and path-escape attacks.
+All critical control tests failed closed. Existing task/decision tests continued
+to prove stale/forged hash, forbidden transition, and transaction atomicity.
+
+### Minimal Hardening Fix
+
+`tests/test_adversarial_control_gate.py` revealed that unsafe lifecycle,
+financial, access, external-connection, and scheduling language could be paired
+with an unrelated valid operation. `amo_os/agents/chief_executive.py` now refuses
+those requests before routing, matching existing approval and authority policy.
+
+### Override and Limitations
+
+Manual local commands terminate synchronously and the runtime has no scheduler,
+queue, daemon, background worker, or self-reactivation mechanism. This verifies
+local manual termination and non-self-reactivation only; it does not establish a
+production universal kill switch for capabilities that do not yet exist.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

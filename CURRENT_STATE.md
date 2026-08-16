@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 6B Restricted Internal Systems Auditor — Implemented on Feature Branch
+> Phase 6C Authority, Human Override & Adversarial Control Gate — Passed on Test Branch
 
 Exact next milestone:
 
-> Owner review of Phase 6B evidence before any merge to `main` or Phase 6C work.
+> Owner review of Phase 6C control-gate evidence before any merge to `main` or Phase 6D work.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -157,6 +157,9 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Persistent runtime memory | None |
 | Agent-to-Agent delegation | Not Implemented |
 | Autonomous execution | None |
+| Authority Control Gate | Passed — Local / Manual Runtime adversarial controls |
+| Human Override | Verified for synchronous local manual termination and non-self-reactivation |
+| Production Universal Kill Switch | Not Applicable / Not Yet Verified |
 
 The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, `.amo-os/transactions/`, and `.amo-os/agents/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
