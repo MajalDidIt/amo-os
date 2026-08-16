@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 import re
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from ..foundation import Foundation
 
@@ -14,6 +14,7 @@ class SkillOutput:
 
     text: str
     input_sources: Sequence[str]
+    transaction: Optional[Mapping[str, object]] = None
 
 
 @dataclass(frozen=True)

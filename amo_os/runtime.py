@@ -1,6 +1,6 @@
 """Manual, local, explicitly mapped Skill execution."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -13,6 +13,8 @@ from .registry import RegistryError, RegistryReader
 from .session import SessionContext, SessionError, SessionStore
 from .skills import (
     SkillOutput,
+    TaskLifecycleRequest,
+    manage_task_lifecycle,
     prepare_session_start_brief,
     session_end_handoff,
 )
@@ -31,9 +33,18 @@ def _prepare_session_start(
 ) -> SkillOutput:
     return prepare_session_start_brief(foundation, now)
 
+
+def _manage_task_lifecycle(
+    foundation: Foundation,
+    now: Optional[datetime],
+    request: object,
+) -> SkillOutput:
+    return manage_task_lifecycle(foundation, now, request)
+
 IMPLEMENTATIONS: Dict[str, SkillImplementation] = {
     "prepare-session-start-brief": _prepare_session_start,
     "session-end-handoff": session_end_handoff,
+    "manage-task-lifecycle": _manage_task_lifecycle,
 }
 
 
@@ -89,6 +100,7 @@ class Runtime:
         self,
         skill_name: str,
         context_file: Optional[Path] = None,
+        task_request: Optional[TaskLifecycleRequest] = None,
     ) -> SkillRunResult:
         """Run one explicitly mapped Skill and preserve a structured record."""
 
@@ -113,10 +125,18 @@ class Runtime:
                 raise SessionError(
                     "--context-file is supported only for session-end-handoff."
                 )
+            if task_request is not None and entry.name != "manage-task-lifecycle":
+                raise RegistryError(
+                    "Task transition arguments are supported only for manage-task-lifecycle."
+                )
             if entry.name == "prepare-session-start-brief":
                 self.session_store.ensure_can_start()
             elif entry.name == "session-end-handoff":
                 session_context = self.session_store.load_for_end(context_file)
+            elif entry.name == "manage-task-lifecycle" and task_request is None:
+                raise RegistryError(
+                    "manage-task-lifecycle requires task transition arguments."
+                )
         except Exception as exc:
             error_summary = str(exc)
             implementation = None
@@ -171,6 +191,7 @@ class Runtime:
                 if session_context
                 else None
             ),
+            "transaction": None,
         }
 
         if implementation is None:
@@ -181,10 +202,14 @@ class Runtime:
             raise SkillRunFailed(error_summary or "Skill execution refused.", record_path)
 
         try:
+            execution_context: object = session_context
+            if entry and entry.name == "manage-task-lifecycle":
+                assert task_request is not None
+                execution_context = replace(task_request, run_id=run_id)
             result = implementation(
                 self.foundation,
                 timestamp,
-                session_context,
+                execution_context,
             )
             input_sources = list(result.input_sources)
             output_path.write_text(result.text, encoding="utf-8")
@@ -247,6 +272,9 @@ class Runtime:
                         if session_context
                         else None
                     ),
+                    "transaction": (
+                        dict(result.transaction) if result.transaction else None
+                    ),
                 }
             )
             record_path.write_text(
@@ -271,6 +299,9 @@ class Runtime:
         except Exception as exc:
             record["input_source_paths"] = input_sources
             record["error_summary"] = str(exc)
+            transaction = getattr(exc, "transaction", None)
+            if transaction:
+                record["transaction"] = dict(transaction)
             record_path.write_text(
                 json.dumps(record, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",

@@ -53,7 +53,7 @@ Generated runtime evidence is written under `.amo-os/runs/` and `.amo-os/session
 
 All 17 Agents remain `Designing` and none is implemented or active.
 
-`prepare-session-start-brief` (`SKL-OPS-001`) and `session-end-handoff` (`SKL-OPS-006`) are `Implemented` for local, manual, restricted invocation. The other 30 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
+`prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), and `manage-task-lifecycle` (`SKL-OPS-002`) are `Implemented` for local, manual, restricted invocation. The other 29 registered Skills remain `Designing`; no Skill is `Active`. Deferred placeholders are zero-byte and are not implemented capabilities.
 
 ## Minimum Local Runtime
 
@@ -93,6 +93,28 @@ python3 -m amo_os skill session-end-handoff --context-file /path/to/context.json
 
 The runtime copies validated context into ignored generated evidence. It does
 not automatically update `CURRENT_STATE.md` or any Register.
+
+Preview a controlled Task Register transition (this never writes):
+
+```bash
+python3 -m amo_os skill manage-task-lifecycle \
+  --task-id TSK-ORG-2026-001 \
+  --target-status Waiting \
+  --reason "Waiting for the recorded dependency."
+```
+
+An apply requires a prior preview's exact `Before SHA-256` value and explicit
+intent. The runtime may write only `07-registers/TASK_REGISTER.md`, snapshots
+the before-state under ignored `.amo-os/transactions/`, and rejects concurrent
+changes:
+
+```bash
+python3 -m amo_os skill manage-task-lifecycle \
+  --task-id TSK-ORG-2026-001 \
+  --target-status Waiting \
+  --reason "Waiting for the recorded dependency." \
+  --apply --expected-sha256 <preview-before-sha256>
+```
 
 Run deterministic tests:
 

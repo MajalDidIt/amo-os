@@ -1,6 +1,6 @@
 # AMO OS — MANAGE TASK LIFECYCLE SKILL SPECIFICATION
 
-Version: 0.2
+Version: 0.3
 Skill ID: SKL-OPS-002  
 Owner: Amo  
 Maintainer: Chief Executive Agent, after approval  
@@ -10,10 +10,10 @@ Criticality: Tier 1 — Delivery Critical
 Supported Scope: Amo OS organization and approved projects  
 Primary Language: English  
 Specification Status: Active Draft  
-Proposed Registry Status: Designing  
-Initial Use Mode: Manual, Draft-Only, and Recommendation-Only  
+Proposed Registry Status: Implemented
+Initial Use Mode: Local / Manual / Restricted; preview by default and explicit apply only
 Last Updated: 2026-08-16
-Next Review: Before controlled testing  
+Next Review: Owner review before merge or Phase 5D
 Authoritative File: `10-skills/manage-task-lifecycle/SKILL_SPEC.md`
 
 # 1. Purpose
@@ -77,20 +77,20 @@ The final principle is:
 
 As of 2026-08-16:
 
-- this Skill is not technically implemented;
-- no automatic Task Register updates exist;
+- this Skill is technically implemented in the existing local runtime;
+- controlled Task Register updates require explicit apply and the reviewed preview hash;
 - no scheduled stale-task review is active;
-- no task system is connected;
+- no external task system is connected;
 - no persistent memory is approved;
 - no automated notifications exist;
-- no test cases have been executed;
+- deterministic unit, safety, CLI, preview, apply, concurrency, write-failure, and rollback tests have executed;
 - no performance data exist;
 - the Skill must not be described as Active.
 - the Task Management Policy is the sole authority for lifecycle vocabulary and transitions.
 
 Current truthful status:
 
-> Designing — Specification Draft.
+> Implemented — Local / Manual / Restricted. Preview is the default; only an explicit apply may write the canonical Task Register.
 
 ---
 
@@ -122,10 +122,10 @@ PRIMARY REVIEWER:
 Internal Systems Auditor
 
 CURRENT STATUS:
-Designing
+Implemented
 
 INITIAL USE MODE:
-Manual, Draft-Only, and Recommendation-Only
+Local / Manual / Restricted; Preview by default; Explicit Apply only
 ```
 
 ---
@@ -1648,25 +1648,13 @@ Stop or return for review when:
 
 # 82. Tool Requirements
 
-No tools are currently approved.
+Approved local tool boundary:
 
-Possible future tools:
-
-- Markdown Task Register;
-- GitHub Issues or Projects;
-- project management platform;
-- Google Drive;
-- connected calendar;
-- internal task database.
-
-Initial permissions should be:
-
-- read;
-- prepare draft;
-- no delete;
-- no automatic close;
-- no external notification;
-- no unauthorized assignment.
+- canonical Markdown Task Register only;
+- read and non-writing preview by default;
+- explicit apply may atomically change one exact Task ID's Status field;
+- no delete, automatic close, external notification, or unauthorized assignment;
+- no project-management platform, Drive, calendar, database, network, or external service.
 
 ---
 
@@ -2129,6 +2117,7 @@ A Change ID is required for material changes to:
 |---|---|---|---|
 | 0.1 | 2026-08-05 | Initial complete Skill specification | Active Draft |
 | 0.2 | 2026-08-16 | Reconciled lifecycle vocabulary and transitions to the Task Management Policy; no runtime implementation added | Active Draft |
+| 0.3 | 2026-08-16 | Implemented preview-first, explicit-apply controlled Task Register transitions with atomic write and hash-concurrency protection | Implemented — Local / Manual / Restricted |
 
 ---
 
@@ -2149,8 +2138,8 @@ The Skill may be restricted to:
 Initial mode:
 
 - manual;
-- draft-only;
-- no automatic writes;
+- preview by default;
+- explicit apply only for one canonical Task Register status transition;
 - no automatic completion;
 - no notifications.
 
@@ -2378,7 +2367,7 @@ PRIMARY METRIC:
 Healthy active-task rate.
 
 NEXT STEP:
-Create synthetic Task Register and test all critical status transitions.
+Owner review of controlled transition evidence before merge or Phase 5D.
 ```
 
 ---

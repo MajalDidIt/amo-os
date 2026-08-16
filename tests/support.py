@@ -46,7 +46,7 @@ Business recovery:
 | Skill ID | Name | Lifecycle status | Specification condition | Canonical specification |
 |---|---|---|---|---|
 | `SKL-OPS-001` | prepare-session-start-brief | Implemented | Detailed | `10-skills/prepare-session-start-brief/SKILL_SPEC.md` |
-| `SKL-OPS-002` | manage-task-lifecycle | Designing | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
+| `SKL-OPS-002` | manage-task-lifecycle | Implemented | Detailed | `10-skills/manage-task-lifecycle/SKILL_SPEC.md` |
 | `SKL-OPS-006` | session-end-handoff | Implemented | Detailed | `10-skills/session-end-handoff/SKILL_SPEC.md` |
 """,
     "10-skills/prepare-session-start-brief/SKILL_SPEC.md": (
@@ -58,6 +58,37 @@ Business recovery:
     "10-skills/session-end-handoff/SKILL_SPEC.md": (
         "# SESSION END HANDOFF\n\nSkill ID: SKL-OPS-006\n"
     ),
+    "05-operations/TASK_MANAGEMENT_POLICY.md": """# TASK MANAGEMENT POLICY
+
+# 10. Task Statuses
+
+## Proposed
+## Evaluating
+## Ready
+## Scheduled
+## In Progress
+## Waiting
+## Blocked
+## Review Ready
+## Changes Required
+## Approved
+## Completed
+## Deferred
+## Cancelled
+## Superseded
+## Archived
+
+# 11. Status Transition Rules
+
+In Progress → Blocked
+In Progress → Waiting
+Review Ready → Changes Required
+Changes Required → In Progress
+Ready → Deferred
+Any active status → Cancelled
+Any active status → Superseded
+Completed → Archived
+""",
     "07-registers/TASK_REGISTER.md": """# TASK REGISTER
 
 ## TSK-OPS-2026-001 — Review minimum runtime evidence

@@ -8,6 +8,7 @@ from typing import List, Optional, Sequence
 from .foundation import Foundation, FoundationError
 from .registry import RegistryError, RegistryReader
 from .runtime import IMPLEMENTATIONS, Runtime, SkillRunFailed
+from .skills import TaskLifecycleRequest
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,33 @@ def _parser() -> argparse.ArgumentParser:
             "copied into ignored generated session evidence"
         ),
     )
+    skill.add_argument(
+        "--task-id",
+        help="Exact Task ID for manage-task-lifecycle, for example TSK-ORG-2026-001.",
+    )
+    skill.add_argument(
+        "--target-status",
+        help="Exact canonical Policy status requested for manage-task-lifecycle.",
+    )
+    skill.add_argument(
+        "--reason",
+        help="Required plain-language reason for a task transition.",
+    )
+    skill.add_argument(
+        "--evidence",
+        action="append",
+        default=[],
+        help="Evidence reference for a Completed transition; may be repeated.",
+    )
+    skill.add_argument(
+        "--expected-sha256",
+        help="Required with --apply; copy the Before SHA-256 from a preview.",
+    )
+    skill.add_argument(
+        "--apply",
+        action="store_true",
+        help="Explicitly apply a previously previewed task transition.",
+    )
     return parser
 
 
@@ -145,10 +173,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 0 if result.ok else 1
 
         runtime = Runtime(foundation)
+        task_request = None
+        if args.skill_name == "manage-task-lifecycle":
+            task_request = TaskLifecycleRequest(
+                task_id=args.task_id or "",
+                target_status=args.target_status or "",
+                reason=args.reason or "",
+                evidence_references=tuple(args.evidence),
+                apply=args.apply,
+                expected_sha256=args.expected_sha256,
+            )
         try:
             result = runtime.run_skill(
                 args.skill_name,
                 context_file=args.context_file,
+                task_request=task_request,
             )
         except SkillRunFailed as exc:
             print(f"Skill: {args.skill_name}")

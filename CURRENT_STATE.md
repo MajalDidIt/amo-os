@@ -1,8 +1,8 @@
 # AMO OS — CURRENT STATE
 
-Version: 0.6
+Version: 0.7
 Status: Canonical Active Draft  
-State Date: 2026-08-07  
+State Date: 2026-08-16
 Owner: Amo
 
 ## 1. Purpose
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 5B Basic Session Lifecycle — Implemented on Feature Branch
+> Phase 5C Controlled Task Lifecycle — Implemented on Feature Branch
 
 Exact next milestone:
 
-> Phase 5C — Implement `manage-task-lifecycle` and introduce controlled task-state transitions, only after successful Owner review.
+> Owner review of Phase 5C evidence before any merge to `main` or Phase 5D work.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -101,7 +101,8 @@ Current lifecycle status:
 
 - `prepare-session-start-brief` (`SKL-OPS-001`): `Implemented`;
 - `session-end-handoff` (`SKL-OPS-006`): `Implemented`;
-- the other 14 detailed Skills: `Designing`;
+- `manage-task-lifecycle` (`SKL-OPS-002`): `Implemented` in `Local / Manual / Restricted` mode;
+- the other 13 detailed Skills: `Designing`;
 - all 16 Registry-only Skill candidates: `Designing`.
 
 Registry-only Skill candidates are `Designing` with the separate condition `Specification Missing`.
@@ -110,12 +111,12 @@ Registry-only Skill candidates are `Designing` with the separate condition `Spec
 
 Detailed and Registry Skill definitions exist.
 
-- Implemented Skills: 2 — `prepare-session-start-brief` and `session-end-handoff`
+- Implemented Skills: 3 — `prepare-session-start-brief`, `session-end-handoff`, and `manage-task-lifecycle`
 - Experimental Skills: 0
 - Active Skills: 0
-- Designing Skills: 30
+- Designing Skills: 29
 
-Successful manual lifecycle evidence proves only that the two restricted local implementations work against the current Foundation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
+Successful manual lifecycle evidence proves only that the three restricted local implementations work against the current Foundation. `manage-task-lifecycle` defaults to preview and can write only the canonical Task Register after explicit apply, matching preview hash, Policy transition validation, and transaction evidence creation. It does not authorize automatic triggering, scheduling, external connections, persistent memory, or autonomous use.
 
 ## 8. Repository State
 
@@ -128,7 +129,8 @@ Successful manual lifecycle evidence proves only that the two restricted local i
 | Git clean-clone recovery verification | Passed |
 | Foundation tag | `foundation-v0.1` — final verified Foundation ref |
 | Phase 5A runtime | Merged into local and remote `main` at `deb750b78c6f7e39214df6bf5339de2ea4810b3e` |
-| Phase 5B development branch | `feat/session-end-handoff` — not merged into `main` |
+| Phase 5B development branch | Merged into `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901` |
+| Phase 5C development branch | `feat/manage-task-lifecycle` — implementation complete; Owner review pending |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -139,8 +141,9 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Minimum local runtime | Implemented |
 | Runtime mode | Local / Manual / Restricted |
 | Skill runner | Implemented — explicit implementation map only |
-| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`) |
+| Implemented Skills | `prepare-session-start-brief` (`SKL-OPS-001`); `session-end-handoff` (`SKL-OPS-006`); `manage-task-lifecycle` (`SKL-OPS-002`) |
 | Basic session lifecycle | Implemented for manual local use |
+| Controlled task-state writes | Implemented — Local / Manual / Explicit Apply; canonical Task Register only |
 | Active Skills | None |
 | Agents implemented | None |
 | Chief Executive Agent runtime | Not Implemented |
@@ -149,7 +152,7 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Automation | None |
 | Persistent runtime memory | None |
 
-The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/` and `.amo-os/sessions/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
+The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, and `.amo-os/transactions/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
 ## 10. Project Recovery
 
@@ -246,8 +249,8 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, and all Foundation audit reports.
 2. Preserve the private `MajalDidIt/amo-os` remote, `main` history, and `foundation-v0.1` tag.
-3. Review the Phase 5B feature branch, test evidence, and linked start/end run output.
-4. Begin Phase 5C only after a successful Owner review and separate approval.
+3. Review the Phase 5C feature branch, test evidence, preview/apply behavior, and transaction safeguards.
+4. Merge Phase 5C only after a successful Owner review; do not begin Phase 5D automatically.
 5. Begin project recovery only under a separately approved recovery task.
 
 ## 17. Confidence
@@ -261,8 +264,8 @@ High confidence:
 - the approved portfolio order and status vocabulary;
 - the existence of two detailed Agent and sixteen detailed Skill specifications;
 - all 17 Agents remain Designing;
-- `prepare-session-start-brief` and `session-end-handoff` are Implemented in local/manual/restricted mode;
-- the other 30 registered Skills remain Designing and no Skill is Active.
+- `prepare-session-start-brief`, `session-end-handoff`, and `manage-task-lifecycle` are Implemented in local/manual/restricted mode;
+- the other 29 registered Skills remain Designing and no Skill is Active.
 
 Unverified:
 

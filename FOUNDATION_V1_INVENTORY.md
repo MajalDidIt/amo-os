@@ -176,7 +176,7 @@ Populated:
 - `10-skills/verify-incident-closure/SKILL_SPEC.md` — `SKL-AUDIT-007` — Designing
 - `10-skills/verify-human-override/SKILL_SPEC.md` — `SKL-AUDIT-008` — Designing
 - `10-skills/prepare-session-start-brief/SKILL_SPEC.md` — `SKL-OPS-001` — Implemented; Local / Manual / Restricted
-- `10-skills/manage-task-lifecycle/SKILL_SPEC.md` — `SKL-OPS-002` — Designing
+- `10-skills/manage-task-lifecycle/SKILL_SPEC.md` — `SKL-OPS-002` — Implemented; Local / Manual / Restricted
 - `10-skills/prepare-project-handoff/SKILL_SPEC.md` — `SKL-OPS-005` — Designing
 - `10-skills/session-end-handoff/SKILL_SPEC.md` — `SKL-OPS-006` — Implemented; Local / Manual / Restricted
 - `10-skills/prepare-codex-task/SKILL_SPEC.md` — `SKL-DEV-001` — Designing
@@ -215,11 +215,12 @@ Verified minimum runtime controls:
 
 - minimum local runtime — `Implemented`; Phase 5A merged into `main`;
 - runtime mode — `Local / Manual / Restricted`;
-- implemented Skills — `prepare-session-start-brief` (`SKL-OPS-001`) and `session-end-handoff` (`SKL-OPS-006`);
-- explicit implementation mapping — two Skills only;
-- basic session lifecycle — implemented for manual local use on `feat/session-end-handoff`;
+- implemented Skills — `prepare-session-start-brief` (`SKL-OPS-001`), `session-end-handoff` (`SKL-OPS-006`), and `manage-task-lifecycle` (`SKL-OPS-002`);
+- explicit implementation mapping — three Skills only;
+- basic session lifecycle — implemented for manual local use on `main` at `afbd36c4ea7e42e8e232805983cbca2aa9085901`;
+- controlled task-state writes — implemented for manual explicit apply on `feat/manage-task-lifecycle`; canonical Task Register only;
 - external connections — `None`;
-- generated evidence — ignored `.amo-os/runs/` and `.amo-os/sessions/`, not canonical authority.
+- generated evidence — ignored `.amo-os/runs/`, `.amo-os/sessions/`, and `.amo-os/transactions/`, not canonical authority.
 
 The following capabilities remain unimplemented:
 

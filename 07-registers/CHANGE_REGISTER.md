@@ -1,6 +1,6 @@
 # AMO OS — CHANGE REGISTER
 
-Version: 0.3
+Version: 0.4
 Owner: Amo  
 Authority: Central Organizational Change Record  
 Primary Language: English  
@@ -2441,6 +2441,110 @@ None found in live task records. No live record used `Partially Completed`,
 One task lifecycle authority is established for the Foundation. The next
 permitted step is to retry Phase 5C on this branch after reconciliation review;
 do not begin implementation automatically.
+
+---
+
+## CHG-RUNTIME-2026-003 — Add Controlled Task Lifecycle Management
+
+### Category
+
+Technical, Skill, and Operational.
+
+### Impact
+
+C2 — Major.
+
+### Priority
+
+P2.
+
+### Status
+
+Completed on feature branch; awaiting Owner review.
+
+### Requested By and Approval
+
+Amo through the approved Phase 5C retry. The Task Management Policy remains
+the sole authority for task statuses, meanings, and transitions.
+
+### Purpose
+
+Add the first narrowly controlled authoritative runtime write: one manual,
+explicitly applied status transition for one stable Task ID in the canonical
+Task Register.
+
+### Preview and Apply Model
+
+- preview is the default and never writes the Task Register;
+- preview shows Task ID, current and requested status, Policy validity, fields,
+  reason, evidence requirements, source path, and before SHA-256;
+- apply requires explicit `--apply` and the exact preview
+  `--expected-sha256` value;
+- transitions are rejected when the source changed after preview or validation.
+
+### Write Safety
+
+- canonical source is limited to `07-registers/TASK_REGISTER.md`;
+- stable Task ID resolution rejects unknown or duplicate IDs and never uses
+  title matching;
+- only exact Policy statuses and transitions are accepted;
+- `Completed` requires existing task evidence, passing review, source updates,
+  known limitations, and matching explicit evidence references;
+- before-state is preserved under ignored `.amo-os/transactions/`;
+- writes use atomic replacement, then reread and compare the entire proposed
+  register content to verify only the intended transition;
+- a pre-write hash guard fails closed on concurrent change;
+- write failure preserves the original and the before-state snapshot; post-write
+  verification failure attempts guarded restoration.
+
+### Files
+
+- runtime and CLI: `amo_os/runtime.py`, `amo_os/cli.py`;
+- Skill implementation: `amo_os/skills/manage_task_lifecycle.py` and package
+  exports;
+- tests and temporary Foundation fixture: `tests/test_manage_task_lifecycle.py`,
+  `tests/support.py`, and updated implementation/safety expectations;
+- canonical truth: `CURRENT_STATE.md`, `07-registers/SKILL_REGISTRY.md`,
+  `10-skills/manage-task-lifecycle/SKILL_SPEC.md`, and this Change Register.
+
+### Transaction Evidence
+
+Applied transitions record run ID, transaction ID, timestamp, Skill identity,
+Task ID, previous/requested/final status, reason, evidence references, source
+path, before/after SHA-256, validation result, success/failure, and error
+summary under ignored `.amo-os/runs/` and `.amo-os/transactions/`.
+
+### Validation
+
+- 38 deterministic tests passed, including existing Phase 5A/5B coverage;
+- preview is non-writing and hash-stable;
+- isolated runtime/CLI integration produced preview and applied transaction
+  evidence in a temporary Foundation;
+- canonical status and transition validation passed;
+- unknown, duplicate, alias, invalid, forbidden, and no-op requests fail safely;
+- completion without evidence fails closed;
+- concurrent change, write failure, and rollback paths passed;
+- `python3 -m amo_os doctor` passed after status updates.
+
+### Authority Boundary and Limitations
+
+- no Agent execution; all 17 Agents remain Designing;
+- no external connection, database, provider, automation, scheduler, or
+  persistent AI memory;
+- no project repository or other canonical source is modified at runtime;
+- no historical backlog cleanup, bulk transition, priority, ownership, or
+  incident change was performed;
+- generated evidence is noncanonical and ignored by Git;
+- no real business task transition was applied for validation.
+
+### Branch
+
+`feat/manage-task-lifecycle`.
+
+### Outcome
+
+`manage-task-lifecycle` is Implemented in `Local / Manual / Restricted` mode.
+It is not Active and must not be merged or followed by Phase 5D automatically.
 
 ---
 
