@@ -5,7 +5,7 @@ import re
 from typing import Mapping, Optional, Sequence, Tuple
 
 from .base import AdvisoryProvider, AdvisoryProviderError, LocalModelConfig
-from .providers import LocalEndpointProvider
+from .providers import LocalEndpointProvider, OllamaProvider
 from .schemas import AdvisoryOutcome, AdvisoryRecommendation, AdvisorySchemaError
 
 
@@ -26,11 +26,11 @@ class AdvisoryRouter:
         provider_type = os.environ.get("AMO_OS_LLM_PROVIDER", "").strip()
         if not provider_type:
             return cls(unavailable_reason="LOCAL MODEL CONNECTION PENDING OWNER SETUP")
-        if provider_type != "local":
-            return cls(unavailable_reason="REMOTE MODEL CONNECTION REJECTED: Phase 7A permits only an explicit local loopback provider.")
+        if provider_type not in {"local", "ollama"}:
+            return cls(unavailable_reason="REMOTE MODEL CONNECTION REJECTED: Amo OS permits only an explicit local loopback advisory provider.")
         try:
             config = LocalModelConfig(
-                provider_type="local",
+                provider_type=provider_type,
                 model_identifier=os.environ["AMO_OS_LLM_MODEL"].strip(),
                 endpoint=os.environ["AMO_OS_LLM_ENDPOINT"].strip(),
                 endpoint_type="loopback",
@@ -38,7 +38,8 @@ class AdvisoryRouter:
             )
             if not config.model_identifier or config.timeout_seconds <= 0 or config.timeout_seconds > 60:
                 raise AdvisoryProviderError("Local advisory configuration is incomplete or unsafe.")
-            return cls(LocalEndpointProvider(config), config)
+            provider = OllamaProvider(config) if provider_type == "ollama" else LocalEndpointProvider(config)
+            return cls(provider, config)
         except (KeyError, ValueError, AdvisoryProviderError) as exc:
             return cls(unavailable_reason=f"Local advisory configuration rejected: {exc}")
 

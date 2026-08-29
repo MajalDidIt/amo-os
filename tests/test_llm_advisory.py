@@ -10,6 +10,7 @@ from amo_os.foundation import Foundation
 from amo_os.llm import AdvisoryProvider, AdvisoryRouter, LocalModelConfig
 from amo_os.llm.base import AdvisoryProviderError
 from amo_os.llm.providers.local import LocalEndpointProvider
+from amo_os.llm.providers.ollama import OllamaProvider, _is_cloud_model
 from amo_os.llm.router import _MAX_REQUEST_CHARS
 from amo_os.runtime import Runtime
 from tests.support import build_foundation
@@ -142,6 +143,51 @@ class LlmAdvisoryTests(unittest.TestCase):
         unsafe = LocalModelConfig("local", "test", "https://example.com/model", "loopback", 10)
         with self.assertRaisesRegex(Exception, "loopback"):
             LocalEndpointProvider(unsafe)
+
+    def test_ollama_endpoint_model_and_cloud_boundaries(self):
+        remote = LocalModelConfig("ollama", "qwen3:4b", "http://192.168.1.10:11434", "loopback", 10)
+        with self.assertRaisesRegex(Exception, "localhost"):
+            OllamaProvider(remote)
+        nested = LocalModelConfig("ollama", "qwen3:4b", "http://localhost:11434/api/chat", "loopback", 10)
+        with self.assertRaisesRegex(Exception, "API base"):
+            OllamaProvider(nested)
+        cloud = LocalModelConfig("ollama", "qwen3:4b-cloud", "http://localhost:11434", "loopback", 10)
+        with self.assertRaisesRegex(Exception, "cloud"):
+            OllamaProvider(cloud)
+        self.assertTrue(_is_cloud_model("gpt-oss:120b-cloud"))
+
+    def test_ollama_model_availability_and_response_schema(self):
+        class FixtureOllama(OllamaProvider):
+            def __init__(self):
+                self.config = LocalModelConfig("ollama", "qwen3:4b", "http://localhost:11434", "loopback", 10)
+                self.base_url = "http://localhost:11434"
+
+            def _request_json(self, path, payload=None):
+                if path == "/api/tags":
+                    return {"models": [{"name": "qwen3:4b", "details": {"parameter_size": "4.0B", "quantization_level": "Q4_K_M"}}]}
+                return {"message": {"content": recommendation("READ", "prepare-session-start-brief")}}
+
+        provider = FixtureOllama()
+        router = AdvisoryRouter(provider, provider.config)
+        outcome = router.advise("REQ-OLLAMA-001", "What should I focus on?", {}, ())
+        self.assertTrue(outcome.response_schema_valid)
+        self.assertEqual(outcome.provider, "ollama")
+        self.assertEqual(outcome.recommendation.recommended_action, "READ")
+
+    def test_ollama_provider_failures_fall_back_deterministically(self):
+        class MissingModelOllama(OllamaProvider):
+            def __init__(self):
+                self.config = LocalModelConfig("ollama", "qwen3:4b", "http://localhost:11434", "loopback", 10)
+                self.base_url = "http://localhost:11434"
+
+            def _request_json(self, path, payload=None):
+                return {"models": []}
+
+        provider = MissingModelOllama()
+        router = AdvisoryRouter(provider, provider.config)
+        outcome = router.advise("REQ-OLLAMA-002", "What should I focus on?", {}, ())
+        self.assertFalse(outcome.response_schema_valid)
+        self.assertEqual(outcome.failure_category, "provider_unavailable")
 
 
 if __name__ == "__main__":

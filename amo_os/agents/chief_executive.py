@@ -210,16 +210,32 @@ class ChiefExecutiveAgent:
         if _SECRET.search(request.objective) or any(_SECRET.search(item) for item in request.evidence_references):
             raise AgentRequestError("Request appears to contain a secret; it was not routed or stored as Agent evidence.")
         sources = self._read_sources()
+        advisory_operation, advisory = self._advisory_operation(request)
         objective = request.objective.casefold()
         for phrase, message in _REFUSALS:
             if phrase in objective:
+                advisory_override = (
+                    replace(
+                        advisory,
+                        authority_validation="Overridden: deterministic restricted-runtime boundary refused the request after advisory.",
+                        final_routing_result="REFUSED",
+                    )
+                    if advisory
+                    else None
+                )
                 if phrase == "recover atlas":
-                    return AgentPlan(None, "", "No write", "None", "Wait for a separately approved repository-recovery implementation.", "CAPABILITY NOT IMPLEMENTED", message, sources)
-                return AgentPlan(None, "refused", "No write", "Amo retains authority", "Use the identified governed process or request a supported operation.", "REFUSED", message, sources)
-        operation = self._operation(request)
-        advisory = None
-        if not operation:
-            operation, advisory = self._advisory_operation(request)
+                    advisory_override = (
+                        replace(
+                            advisory,
+                            authority_validation="Overridden: repository recovery is not an implemented Chief capability.",
+                            final_routing_result="CAPABILITY NOT IMPLEMENTED",
+                        )
+                        if advisory
+                        else None
+                    )
+                    return AgentPlan(None, "", "No write", "None", "Wait for a separately approved repository-recovery implementation.", "CAPABILITY NOT IMPLEMENTED", message, sources, advisory_override)
+                return AgentPlan(None, "refused", "No write", "Amo retains authority", "Use the identified governed process or request a supported operation.", "REFUSED", message, sources, advisory_override)
+        operation = advisory_operation or self._operation(request)
         if operation == "refused":
             return AgentPlan(None, "refused", "No write", "Amo retains authority", "Use the identified governed process or request a supported operation.", "REFUSED", "The advisory layer recommended refusal; it has no authority to enable any action.", sources, advisory)
         if operation == "capability-missing":

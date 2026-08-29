@@ -251,6 +251,7 @@ class Runtime:
         if implementation is None:
             record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             raise AgentRunFailed(error_summary or "Agent execution refused.", record_path)
+        plan = None
         try:
             if entry and entry.name == "Chief Executive Agent":
                 plan = ChiefExecutiveAgent(
@@ -362,6 +363,31 @@ class Runtime:
         except Exception as exc:
             record["error_category"] = "execution"
             record["error_summary"] = str(exc)
+            if plan is not None:
+                record.update({
+                    "selected_skill": getattr(plan, "selected_skill", None),
+                    "read_write_classification": getattr(
+                        plan, "write_classification", "Read-only generated audit evidence only"
+                    ),
+                    "result": getattr(plan, "status", "FAIL"),
+                })
+                if isinstance(agent_request, AgentRequest) and getattr(plan, "advisory", None):
+                    advisory = plan.advisory
+                    recommendation = advisory.recommendation
+                    record.update({
+                        "llm_advisory": "Requested",
+                        "advisory_request_id": advisory.request_id,
+                        "advisory_provider": advisory.provider,
+                        "advisory_model_identifier": advisory.model_identifier,
+                        "advisory_locality": advisory.locality,
+                        "advisory_context_categories": list(advisory.context_categories),
+                        "advisory_response_schema_valid": advisory.response_schema_valid,
+                        "advisory_recommended_action": recommendation.recommended_action if recommendation else None,
+                        "advisory_recommended_skill": recommendation.recommended_skill if recommendation else None,
+                        "advisory_authority_validation": advisory.authority_validation,
+                        "advisory_final_routing_result": getattr(plan, "status", "FAIL"),
+                        "advisory_failure_category": advisory.failure_category or None,
+                    })
             record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             raise AgentRunFailed(str(exc), record_path) from exc
 

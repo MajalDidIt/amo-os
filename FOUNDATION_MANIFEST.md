@@ -166,7 +166,9 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Controlled decision promotion | Implemented for manual proposal plus exact explicit apply on `feat/decision-promotion`; Decision Log plus narrow current-state/portfolio allowlist only |
 | Chief Executive Agent runtime | Implemented — Local / Manual / Restricted; explicit four-Skill coordinator only |
 | Internal Systems Auditor runtime | Implemented — Local / Manual / Read-Only / Restricted; independent, explicit one-Skill mapping, zero canonical-write authority |
-| LLM advisory layer | Implemented on `feat/restricted-llm-advisory` — provider-neutral, advisory-only, local loopback configuration only; no local model is connected |
+| LLM advisory layer | Implemented — provider-neutral, advisory-only, local loopback configuration only |
+| First local model provider | Ollama through `http://localhost:11434` or `http://127.0.0.1:11434`; selected model `qwen3:4b`; cloud model variants rejected |
+| Model authority | Advisory Only; no direct writes, tools, approval, shell, activation, automation, or persistent memory |
 | External connections | None |
 | Automation | None |
 | Persistent runtime memory | None |

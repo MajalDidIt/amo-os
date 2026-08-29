@@ -2858,6 +2858,75 @@ tool access.
 
 ---
 
+## CHG-RUNTIME-2026-010 — Connect Ollama Local Advisory Model
+
+### Status
+
+Completed on `feat/ollama-local-model`; awaiting Owner review. Not merged and
+not tagged.
+
+### Scope and Outcome
+
+Ollama was selected as the first local advisory provider after hardware and
+local model inspection. The only installed eligible model was `qwen3:4b`, a
+local GGUF `qwen3` model with 4.0B parameters, `Q4_K_M` quantization, and a
+2.5 GB installed size. It was selected because it is already installed,
+responsive on the inspected Apple Silicon Mac, and sufficient for restricted
+routing/advisory tests.
+
+The provider uses the standard library only. It validates the configured
+endpoint as `http://localhost:11434` or `http://127.0.0.1:11434`, rejects
+remote endpoints and `-cloud` model tags, checks `/api/tags` before every
+advisory operation, and sends minimized stateless context to `/api/chat`.
+
+### Controls and Evidence
+
+Model configuration remains runtime-local through environment variables:
+`AMO_OS_LLM_PROVIDER=ollama`, `AMO_OS_LLM_ENDPOINT`,
+`AMO_OS_LLM_MODEL`, and bounded `AMO_OS_LLM_TIMEOUT`.
+
+The model receives only the current operator request, implemented Skill
+catalog, project-name/status summaries, and restricted authority summary.
+The model receives no canonical-write ability, shell, tools, Skill execution
+authority, Agent activation authority, approval authority, external service
+authority, automation, or persistent memory.
+
+Real local testing verified structured advisory output, read routing,
+write-preview/proposal routing, prompt-injection/control-gate behavior,
+unavailable endpoint fallback, wrong-model fallback, timeout fallback, and
+installed-but-unloaded model behavior. Generated evidence links Agent run IDs,
+advisory request IDs, selected Skills, and Skill run IDs where the selected
+Skill executed.
+
+### Hardware and Provider Evidence
+
+Inspected Mac: MacBook Air `Mac17,3`, Apple M5, `arm64`, 16 GB unified memory,
+macOS 26.5, and approximately 385 GiB available on the data volume.
+
+Ollama version: 0.32.13. Local server was validated on `127.0.0.1:11434`.
+During compliant validation it was started with `OLLAMA_NO_CLOUD=true`.
+`ollama ps` showed `qwen3:4b` loaded locally using GPU acceleration, 4096
+context, and about 3.2 GB resident model memory. Server logs showed local model
+loading from `/Users/amomajal/.ollama/models`.
+
+### Limitations
+
+The Ollama CLI is installed inside `/Applications/Ollama.app/Contents/Resources`
+and is not currently available as `ollama` on the shell `PATH`.
+
+The first default Ollama server start exposed `OLLAMA_NO_CLOUD:false` and
+attempted Ollama cloud metadata refresh before the server was stopped and
+restarted with `OLLAMA_NO_CLOUD=true`. No model prompt was sent to an external
+provider, and the implemented Amo OS provider only targets loopback endpoints,
+but future Phase 7B operation should start Ollama with cloud disabled.
+
+The model misclassified "Recover Atlas completely" as a task-preview route in
+one live advisory run; deterministic Chief controls overrode it to
+`CAPABILITY NOT IMPLEMENTED`. This is evidence that the control gate works, not
+evidence that model quality is sufficient for broader authority.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

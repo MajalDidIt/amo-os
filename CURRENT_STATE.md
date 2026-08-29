@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 7A Restricted LLM Advisory Integration — Implemented on feature branch; local model connection pending
+> Phase 7B Ollama Local Model Connection — Implemented on feature branch; pending Owner review
 
 Exact next milestone:
 
-> Owner review of `feat/restricted-llm-advisory`; after review, Phase 7B — Select and connect the first approved local/open-source model is recommended but not authorized.
+> Owner review of `feat/ollama-local-model`; after review, Phase 7C — Evaluate Local Model Quality & Establish Model Routing Policy is recommended but not authorized.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -89,7 +89,7 @@ Detailed and Registry Agent definitions exist.
 - Experimental Agents: 0
 - Active Agents: 0
 
-The Chief Executive Agent is a synchronous deterministic coordinator. It routes only the four implemented Skills, runs read-only skills manually, and prepares governed-write previews/proposals only. Its provider-neutral advisory adapter may interpret an explicit request only when requested; deterministic controls validate every recommendation. No model has system authority, direct write authority, external tool access, schedule, background execution, persistent memory, Agent delegation, or direct canonical-write authority.
+The Chief Executive Agent is a synchronous deterministic coordinator. It routes only the four implemented Skills, runs read-only skills manually, and prepares governed-write previews/proposals only. Its provider-neutral advisory adapter may interpret an explicit request only when requested; deterministic controls validate every recommendation. The first connected local advisory provider is Ollama using `qwen3:4b` through local loopback configuration. No model has system authority, direct write authority, external tool access, schedule, background execution, persistent memory, Agent delegation, or direct canonical-write authority.
 
 ## 7. Skill State
 
@@ -136,6 +136,8 @@ Successful manual lifecycle evidence proves only that the five restricted local 
 | Phase 6B development branch | Merged into `main` at `f6311ee480f0c24c65d539aac0122dd4b854dc84` |
 | Phase 6C control-gate branch | Merged into `main` at `24c894400f1a1a35f8b5bf3587c29b933a0c70fe` |
 | Restricted Runtime v0.1 release verification | Verified from a fresh private-remote clone; see `archive/RUNTIME_V0_1_RELEASE_AUDIT.md` |
+| Phase 7A LLM advisory branch | Merged into local and remote `main` at `4283b4f84fb3fc497ffc022e36c858b2a674a014` |
+| Phase 7B Ollama branch | Implemented on `feat/ollama-local-model`; pending Owner review and not merged |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -164,12 +166,17 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Authority Control Gate | Passed — Local / Manual Runtime adversarial controls |
 | Human Override | Verified for synchronous local/manual execution |
 | Production Universal Kill Switch | Not Applicable / Not Yet Verified |
-| LLM Advisory Layer | Implemented — provider-neutral; local model connection pending |
+| LLM Advisory Layer | Implemented — Ollama Local |
 | Provider Architecture | Replaceable / Provider-Neutral |
-| Model Authority | None |
+| Selected Model | `qwen3:4b` |
+| Model Location | Local |
+| Model Authority | Advisory Only |
 | Direct Model Writes | None |
 | Chief Model Assistance | Advisory only; deterministic validation required |
-| Cloud Model Connection | None |
+| Deterministic Runtime Without LLM | Available |
+| Cloud LLM | None |
+| Local LLM Endpoint | `http://localhost:11434` or `http://127.0.0.1:11434` |
+| Required Ollama Server Mode | Cloud disabled during Phase 7B validation with `OLLAMA_NO_CLOUD=true` |
 
 The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, `.amo-os/transactions/`, and `.amo-os/agents/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
@@ -268,7 +275,7 @@ Until project evidence improves:
 
 1. Preserve the snapshot, pre-canonicalization source, private `MajalDidIt/amo-os` remote, `main` history, `foundation-v0.1`, and the Restricted Runtime release tag.
 2. Retain the release audit and clean-clone evidence boundary; generated `.amo-os/` data remains noncanonical and local.
-3. Review `feat/restricted-llm-advisory`; do not merge it or begin Phase 7B without separate explicit authorization and an approved local model setup.
+3. Review `feat/ollama-local-model`; do not merge it or begin Phase 7C without separate explicit authorization.
 4. Begin business-project recovery only under a separately approved recovery task.
 
 ## 17. Confidence

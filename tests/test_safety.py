@@ -36,12 +36,12 @@ class SafetyTests(unittest.TestCase):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
                         if alias.name.split(".")[0] == "urllib":
-                            self.assertEqual(path.name, "local.py")
+                            self.assertIn(path.name, {"local.py", "ollama.py"})
                         else:
                             self.assertNotIn(alias.name.split(".")[0], BANNED_IMPORTS)
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     if node.module.split(".")[0] == "urllib":
-                        self.assertEqual(path.name, "local.py")
+                        self.assertIn(path.name, {"local.py", "ollama.py"})
                     else:
                         self.assertNotIn(node.module.split(".")[0], BANNED_IMPORTS)
                 elif isinstance(node, ast.Call):
@@ -115,11 +115,15 @@ class SafetyTests(unittest.TestCase):
     def test_llm_network_boundary_is_single_local_loopback_provider(self) -> None:
         root = Path(__file__).resolve().parents[1] / "amo_os" / "llm"
         local = (root / "providers" / "local.py").read_text(encoding="utf-8")
+        ollama = (root / "providers" / "ollama.py").read_text(encoding="utf-8")
         self.assertIn("127.0.0.1", local)
         self.assertIn("localhost", local)
+        self.assertIn("127.0.0.1", ollama)
+        self.assertIn("localhost", ollama)
         self.assertNotIn("https://", local)
+        self.assertNotIn("https://", ollama)
         for path in root.rglob("*.py"):
-            if path.name != "local.py":
+            if path.name not in {"local.py", "ollama.py"}:
                 self.assertNotIn("urllib", path.read_text(encoding="utf-8"))
 
 

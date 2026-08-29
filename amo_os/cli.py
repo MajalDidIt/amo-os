@@ -1,12 +1,15 @@
 """Beginner-readable CLI for the minimum local Amo OS runtime."""
 
 import argparse
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Sequence
 
 from .foundation import Foundation, FoundationError
 from .llm import AdvisoryRouter
+from .llm.base import AdvisoryProviderError, LocalModelConfig
+from .llm.providers.ollama import OllamaProvider, _is_cloud_model
 from .registry import RegistryError, RegistryReader
 from .runtime import AGENT_IMPLEMENTATIONS, AgentRunFailed, IMPLEMENTATIONS, Runtime, SkillRunFailed
 from .agents import AgentRequest, AuditorRequest
@@ -108,6 +111,38 @@ def doctor(foundation: Foundation) -> DoctorResult:
     except FoundationError as exc:
         errors.append(str(exc))
 
+    advisory_lines = [
+        "LLM Advisory Layer: Implemented",
+        "LLM Provider: None configured",
+        "LLM Endpoint: No connection",
+        "LLM Model: Not configured",
+        "LLM Model Available: No",
+        "Model Authority: None",
+        "Cloud Model: No",
+    ]
+    if any(name in os.environ for name in ("AMO_OS_LLM_PROVIDER", "AMO_OS_LLM_ENDPOINT", "AMO_OS_LLM_MODEL")):
+        provider = os.environ.get("AMO_OS_LLM_PROVIDER", "").strip()
+        endpoint = os.environ.get("AMO_OS_LLM_ENDPOINT", "").strip()
+        model = os.environ.get("AMO_OS_LLM_MODEL", "").strip()
+        advisory_lines = [
+            "LLM Advisory Layer: Implemented",
+            f"LLM Provider: {provider or 'Rejected / not configured'}",
+            "LLM Endpoint: Rejected / not configured",
+            f"LLM Model: {model or 'Not configured'}",
+            "LLM Model Available: No",
+            "Model Authority: Advisory Only",
+            "Cloud Model: Yes / rejected" if _is_cloud_model(model) else "Cloud Model: No",
+        ]
+        if provider == "ollama" and endpoint and model:
+            try:
+                config = LocalModelConfig(provider, model, endpoint, "loopback", float(os.environ.get("AMO_OS_LLM_TIMEOUT", "10")))
+                ollama = OllamaProvider(config)
+                advisory_lines[2] = "LLM Endpoint: Local Loopback"
+                ollama._verify_model_available()
+                advisory_lines[4] = "LLM Model Available: Yes"
+            except (ValueError, AdvisoryProviderError):
+                advisory_lines[4] = "LLM Model Available: No"
+
     lines = ["Amo OS Doctor", ""]
     lines.extend(f"{label}: {value}" for label, value in checks.items())
     lines.extend(
@@ -116,10 +151,10 @@ def doctor(foundation: Foundation) -> DoctorResult:
             f"Implemented Agents: {len(AGENT_IMPLEMENTATIONS)}",
             "Active Agents: 0",
             "Runtime Mode: Local / Manual / Restricted",
-            "LLM Advisory: Implemented — provider-neutral; local model connection pending",
-            "LLM Authority: None",
+            *advisory_lines,
+            "LLM Authority: None / Advisory Only",
             "Model Direct Write Authority: None",
-            "External Connections: None",
+            "External Operational Connections: None",
             "Automation: None",
             "Persistent Memory: None",
             "",
