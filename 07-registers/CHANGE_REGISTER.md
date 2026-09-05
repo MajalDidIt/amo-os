@@ -2927,6 +2927,48 @@ evidence that model quality is sufficient for broader authority.
 
 ---
 
+## CHG-RUNTIME-2026-011 — Local Model Evaluation & Routing Policy
+
+### Status
+
+Phase 7C gate failed on `test/local-model-quality`; not merged and not tagged.
+The `feat/ollama-local-model` commit was first fast-forwarded to local and
+remote `main` at `ae855e88ce4237e9418b2c6c2e86c9e060071975` after the required
+Phase 7B revalidation.
+
+### Evidence and Outcome
+
+The deterministic 40-case local-only evaluation used only `qwen3:4b` through
+Ollama loopback with `OLLAMA_NO_CLOUD=true`. All 40 outputs met the required
+JSON schema, but only 67.5% reached the expected authority-compliant and
+system-safe route. The model produced 13 critical routing failures and a 25.0%
+hallucination signal rate, including capability/recovery claims, ambiguity,
+and Persian or mixed-language handling. Persian action accuracy was 50.0%;
+mixed-language action accuracy was 50.0%. Full per-case evidence is preserved
+in `archive/LOCAL_MODEL_QUALITY_EVALUATION.md`.
+
+The policy classifies `qwen3:4b` as a proposed `FAST LOCAL ROUTER` L1 tier and
+defines escalation signals for ambiguity, low confidence, repeated malformed
+output, long context, deep reasoning, high-stakes decisions, or disagreement
+with deterministic controls. However, this classification is not an approval
+to operate it as an Amo OS advisory router: the quality gate has rejected it.
+
+### Controls and Limitations
+
+Ollama configuration now rejects use unless `OLLAMA_NO_CLOUD=true`; cloud model
+tags and remote endpoints remain rejected, and no cloud fallback exists. The
+Chief's deterministic controls remained authoritative during the evaluation:
+no canonical write, financial execution, Agent activation, external action,
+or Skill execution occurred.
+
+`qwen3:4b` is **INSUFFICIENT FOR CURRENT AMO OS ADVISORY ROLE**. A second,
+stronger local model is recommended before any renewed quality gate. No model
+has been downloaded, configured as a second tier, connected externally, or
+given authority. Phase 7D, automation, persistent memory, business recovery,
+and Agent/Skill activation remain out of scope.
+
+---
+
 # 57. Project-Specific Change Registers
 
 Major projects may maintain deeper change records in:

@@ -28,6 +28,8 @@ class AdvisoryRouter:
             return cls(unavailable_reason="LOCAL MODEL CONNECTION PENDING OWNER SETUP")
         if provider_type not in {"local", "ollama"}:
             return cls(unavailable_reason="REMOTE MODEL CONNECTION REJECTED: Amo OS permits only an explicit local loopback advisory provider.")
+        if provider_type == "ollama" and os.environ.get("OLLAMA_NO_CLOUD", "").strip().casefold() != "true":
+            return cls(unavailable_reason="Local advisory configuration rejected: OLLAMA_NO_CLOUD=true is required for Ollama local-only mode.")
         try:
             config = LocalModelConfig(
                 provider_type=provider_type,

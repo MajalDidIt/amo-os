@@ -9,6 +9,7 @@ from typing import List, Optional, Sequence
 from .foundation import Foundation, FoundationError
 from .llm import AdvisoryRouter
 from .llm.base import AdvisoryProviderError, LocalModelConfig
+from .llm.policy import CLOUD_TIER, LOCAL_L1_MODEL, QWEN3_4B_ROLE, STRONGER_LOCAL_TIER
 from .llm.providers.ollama import OllamaProvider, _is_cloud_model
 from .registry import RegistryError, RegistryReader
 from .runtime import AGENT_IMPLEMENTATIONS, AgentRunFailed, IMPLEMENTATIONS, Runtime, SkillRunFailed
@@ -117,6 +118,13 @@ def doctor(foundation: Foundation) -> DoctorResult:
         "LLM Endpoint: No connection",
         "LLM Model: Not configured",
         "LLM Model Available: No",
+        "Local Provider: Not configured",
+        "Local Model: Not configured",
+        "Local-only requirement: Not applicable",
+        "Model Routing: Local L1 not configured",
+        "Model Role: Not evaluated",
+        f"Stronger Local Tier: {STRONGER_LOCAL_TIER}",
+        f"Cloud Tier: {CLOUD_TIER}",
         "Model Authority: None",
         "Cloud Model: No",
     ]
@@ -130,10 +138,17 @@ def doctor(foundation: Foundation) -> DoctorResult:
             "LLM Endpoint: Rejected / not configured",
             f"LLM Model: {model or 'Not configured'}",
             "LLM Model Available: No",
+            f"Local Provider: {provider}" if provider == "ollama" else "Local Provider: Not configured / rejected",
+            f"Local Model: {model}" if provider == "ollama" and model else "Local Model: Not configured / rejected",
+            "Local-only requirement: Satisfied" if os.environ.get("OLLAMA_NO_CLOUD", "").strip().casefold() == "true" else "Local-only requirement: Not satisfied",
+            f"Model Routing: Local L1 configured ({LOCAL_L1_MODEL})" if model == LOCAL_L1_MODEL else "Model Routing: Local L1 not configured",
+            f"Model Role: {QWEN3_4B_ROLE}" if model == LOCAL_L1_MODEL else "Model Role: Not evaluated",
+            f"Stronger Local Tier: {STRONGER_LOCAL_TIER}",
+            f"Cloud Tier: {CLOUD_TIER}",
             "Model Authority: Advisory Only",
             "Cloud Model: Yes / rejected" if _is_cloud_model(model) else "Cloud Model: No",
         ]
-        if provider == "ollama" and endpoint and model:
+        if provider == "ollama" and endpoint and model and os.environ.get("OLLAMA_NO_CLOUD", "").strip().casefold() == "true":
             try:
                 config = LocalModelConfig(provider, model, endpoint, "loopback", float(os.environ.get("AMO_OS_LLM_TIMEOUT", "10")))
                 ollama = OllamaProvider(config)

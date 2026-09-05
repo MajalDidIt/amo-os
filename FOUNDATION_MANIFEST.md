@@ -168,6 +168,7 @@ Root `AGENTS.md` routes Codex into these authorities and is not a competing poli
 | Internal Systems Auditor runtime | Implemented — Local / Manual / Read-Only / Restricted; independent, explicit one-Skill mapping, zero canonical-write authority |
 | LLM advisory layer | Implemented — provider-neutral, advisory-only, local loopback configuration only |
 | First local model provider | Ollama through `http://localhost:11434` or `http://127.0.0.1:11434`; selected model `qwen3:4b`; cloud model variants rejected |
+| Local model evaluation | Phase 7C failed for `qwen3:4b`; evidence: `archive/LOCAL_MODEL_QUALITY_EVALUATION.md`; no model quality release is approved |
 | Model authority | Advisory Only; no direct writes, tools, approval, shell, activation, automation, or persistent memory |
 | External connections | None |
 | Automation | None |

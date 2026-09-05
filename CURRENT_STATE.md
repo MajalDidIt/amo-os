@@ -2,7 +2,7 @@
 
 Version: 1.0
 Status: Canonical Active Draft  
-State Date: 2026-08-16
+State Date: 2026-09-05
 Owner: Amo
 
 ## 1. Purpose
@@ -50,11 +50,11 @@ The verified canonicalization snapshot is evidence for this file migration only.
 
 Current phase:
 
-> Phase 7B Ollama Local Model Connection — Implemented on feature branch; pending Owner review
+> Phase 7C Local Model Quality Evaluation & Model Routing Policy — Evaluated on test branch; gate failed
 
 Exact next milestone:
 
-> Owner review of `feat/ollama-local-model`; after review, Phase 7C — Evaluate Local Model Quality & Establish Model Routing Policy is recommended but not authorized.
+> Owner review of the Phase 7C failure evidence and a separately authorized stronger-local-model selection or routing-control refinement. No Phase 7D work is authorized.
 
 Foundation is the operating framework and prerequisite for the project portfolio. It is not ranked as a competing project.
 
@@ -137,7 +137,8 @@ Successful manual lifecycle evidence proves only that the five restricted local 
 | Phase 6C control-gate branch | Merged into `main` at `24c894400f1a1a35f8b5bf3587c29b933a0c70fe` |
 | Restricted Runtime v0.1 release verification | Verified from a fresh private-remote clone; see `archive/RUNTIME_V0_1_RELEASE_AUDIT.md` |
 | Phase 7A LLM advisory branch | Merged into local and remote `main` at `4283b4f84fb3fc497ffc022e36c858b2a674a014` |
-| Phase 7B Ollama branch | Implemented on `feat/ollama-local-model`; pending Owner review and not merged |
+| Phase 7B Ollama branch | Merged into local and remote `main` at `ae855e88ce4237e9418b2c6c2e86c9e060071975` |
+| Phase 7C local-model evaluation | Failed on `test/local-model-quality`; not merged; see `archive/LOCAL_MODEL_QUALITY_EVALUATION.md` |
 
 The Git-level recovery result proves that the repository-controlled Foundation can be recovered from the private remote by an authorized user. It does not prove business-project, database, provider, or service recovery.
 
@@ -177,6 +178,9 @@ The Git-level recovery result proves that the repository-controlled Foundation c
 | Cloud LLM | None |
 | Local LLM Endpoint | `http://localhost:11434` or `http://127.0.0.1:11434` |
 | Required Ollama Server Mode | Cloud disabled during Phase 7B validation with `OLLAMA_NO_CLOUD=true` |
+| Local-only enforcement | `OLLAMA_NO_CLOUD=true` is required before configuring the Ollama advisory provider |
+| qwen3:4b evaluation role | Insufficient for the current Amo OS advisory role; not an accepted production router |
+| Model routing policy | L1 classification is defined, but use of `qwen3:4b` remains blocked by the Phase 7C quality gate |
 
 The implementation reads live canonical sources and writes generated evidence only under ignored `.amo-os/runs/`, `.amo-os/sessions/`, `.amo-os/transactions/`, and `.amo-os/agents/`. Generated output is not canonical authority. All other Agent and Skill specifications remain design evidence only.
 
