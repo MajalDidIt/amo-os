@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amo Command Center</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dossier.css" />
+    <link rel="stylesheet" href="lobby.css" />
+    <link rel="stylesheet" href="roadmap.css" />
+    <link rel="stylesheet" href="office-state.css" />
+  </head>
+  <body class="owner-lobby">
+    <a class="lobby-skip" href="#owner-entrance">Skip to Owner entrance</a>
+    <main class="lobby-shell">
+      <header class="lobby-bar">
+        <a href="/" class="lobby-brand" aria-label="Amo Office home"><span aria-hidden="true">A/</span> AMO OFFICE</a>
+        <nav aria-label="Owner navigation"><a href="#owner-entrance" aria-current="page">Lobby</a><a href="/office.html">Tower</a><a href="#agency-blueprint">Agency</a><a href="#workbench">Workbench</a></nav>
+        <div id="status" class="status">Checking local systems…</div>
+      </header>
+      <section class="lobby-hero" id="owner-entrance" aria-labelledby="lobby-title">
+        <div class="lobby-copy">
+          <h1 id="lobby-title">Owner entrance<span>.</span></h1>
+          <p>Review decisions, scheduled work, and the next handoff. Visit the separate office when you need the floor view.</p>
+          <div class="lobby-actions"><a class="lobby-main-action" href="#owner-key">Open Owner desk</a><button type="button" class="lobby-secondary-action" id="launch">Enter the 3D office</button><a href="#lobby-elevator">Find a worker</a></div>
+          <dl class="lobby-facts"><div><dt>20</dt><dd>Floors</dd></div><div><dt>18</dt><dd>Departments</dd></div><div><dt>220</dt><dd>Configurable seats</dd></div></dl>
+        </div>
+      </section>
+      <div class="lobby-operating-grid">
+      <section class="lobby-desk owner-workspace" id="owner-decisions" aria-labelledby="owner-desk-title">
+      <div class="lobby-desk-head"><div><h2 id="owner-desk-title">Decisions and roadmap</h2><p>Review decisions and turn an accepted strategy into local work.</p></div>
+      <form class="lobby-key-form" id="lobby-key-form"><label>Private launch key <input type="password" id="owner-key" autocomplete="off"></label>
+      <button id="inbox" type="submit">Refresh my inbox</button></form></div>
+      <p id="owner-status" role="status">Locked on this device.</p>
+      <div id="requests"></div>
+      <section id="owner-model-handoffs" aria-label="Model handoffs"></section>
+      <details class="owner-directory-tools"><summary>Find a worker or assignment</summary><section id="desk-search" aria-label="Find office work"></section></details>
+      <section id="owner-roadmap" aria-labelledby="owner-roadmap-title" hidden>
+        <h3 id="owner-roadmap-title">Accepted roadmap</h3>
+        <p>Commission work one item at a time. Dependent work only reaches its worker after you accept every prerequisite.</p>
+        <div id="owner-roadmap-items"></div>
+      </section>
+      <section id="department-control" class="department-control" aria-label="Department claim control" hidden>
+        <div><small>OWNER CONTROL / LOCAL MODEL CLAIMS</small><h3>Pause a department</h3><p>A pause cancels its active model claims and blocks new ones. Assignments, artifacts and human reviews stay available. Resume never starts a model.</p></div>
+        <form id="department-control-form">
+          <label>Department <select id="department-control-section" required></select></label>
+          <p class="department-control-state">Claim state: <strong id="department-control-state">Available</strong></p>
+          <label>Owner reason <input id="department-control-reason" required maxlength="400" autocomplete="off" placeholder="Why are claims being paused or resumed?"></label>
+          <button id="department-control-submit" type="submit">Pause model claims</button>
+        </form>
+        <p id="department-control-message" role="status" aria-live="polite"></p>
+      </section>
+      </section>
+        <figure class="lobby-architecture">
+          <svg viewBox="0 0 640 580" role="img" aria-labelledby="tower-diagram-title">
+            <title id="tower-diagram-title">Architectural elevation of Amo’s 20-floor office tower</title>
+            <defs>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#698278" stroke-opacity=".3"/></pattern>
+              <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#7b9b8a"/><stop offset="1" stop-color="#354c45"/></linearGradient>
+              <linearGradient id="side" x2="1" y2="1"><stop stop-color="#223c35"/><stop offset="1" stop-color="#152a24"/></linearGradient>
+              <pattern id="windows" width="19" height="22" patternUnits="userSpaceOnUse"><path d="M1 2H17V18H1Z" fill="#6c8b7b" stroke="#a7b6a7" stroke-width=".6"/><path d="M2 3h7v3H2z" fill="#c1ccad" opacity=".55"/></pattern>
+            </defs>
+            <path fill="#132c25" d="M0 0h640v580H0z"/><path fill="url(#grid)" d="M0 0h640v580H0z"/>
+            <circle cx="337" cy="260" r="205" fill="none" stroke="#668778" stroke-dasharray="2 7"/>
+            <ellipse cx="355" cy="520" rx="190" ry="33" fill="#0c1e19"/>
+            <path d="M151 505 356 524 538 466 332 451Z" fill="#3b5350" stroke="#758982"/>
+            <path d="M196 98 354 114 465 66 302 51Z" fill="#a3b09a" stroke="#d7ddc5"/>
+            <path d="M196 98 354 114 354 505 196 489Z" fill="url(#glass)" stroke="#b1c2a8"/>
+            <path d="M354 114 465 66 465 457 354 505Z" fill="url(#side)" stroke="#86a391"/>
+            <path d="M196 98 354 114 354 505 196 489Z" fill="url(#windows)" opacity=".72"/>
+            <path d="M196 98v391m158-375v391m111-439v391" stroke="#d7dcc1" stroke-width="2"/>
+            <path d="M354 136 465 88m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48m-111 70 111-48" fill="none" stroke="#89a198" opacity=".48"/>
+            <g id="elevator-indicator">
+              <path d="M196 98 354 114 465 66v19l-111 48-158-16Z" fill="#d9a377" stroke="#f5d6a8"/>
+              <path d="M465 76h95" stroke="#f2bc8f" stroke-dasharray="3 5"/>
+              <text id="elevator-level-label" x="505" y="67" font-family="monospace" font-size="13" fill="#ffe4c5">F.01</text>
+            </g>
+            <path d="M195 101H91M196 488H89" fill="none" stroke="#a9c2ad" stroke-dasharray="3 5"/>
+            <g font-family="monospace" font-size="12" fill="#cbd8c5" letter-spacing="2"><text x="35" y="46">BUILDING A</text><text x="35" y="64">AMO HEADQUARTERS</text><text x="39" y="95">F.20</text><text x="39" y="481">F.01</text><text x="35" y="550">ELEVATION / 01</text></g>
+            <path d="M531 532h72m-72-6v12m24-12v12m24-12v12m24-12v12" fill="none" stroke="#aebfae"/>
+          </svg>
+          <figcaption class="lobby-elevator" id="lobby-elevator">
+            <div class="elevator-head"><div><small>BUILDING A / ELEVATOR</small><strong id="elevator-specialty">Floor directory</strong></div><span id="elevator-floor-readout" aria-hidden="true">01</span></div>
+            <div class="elevator-fields">
+              <label>Choose floor <select id="elevator-floor" disabled></select></label>
+              <label>Choose seat <select id="elevator-seat" disabled></select></label>
+            </div>
+            <div class="elevator-actions"><button id="elevator-open" type="button" disabled>Visit selected floor <span aria-hidden="true">↗</span></button><button id="elevator-configure" type="button" disabled>Configure selected seat</button></div>
+            <p id="elevator-status" role="status">Loading the building directory…</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="agency-blueprint" id="agency-blueprint" aria-labelledby="agency-blueprint-title">
+        <div class="blueprint-heading">
+          <div><p class="lobby-kicker">03 / AGENCY BLUEPRINT</p><h2 id="agency-blueprint-title">One building. Clear reporting.</h2><p>Routine work stays on its floor. Three portfolio managers coordinate exceptions; Head Chef resolves cross-portfolio priorities. A reporting address is not a permission grant.</p></div>
+          <span class="blueprint-boundary">DIRECTORY VIEW · NOT CONNECTION STATUS</span>
+        </div>
+        <div class="blueprint-flow" aria-label="Versioned review and exception routes">
+          <div><small>01 / CREATE</small><strong>Worker</strong><span>Assigned artifact</span></div>
+          <div><small>02 / CHECK</small><strong>Observer → QA</strong><span>Exact version &amp; source</span></div>
+          <div><small>03 / DECIDE</small><strong>Floor CEO</strong><span>Return or sponsor</span></div>
+          <div><small>04 / COORDINATE</small><strong>Portfolio managers</strong><span>Cross-floor dependencies, not routine approvals</span></div>
+          <div><small>05 / ESCALATE</small><strong>Head Chef → Owner</strong><span>Cross-portfolio conflicts; optional floor 19 specialist meetings</span></div>
+        </div>
+        <div class="blueprint-body">
+          <div class="blueprint-roster">
+            <div class="blueprint-subhead"><div><small>SOURCE DIRECTORY / NOT LIVE ACTIVITY</small><h3 id="inventory-floor-title">Loading floor roster…</h3></div><button id="inventory-download" type="button">Download seat inventory</button></div>
+            <p id="inventory-context">Reading the same floor directory used by the elevator.</p>
+            <ul id="inventory-seats" aria-label="Seats on selected floor"></ul>
+            <p id="inventory-selection" role="status">Choose a seat in the elevator or roster to inspect its address.</p>
+          </div>
+          <aside class="blueprint-routing" aria-labelledby="blueprint-routing-title">
+            <small>MODEL ROUTING / SOURCE POLICY</small><h3 id="blueprint-routing-title">Choose by task, not title.</h3>
+            <div class="blueprint-levels"><p><b>1–2</b><span>Eligible text → bounded local Qwen draft</span></p><p><b>3</b><span>Complex text → local draft only, independent review</span></p><p><b>4</b><span>Critical or financial → human work and review</span></p></div>
+            <p>The standard seat runner uses local text only, with no cloud fallback. The isolated model-task preview is a separate, bounded OmniRoute path: each dispatch requires a fresh subscription check. Its saved recommendations are advisory. Images, tools, publishing and spending are not enabled by either this directory or a saved plugin reference.</p>
+          </aside>
+        </div>
+      </section>
+
+      <details class="lobby-workbench" id="workbench"><summary><span>04 / WORKBENCH</span><strong>Voice, local tools &amp; system activity</strong></summary>
+      <div class="lobby-tools">
+      <section class="hero" aria-labelledby="voice-title">
+        <div class="orb-shell"><div id="orb" class="orb" aria-hidden="true"></div></div>
+        <div class="hero-copy">
+          <p class="eyebrow">VOICE CONSOLE</p>
+          <h2 id="voice-title">Ask. Assess. Approve.</h2>
+          <p>Ask about an approved project source or ask me to save a project note. After my reply, the microphone opens for your follow-up.</p>
+          <button id="listen" class="primary">Start listening</button>
+          <label for="speech-language">Speech input language</label>
+          <select id="speech-language"><option value="fa">Persian</option><option value="en">English</option><option value="auto">Automatic (may misdetect short speech)</option></select>
+          <p id="listen-state" class="muted">Microphone is idle.</p>
+        </div>
+      </section>
+
+      <section class="command-panel">
+        <label for="command">Or type a command</label>
+        <div class="command-row"><textarea id="command" rows="3" placeholder="Example: Review the latest business errors and prepare a safe recovery plan."></textarea><button id="run">Assess</button></div>
+        <button id="speak" class="ghost" disabled>Speak the response with OmniVoice</button>
+      </section>
+
+      <section class="systems incident-section">
+        <div><p class="eyebrow">BUSINESS ERROR INTAKE</p><h2>Capture an incident locally</h2></div>
+        <p class="muted">Use this when something breaks. It stays on this Mac and creates a structured recovery record; it does not contact anyone or change a system.</p>
+        <div class="incident-form"><input id="incident-summary" placeholder="What failed or needs attention?" /><select id="incident-impact"><option value="normal">Normal impact</option><option value="low">Low impact</option><option value="high">High impact</option><option value="critical">Critical impact</option></select><button id="record-incident">Record incident</button></div>
+        <textarea id="incident-evidence" rows="3" placeholder="Optional evidence: exact error, time, affected process, or context."></textarea>
+        <p id="incident-result" class="muted small">No incident recorded in this session.</p>
+        <p id="incident-feed-status" class="muted small" role="status">Checking local incident records…</p><button id="refresh-incidents" type="button" class="ghost">Refresh incident records</button>
+        <div id="incident-list" class="incident-list"></div>
+      </section>
+
+      <section class="systems briefing-section">
+        <div class="section-title"><div><p class="eyebrow">LOCAL DECISION BRIEFING</p><h2>What deserves attention now</h2></div><div class="button-pair"><button id="refresh-briefing" class="ghost">Build briefing</button><button id="speak-briefing" class="ghost" disabled>Speak briefing</button></div></div>
+        <p id="briefing-source" class="muted" role="status">Built from verified local signals only.</p>
+        <div id="briefing-list" class="briefing-list"><p class="muted">Build a briefing to see prioritized, confirmation-gated recommendations.</p></div>
+      </section>
+
+      <section class="systems integrations-section">
+        <div><p class="eyebrow">ONLINE ADMINISTRATION</p><h2>Connections with explicit authority</h2></div>
+        <p class="muted">Nothing is connected yet. Requesting a service only records the scoped connection you want; it never opens a login, reads data, or grants permissions.</p>
+        <div id="integration-cards" class="integration-cards"><p class="muted">Loading available connection boundaries…</p></div>
+      </section>
+
+      <section class="grid">
+        <article><p class="eyebrow">WHAT I HEARD</p><p id="heard" class="empty">Your voice or typed request will appear here.</p><button id="correct-heard" hidden>Edit and retry</button><p id="correction-hint" hidden>Not what you said? Edit and retry stops the microphone and playback, and copies this text into the command box. Nothing is submitted until you press Assess.</p></article>
+        <article><p class="eyebrow">RECOMMENDED MODE</p><h3 id="mode">Awaiting a request</h3><p id="summary" class="empty">Your answer will appear here.</p></article>
+      </section>
+
+      <section class="actions"><p class="eyebrow">NEXT SAFE ACTIONS</p><ol id="action-list"><li>Connect your microphone or type a task.</li><li>Review the proposed path.</li><li>Confirm only actions you want carried out.</li></ol><p id="guardrail">No desktop, financial, or online task is executed from this prototype.</p></section>
+
+      <section class="systems">
+        <div class="section-title"><div><p class="eyebrow">LOCAL SIGNALS</p><h2>System and project health</h2></div><button id="refresh-health" class="ghost">Refresh signals</button></div>
+        <p id="health-summary" class="muted" role="status">Loading read-only local signals…</p>
+        <section id="startup-readiness" class="readiness-panel" aria-label="Local readiness">
+          <div class="readiness-head"><div><small>OFFLINE STARTUP / FOUR SEPARATE CHECKS</small><h3>What can run now</h3></div><p id="readiness-summary" role="status">Checking local dependencies…</p></div>
+          <div id="readiness-checks" class="readiness-grid"></div>
+        </section>
+        <div id="health-cards" class="health-cards"></div>
+        <p class="muted small">Signals are read-only. They never inspect browser accounts, send data, or alter project files.</p>
+      </section>
+
+      <section class="systems desktop-controls">
+        <div><p class="eyebrow">DESKTOP CONTROLS</p><h2>Open approved local workspaces</h2></div>
+        <p class="muted">These controls are deliberately allowlisted. Clicking one opens a folder in Finder; nothing is edited, sent, or deleted.</p>
+        <div class="control-row"><button data-open="amo-os">Open Amo OS</button><button data-open="command-center">Open Command Center</button><button data-open="omnivoice">Open OmniVoice</button></div>
+        <p id="desktop-result" class="muted small">No desktop action has been requested.</p>
+      </section>
+
+      <section class="systems desktop-controls">
+        <div class="section-title"><div><p class="eyebrow">DESKTOP AWARENESS</p><h2>What is open now</h2></div><button id="read-apps" class="ghost">Read visible apps</button></div>
+        <p id="apps-result" class="muted">This read-only check is requested only when you click the button.</p>
+        <div id="app-chips" class="app-chips"></div>
+      </section>
+
+      <section class="systems activity-section">
+        <div class="section-title"><div><p class="eyebrow">OPERATIONS TRAIL</p><h2>Local activity</h2></div><button id="refresh-activity" class="ghost">Refresh trail</button></div>
+        <p class="muted">The trail records event type and result, never your audio recording or raw request text.</p>
+        <ol id="activity-list" class="activity-list"><li class="muted">No local operational events yet.</li></ol>
+      </section>
+      </div></details>
+      <footer class="lobby-footer"><span>AMO OFFICE / PRIVATE OPERATIONS</span><a href="/field-guide.html">Offline field guide</a><a href="/office.html">Visit the tower ↗</a></footer>
+    </main>
+    <dialog id="roadmap-commission" aria-labelledby="roadmap-commission-title">
+      <header class="roadmap-dialog-head">
+        <div><small>OWNER DESK / LOCAL WORK ORDER</small><h2 id="roadmap-commission-title">Commission follow-up</h2></div>
+        <button id="commission-close" type="button">Cancel</button>
+      </header>
+      <div id="commission-scope"></div>
+      <form id="commission-order">
+        <div class="roadmap-form-grid">
+          <label>Work template <select name="template" required></select></label>
+          <label>Due date (optional) <input name="due_date" type="date"></label>
+          <label>Worker seat <input name="worker_seat" required type="number" min="1" max="10" inputmode="numeric"></label>
+          <label>QA worker seat <input name="qa_seat" required type="number" min="1" max="10" inputmode="numeric"></label>
+        </div>
+        <div id="commission-source"></div>
+        <label>Approved Markdown note <input type="file" accept=".md,text/markdown"><small>Optional reviewed excerpt, up to 1,600 characters. Shared only with this assignment. Never attach credentials.</small></label>
+        <fieldset class="roadmap-source" id="commission-routing" aria-describedby="commission-routing-note">
+          <legend>Task routing requirements</legend>
+          <p id="commission-routing-note">Classify the work before choosing a model. Critical, financial, or non-text work stays manual. No cloud route is enabled.</p>
+          <div class="roadmap-form-grid">
+            <label>Task difficulty <select name="task_level"><option value="">Unclassified</option><option value="1">1 · Routine</option><option value="2">2 · Standard</option><option value="3">3 · Complex</option><option value="4">4 · Critical</option></select></label>
+            <label>Data sensitivity <select name="data_sensitivity"><option value="">Unclassified</option><option value="public">Public</option><option value="internal">Internal</option><option value="confidential">Confidential</option><option value="financial">Financial</option></select></label>
+          </div>
+          <fieldset class="roadmap-route-capabilities">
+            <legend>Required capabilities</legend>
+            <label><input type="checkbox" name="capability_needs" value="image_understanding"> Needs image understanding</label>
+            <label><input type="checkbox" name="capability_needs" value="image_generation"> Needs image generation</label>
+            <label><input type="checkbox" name="capability_needs" value="coding"> Needs coding</label>
+            <label><input type="checkbox" name="capability_needs" value="web_access"> Needs web access</label>
+            <label><input type="checkbox" name="capability_needs" value="long_documents"> Needs long documents</label>
+          </fieldset>
+        </fieldset>
+        <details class="roadmap-limits">
+          <summary>Local execution limits</summary>
+          <div class="roadmap-form-grid">
+            <label>Local time limit (seconds) <input name="seconds" required type="number" min="5" max="120" value="90"></label>
+            <label>Output token ceiling <input name="output_tokens" required type="number" min="64" max="4096" value="2048"></label>
+          </div>
+        </details>
+        <p id="commission-status" class="roadmap-form-message" role="alert" tabindex="-1"></p>
+        <div class="roadmap-dialog-actions">
+          <button id="commission-recover" type="button" hidden>Recover original receipt</button>
+          <button id="commission-dismiss" type="button" hidden>Dismiss after inspecting ledger</button>
+          <button id="commission-lock" type="button" hidden>Lock desk and keep recovery</button>
+        </div>
+        <footer class="roadmap-dialog-actions"><p>Queues locally. Does not launch a model.</p><button type="submit">Create local work order</button></footer>
+      </form>
+    </dialog>
+    <audio id="reply" controls hidden></audio>
+    <script src="app.js"></script>
+    <script type="module" src="owner.js"></script>
+    <script type="module" src="lobby-elevator.js"></script>
+    <script src="conversation.js"></script>
+  </body>
+</html>

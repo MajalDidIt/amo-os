@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat workspace · Amo Office</title><link rel="stylesheet" href="/dossier.css"><link rel="stylesheet" href="/roadmap.css"><link rel="stylesheet" href="/office-state.css"></head>
+<body class="desk-page"><a class="skip" href="#workspace">Skip to workspace</a>
+<header class="desk-top"><strong>AMO / OS</strong><a href="/office.html">Company Atlas ↗</a></header>
+<main id="workspace">
+  <div class="desk-intro"><small>LOCAL OFFICE / ASSIGNMENTS</small><h1>Seat workspace</h1>
+    <p>Read your assignments, inspect a handoff, or record a decision. Your seat key is distinct from the owner password.</p></div>
+  <form id="seat-login"><label>Seat key <input id="desk-key" type="password" autocomplete="off" required></label>
+    <button>Open seat</button></form>
+  <p id="desk-status" role="status" tabindex="-1"></p>
+  <button id="desk-recover" type="button" hidden>Recover original receipt</button><button id="desk-dismiss" type="button" hidden>Dismiss after inspecting inbox</button>
+  <section id="desk-inbox" hidden aria-label="Assigned work">
+    <div class="desk-toolbar"><h2 id="desk-identity" tabindex="-1"></h2><button id="desk-refresh">Refresh inbox</button><button id="desk-lock">Lock seat</button></div>
+    <div id="desk-assignments"></div>
+  </section>
+</main><script type="module" src="/seat-desk.js"></script></body></html>

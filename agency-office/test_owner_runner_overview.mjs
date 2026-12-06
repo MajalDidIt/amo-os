@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+const {overviewRuns}=await import('./owner-runner-overview.js');
+const task={title:'Owner guide'};
+const job={id:'omni-example',task,status:'Owner review',stage:'Head Chef synthesis',calls:9,artifact_version:'v2',qa_version:'v1',qa_checks:[{criterion:1,outcome:'pass'}],receipts:[{seat:'office/head-chef',artifact_version:'v2',content:{position:'hold',note:'Clarify before human review.'}}]};
+const before=JSON.stringify(job);
+const result=overviewRuns([job,{...job,id:'stop',stop_test:true}]);
+assert.equal(result.work.length,1);assert.equal(result.stops.length,1);
+assert.equal(result.work[0].recommendation,'Clarify before human review.');
+assert.equal(result.work[0].position,'hold');
+assert.ok(!result.work[0].quality.includes('All Owner criteria supported'));
+assert.equal(result.work[0].href,'/office.html?run=omni-example#recorded-office');
+assert.equal(JSON.stringify(job),before);
+assert.equal(overviewRuns([{...job,receipts:[{...job.receipts[0],artifact_version:'v1'}]}]).work[0].recommendation,'No current-version recommendation recorded.');
+assert.throws(()=>overviewRuns(null));
+assert.throws(()=>overviewRuns([{...job,id:null}]));
+assert.equal(overviewRuns([{...job,artifact_version:undefined,receipts:[{content:{note:'Unversioned advice.'}}]}]).work[0].recommendation,'No current-version recommendation recorded.');
+console.log('Owner overview: separate Stop records, current-version advice, safe links and no false QA pass');

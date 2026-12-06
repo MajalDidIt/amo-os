@@ -1,0 +1,125 @@
+.owner-lobby #owner-roadmap-items{display:block}
+.owner-lobby #requests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:.85rem 1rem}
+.owner-inbox-group{margin:1rem 0 .45rem}
+.owner-inbox-group h3,.owner-lobby #owner-roadmap-title{
+ color:var(--lobby-ink);font:400 clamp(1.45rem,3vw,2.1rem)/1.1 Georgia,serif;margin:0 0 .6rem
+}
+.owner-inbox-grid{display:grid;gap:.8rem}
+.roadmap-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:.8rem}
+.owner-inbox-group[data-kind=decisions] .owner-work-card{background:#17392c;border-color:#587462}
+.owner-inbox-group[data-kind=waiting] .owner-work-card,.owner-inbox-group[data-kind=council] .owner-work-card{
+ background:#e9e9dc;border-color:#a4ae9e;color:var(--lobby-ink)
+}
+.owner-inbox-group:is([data-kind=waiting],[data-kind=council]) .owner-work-card :is(a,small,p){color:#354e3e}
+.owner-work-card .owner-project-label{display:inline-block;padding:.2rem .45rem;border:1px solid currentColor;border-radius:3px;font:650 .7rem/1.35 ui-monospace,monospace;letter-spacing:.04em}
+.owner-lobby #owner-roadmap{border-color:var(--lobby-rule);padding-top:1.55rem;margin-top:1.6rem}
+.owner-lobby #owner-roadmap>p{color:var(--lobby-quiet);margin-bottom:1.1rem;max-width:62ch}
+.roadmap-plan{padding:.95rem;background:#e8e8db;border:1px solid #aeb8a6;border-radius:4px;margin-top:1rem}
+.roadmap-plan .roadmap-plan-head{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;
+ border:0;padding:0 0 .85rem;color:#374d3e
+}
+.roadmap-plan-head h4{color:var(--lobby-ink);font:400 1.48rem/1.1 Georgia,serif;margin:.3rem 0 0}
+.roadmap-plan-head :is(small,a),.roadmap-card-head small{
+ font:650 .72rem/1.35 ui-monospace,monospace;letter-spacing:.07em;color:#3e5345
+}
+.roadmap-card{
+ display:flex;flex-direction:column;align-items:flex-start;gap:.62rem;min-width:0;
+ overflow-wrap:anywhere;padding:clamp(.8rem,2vw,1.15rem);border:1px solid #a8b29f;
+ background:#fbf8ee;border-radius:4px;color:#20372a
+}
+.roadmap-card:focus{outline:2px solid #a24624;outline-offset:3px}
+.roadmap-card-head,.roadmap-seat,.roadmap-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;width:100%}
+.roadmap-card-head{justify-content:space-between;align-items:flex-start}
+.roadmap-card h5{font:400 1.5rem/1.15 Georgia,serif;margin:0}
+.roadmap-card .roadmap-condition{color:#405246;line-height:1.55;margin:0}
+.roadmap-state,.roadmap-deadline{
+ display:inline-flex;max-width:100%;width:fit-content;
+ align-items:center;border:1px solid #859b88;border-radius:2px;
+ color:#264434;background:#e6efe2;font:650 .77rem/1.35 system-ui,sans-serif;padding:.22rem .45rem
+}
+.roadmap-state[data-state=Planned]{background:#f4f0e2;color:#43533f}
+.roadmap-state[data-state="Waiting for prerequisites"],.roadmap-state[data-state="Needs recommission"],
+.roadmap-deadline[data-state="Overdue"],.roadmap-deadline[data-state="Due today"]{
+ background:#fff0d9;color:#713d24;border-color:#bc906d
+}
+.roadmap-seat{font-size:.84rem;justify-content:space-between;color:#435548}
+.roadmap-card-actions{margin-top:auto;padding-top:.45rem}
+.roadmap-card-actions :is(a,button){min-height:44px}
+.roadmap-card-actions a{display:inline-flex;align-items:center;font-size:.88rem;font-weight:650}
+.roadmap-card button,.roadmap-dialog-actions button{
+ background:#1b3d2e;border:1px solid #1b3d2e;color:#fff4df;font:700 .88rem/1.24 system-ui,sans-serif
+}
+.roadmap-card details{width:100%;font-size:.86rem}
+.roadmap-card summary,.roadmap-limits summary,.roadmap-dossier summary{min-height:44px;align-content:center;cursor:pointer;font-weight:650}
+.roadmap-dependencies{
+ list-style:none;padding:0;margin:.14rem 0 0;width:100%;display:grid;gap:.4rem;
+ font-size:.84rem;overflow-wrap:anywhere
+}
+.roadmap-dependencies li{padding:.5rem .65rem;border-left:3px solid #bf8352;background:#f3ebd8}
+.roadmap-dependencies li[data-state=accepted]{border-left-color:#5b8064;background:#eaf1e4}
+.roadmap-dependencies :is(a,strong){font-weight:680}
+.roadmap-dependencies p{margin:.14rem 0 0}
+.roadmap-deadline{margin:.25rem 0}
+
+#roadmap-commission{
+ --dialog-paper:#fbf8ef;--dialog-text:#20372a;--dialog-line:#829784;
+ color-scheme:light;box-sizing:border-box;width:min(760px,calc(100% - 24px));max-height:91dvh;
+ margin:auto;padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--dialog-line);border-radius:5px;
+ background:var(--dialog-paper);color:var(--dialog-text);overflow:auto
+}
+#roadmap-commission::backdrop{background:#0d211add}
+.roadmap-dialog-head{display:flex;align-items:flex-start;gap:.6rem;justify-content:space-between;border-color:var(--dialog-line);padding:0 0 .85rem}
+.roadmap-dialog-head h2{color:inherit;font:400 clamp(1.7rem,5vw,2.7rem)/1 Georgia,serif;margin:.25rem 0 0}
+.roadmap-dialog-head small,.roadmap-dossier>small{font:650 .7rem/1.35 monospace;letter-spacing:.09em}
+.roadmap-dialog-head button{min-height:44px;flex-shrink:0;background:transparent;color:inherit;border-color:var(--dialog-line);font:650 .9rem system-ui}
+#commission-scope{
+ padding:.68rem .8rem;border-left:3px solid #b36e44;background:#eee9d9;margin:.8rem 0 1rem;
+ color:#354d3d;overflow-wrap:anywhere
+}
+#commission-scope p{margin:.24rem 0}
+.roadmap-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}
+#commission-order :is(label,.contract-fields label){display:grid;gap:.25rem;min-width:0;font:650 .86rem/1.35 system-ui}
+#commission-order :is(input,textarea,select){
+ box-sizing:border-box;min-width:0;width:100%;min-height:44px;background:white;color:var(--dialog-text);
+ border:1px solid var(--dialog-line);border-radius:4px;padding:.5rem .65rem;font:400 1rem/1.35 system-ui
+}
+#commission-source,.roadmap-limits{margin-top:.8rem}
+.roadmap-source{min-width:0;border:1px solid var(--dialog-line);border-radius:4px;margin:.8rem 0 0;padding:.65rem}
+.roadmap-source legend{padding:0 .32rem;font-size:.88rem;font-weight:700}
+#commission-routing-note{font-size:.875rem;line-height:1.45;margin:0 0 .65rem}
+.roadmap-route-capabilities{min-width:0;margin:.65rem 0 0;padding:0;border:0}
+#commission-order .roadmap-route-capabilities label{display:flex;align-items:center;gap:.55rem;min-height:44px}
+#commission-order .roadmap-route-capabilities input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;min-height:0;accent-color:#285340}
+#commission-order .contract-fields{border:0;padding:0;margin:0}
+.roadmap-dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.7rem}
+.roadmap-dialog-actions p{font-size:.86rem;color:#3f5447}
+.roadmap-dialog-actions button{min-height:44px}
+#roadmap-commission :is(input,button,select,textarea,summary):focus-visible{outline:2px solid #a24624;outline-offset:3px}
+.roadmap-form-message:not(:empty){border-left:3px solid #bd784f;padding:.34rem .55rem;margin:.75rem 0}
+#roadmap-commission button:disabled,.roadmap-review button:disabled{opacity:.55;cursor:not-allowed}
+
+.roadmap-dossier,.roadmap-review{
+ display:grid;gap:.62rem;border:1px solid #52736a;background:#1a3230;color:#e3efdf;
+ padding:.85rem 1rem;border-radius:4px;margin:.78rem 0;overflow-wrap:anywhere;min-width:0;width:100%
+}
+.roadmap-dossier h3,.roadmap-review h3{margin:0;color:#f7edd6;font:400 1.35rem/1.2 Georgia,serif}
+.roadmap-dossier :is(p,a,small),.roadmap-review p{margin:0;color:#d2e4d7;line-height:1.5}
+.roadmap-dossier a{color:#f3c9a3}
+.roadmap-dossier .roadmap-dependencies li{background:#26433c}
+.roadmap-history-item{padding:.73rem 0;border-top:1px solid #52736a}
+.roadmap-review label{display:grid;gap:.25rem;font-weight:650;font-size:.88rem}
+.roadmap-review .roadmap-confirm{display:flex;align-items:center;gap:.55rem;min-height:44px}
+.roadmap-review .roadmap-confirm input[type=checkbox],.council-prerequisites input[type=checkbox]{
+ flex:none;width:1.15rem;height:1.15rem;min-height:0;accent-color:#e7bc94
+}
+.roadmap-review :is(textarea,input:not([type=checkbox])){width:100%;min-height:44px;padding:.5rem}
+.roadmap-review button{width:fit-content;min-height:44px}
+.council-editor-row .council-prerequisites{grid-column:1/-1}
+.council-prerequisites p{margin:0;font-size:.84rem}
+.council-prerequisites label{display:flex;align-items:center;gap:.5rem;min-height:44px}
+.council-prerequisite{border-left:3px solid #bf8352;padding-left:.55rem}
+@media(max-width:520px){
+ .roadmap-form-grid,#commission-order .contract-fields{grid-template-columns:minmax(0,1fr)}
+ .roadmap-plan{padding:.6rem}
+}

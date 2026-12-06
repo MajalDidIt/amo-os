@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const {calibrateCase,calibrationSummary}=await import('./qa-calibration.js');
+const data=JSON.parse(readFileSync(new URL('./qa-comparison.json',import.meta.url)));
+assert.equal(calibrateCase(data.rows[0],'qwen').state,'agreement');
+assert.equal(calibrateCase(data.rows[1],'qwen').state,'missed');
+assert.equal(calibrateCase(data.rows[2],'qwen').state,'agreement');
+assert.equal(calibrateCase({...data.rows[0],qwen:{verdict:'FAIL'}},'qwen').state,'false-alarm');
+assert.equal(calibrateCase({...data.rows[0],sha256:'unrecognized'},'qwen').state,'unknown-case');
+assert.equal(calibrateCase({...data.rows[0],label:'Different case'},'qwen').state,'unknown-case');
+assert.equal(calibrateCase({...data.rows[0],qwen:{verdict:'MAYBE'}},'qwen').state,'invalid');
+assert.equal(calibrateCase(data.rows[0],'gpt').state,'not-recorded');
+assert.equal(calibrateCase({...data.rows[0],qwen:null},'qwen').state,'not-recorded');
+assert.deepEqual(calibrationSummary(data.rows,'qwen'),{recognized:3,recorded:3,agreement:2,missed:1,falseAlarms:0,invalid:0,unknown:0});
+assert.equal(calibrationSummary(data.rows,'gpt').recorded,0);
+assert.throws(()=>calibrationSummary([...data.rows,data.rows[0]],'qwen'));
+console.log('QA calibration: known missed defect, false alarm, invalid/unknown and absent comparator remain distinct');

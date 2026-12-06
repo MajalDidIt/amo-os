@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot Office · Amo OS</title><link rel="stylesheet" href="style.css"><main><a class="office-skip" href="#office-station">Skip to Owner work console</a><header><div><p class="eyebrow">OPERATIONS / LOCAL</p><h1>Robot Office</h1></div></header>
+<link rel="stylesheet" href="tower.css"><link rel="stylesheet" href="dossier.css"><style>main>header:first-child{display:none}</style>
+<link rel="stylesheet" href="roadmap.css"><link rel="stylesheet" href="office-state.css"><link rel="stylesheet" href="recorded-results.css">
+<link rel="stylesheet" href="atlas.css"><section class="atlas"><header><b>AMO / OS</b><span>COMPANY ATLAS　 ·　 LOCAL</span><a href="/">Owner lobby ↗</a></header><div class="atlas-grid"><aside><small>BUILDING DIRECTORY</small><h1>Headquarters</h1><nav id="directory" aria-label="Floor directory"></nav></aside><div class="viewport"><canvas id="scene" aria-label="Interactive architectural model"></canvas><div class="hud"><small>ARCHITECTURAL SECTION　 /　 A—A</small><h2 id="level">Headquarters</h2><p id="portrait-register" hidden></p></div><div class="tour-route" id="tour-route" role="group" aria-label="Walkthrough stops" hidden><div class="tour-stops"><button type="button" data-tour="0">Entry</button><button type="button" data-tour="1">Landmark</button><button type="button" data-tour="2">Workstations</button></div><p id="tour-caption" role="status"></p></div><div class="tools"><button id="whole">Whole tower</button><button id="inside">Enter floor</button><button id="tour-toggle" type="button" aria-controls="tour-route" aria-pressed="false">Walkthrough</button><button id="turn">Rotate view</button><button id="portrait" disabled>Focus avatar</button></div></div><aside class="inspector" id="staff"><small>FLOOR REGISTER / STAFF</small><h2 id="dept"></h2><p id="floor-specialty"></p><section class="landmark-card" aria-label="Floor landmark"><small>WAYFINDING / LANDMARK</small><strong id="floor-landmark"></strong><p id="floor-purpose"></p></section><div id="seats"></div><p id="details" aria-live="polite"></p><section id="seat-access" aria-label="Agent seat access"></section><a href="#office-key">Open work console ↓</a></aside></div></section>
+<section id="handoff-replay" class="handoff-replay" aria-label="Recorded handoff route" data-progress="0" data-state="locked"><div><small>BUILDING TRAFFIC / RECORDED ONLY</small><strong id="handoff-replay-title">Unlock to replay recorded handoffs</strong><p id="handoff-replay-detail" role="status">No route is inferred from an unverified brief.</p></div><div class="handoff-replay-actions"><button id="handoff-play" type="button" disabled>Play recorded handoff</button><button id="handoff-next" type="button" disabled>Next record</button></div></section>
+<section class="systems" id="office-station" tabindex="-1"><p class="eyebrow">AMO’S OFFICE · OWNER STATION</p><h2>Robot desks</h2>
+      <p>CEO routes local briefs through medium risk. Access, spending and publishing go to Amo for review only.</p>
+      <label>Private launch key <input id="office-key" type="password" autocomplete="off"></label><button id="office-open">Open office</button>
+      <p id="office-status" role="status"></p><button id="office-recover" type="button" hidden>Recover original receipt</button><button id="office-dismiss" type="button" hidden>Dismiss after inspecting ledger</button><div id="office-panel" hidden><button id="office-refresh">Refresh work ledger</button><small id="execution-feed"></small><p id="project-feature-status" role="status">Checking project-label support…</p>
+      <form class="commission work-studio" id="work-commission">
+        <div><small>DEPARTMENT STUDIO / WORK ORDERS</small><h3>Commission department work</h3>
+          <p>Choose the deliverable, provide approved facts, and assign independent QA. Work stays in the local office.</p>
+          <a href="/seat-desk.html">Open a seat workspace ↗</a></div>
+        <div class="commission-fields">
+          <label class="wide">Work template <select name="template" required></select></label>
+          <label class="wide">Project label (optional) <input name="project" maxlength="80" placeholder="e.g. Agency North" disabled><small>Groups this work in the tower. It does not change approvals or access.</small></label>
+          <div class="wide" id="work-source"></div>
+          <label>Department worker <input type="number" name="worker_seat" min="1" max="10" value="1" required></label>
+          <label>Independent QA worker <input type="number" name="qa_seat" min="1" max="10" value="3" required></label>
+          <label>Local time limit (seconds) <input type="number" name="max_seconds" value="90" min="5" max="120" required></label>
+          <label>Output token ceiling <input type="number" name="max_tokens" value="2048" min="64" max="4096" required></label>
+          <label class="wide">Scheduled start (UTC, optional) <input name="not_before" maxlength="20" placeholder="2030-01-01T09:00:00Z" disabled><small>Format: YYYY-MM-DDTHH:MM:SSZ. Work is still started explicitly.</small></label>
+          <label>Task difficulty <select name="task_level"><option value="">Unclassified</option><option value="1">1 · Routine</option><option value="2">2 · Standard</option><option value="3">3 · Complex</option><option value="4">4 · Critical</option></select></label>
+          <label>Data sensitivity <select name="data_sensitivity"><option value="">Unclassified</option><option value="public">Public</option><option value="internal">Internal</option><option value="confidential">Confidential</option><option value="financial">Financial</option></select></label>
+          <fieldset class="wide"><legend>Required capabilities</legend><label><input type="checkbox" name="capability_needs" value="image_understanding"> Needs image understanding</label><label><input type="checkbox" name="capability_needs" value="image_generation"> Needs image generation</label><label><input type="checkbox" name="capability_needs" value="coding"> Needs coding</label><label><input type="checkbox" name="capability_needs" value="web_access"> Needs web access</label><label><input type="checkbox" name="capability_needs" value="long_documents"> Needs long documents</label><small>These needs are not supplied by the current local text runner. Selecting one keeps model execution manual-only. No cloud route is enabled.</small></fieldset>
+          <label class="wide">Department brief <textarea name="brief" rows="2" required maxlength="1500"></textarea></label>
+          <label class="wide">Approved Markdown note <input type="file" accept=".md,text/markdown"><small>Optional. Share one reviewed note, up to 1,600 characters, with this assignment. No credentials or private customer details.</small></label>
+          <details class="wide">
+            <summary>Council agenda</summary>
+            <label>Council question (optional) <input name="work_council_question" maxlength="240"></label>
+            <small>A question invites the commissioning department CEO and the QA CEO.</small>
+          </details>
+          <button type="submit" class="wide" disabled>Commission department work</button>
+        </div>
+      </form>
+      <form class="commission" id="profile-commission">
+        <div><small>WORK ORDER / 01</small><h3>Commission a coworker profile</h3><p>Design produces the profile. A separate QA seat checks the submitted version.</p><a href="/seat-desk.html">Open a seat workspace ↗</a></div>
+        <div class="commission-fields">
+          <label>Profile name <input name="name" required maxlength="80"></label>
+          <label>Project label (optional) <input name="project" maxlength="80" placeholder="e.g. Agency North" disabled></label>
+          <label>Approved role <input name="profile_role" required maxlength="100"></label>
+          <label>Design worker <input type="number" name="design_seat" min="1" max="10" value="1" required></label>
+          <label>Comparison worker <input type="number" name="challenger" min="1" max="10" disabled placeholder="Optional second Design seat"></label>
+          <label>QA worker <input type="number" name="qa_seat" min="1" max="10" value="3" required></label>
+          <label class="wide">Scheduled start (UTC, optional) <input name="not_before" maxlength="20" placeholder="2030-01-01T09:00:00Z" disabled><small>Format: YYYY-MM-DDTHH:MM:SSZ. Not available for paired trials.</small></label>
+          <label>Task difficulty <select name="task_level"><option value="">Unclassified</option><option value="1">1 · Routine</option><option value="2">2 · Standard</option><option value="3">3 · Complex</option><option value="4">4 · Critical</option></select></label>
+          <label>Data sensitivity <select name="data_sensitivity"><option value="">Unclassified</option><option value="public">Public</option><option value="internal">Internal</option><option value="confidential">Confidential</option><option value="financial">Financial</option></select></label>
+          <fieldset class="wide"><legend>Required capabilities</legend><label><input type="checkbox" name="capability_needs" value="image_understanding"> Needs image understanding</label><label><input type="checkbox" name="capability_needs" value="image_generation"> Needs image generation</label><label><input type="checkbox" name="capability_needs" value="coding"> Needs coding</label><label><input type="checkbox" name="capability_needs" value="web_access"> Needs web access</label><label><input type="checkbox" name="capability_needs" value="long_documents"> Needs long documents</label><small>Critical, financial or unsupported work cannot start a local model claim. Human work and independent review remain available.</small></fieldset>
+          <label class="wide">Tester Lab audience
+            <select name="tester_lens" disabled><option value="">Standard QA only</option></select>
+            <small>Optional synthetic review. No people are contacted and no engagement is measured.</small>
+          </label>
+          <label class="wide">Brief <input name="brief" required maxlength="1500"></label>
+          <label class="wide">Approved Markdown note <input type="file" accept=".md,text/markdown"><small>Optional. Share a copy with this assignment only, including its reviewers. Original file stays unchanged.</small></label>
+          <label class="wide council-checkbox"><input type="checkbox" id="commission-council" checked> Invite department CEOs</label>
+          <fieldset id="commission-agenda" class="wide council-fieldset">
+            <legend>Consultant Room agenda</legend>
+            <label>Council question <input name="council_question" required maxlength="240" value="What is the next internal step for this profile?"></label>
+            <label>Additional departments <select name="council_extra" multiple size="3"></select></label>
+            <small>Design and QA are included. Add up to four other departments.</small>
+          </fieldset>
+          <button type="submit" class="wide">Commission profile</button>
+        </div>
+      </form>
+      <section id="trial-board" class="work-dossier" aria-label="Matched worker trials"></section>
+      <h2>Office floor</h2><p>Assignment route · CEO → Design → QA → Amo</p><div id="office-roster" class="health-cards"></div>
+      <h3>Section review · owner-operated pilot</h3><label>Section <select id="tower-section"><option>Design</option><option>QA</option></select></label><label>Worker <input id="tower-seat" type="number" min="1" max="10" value="1"></label><label>Project label (optional) <input id="tower-project" maxlength="80" disabled></label><label>Review brief <input id="tower-brief" maxlength="1500"></label><button id="tower-start">Start section review</button>
+      <h3>Integration monitor</h3><p id="services">Reading local connection records…</p>
+      <button id="model-probe">Verify local generation</button><p id="model-probe-status" role="status"></p>
+      <label>Job <select id="office-job"></select></label><label>Project label (optional) <input id="office-project" maxlength="80" disabled></label><label>Brief <input id="office-brief" maxlength="1500"></label><button id="office-assign">Assign via CEO</button>
+      <div id="office-runs"></div></div></section>
+<section class="systems" id="qa-lab"><h2>Reviewer calibration</h2><p>Historical, anonymized content checks—not current task approval or real-community testing. Compare each recorded verdict with its known case expectation. Button behavior requires a separate browser test.</p><div id="qa-results" class="health-cards" aria-live="polite"></div></section>
+</main>
+<script type="module" src="atlas.js"></script><script type="module" src="seat-console.js"></script><script type="module" src="seat-setup.js"></script><script type="module" src="office.js"></script><script type="module" src="omniroute-view.js"></script><script type="module" src="runner-view.js"></script><script type="module" src="qa-comparison.js"></script></html>

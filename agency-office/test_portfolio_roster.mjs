@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {floorRoster,station} from './atlas-interiors.js';
+import {readFileSync} from 'node:fs';
+const departments=JSON.parse(readFileSync(new URL('./departments.json',import.meta.url)));
+const strategy=floorRoster(19,departments);
+assert.deepEqual(strategy.map(x=>x.id),['office/head-chef','office/portfolio-delivery','office/portfolio-growth','office/portfolio-operations']);
+assert.equal(new Set(strategy.map((_,k)=>station(19,k).join(','))).size,4,'Managers must not share overlapping 3D desks');
+const staff=[...departments.flatMap((_,i)=>floorRoster(i,departments)),...strategy];
+assert.equal(new Set(staff.map(x=>x.id)).size,220);
+assert(floorRoster(18,departments).every(ceo=>staff.some(s=>s.id===ceo.id)));
+console.log('Portfolio roster: 220 unique identities, reused CEOs and four separate strategy desks.');

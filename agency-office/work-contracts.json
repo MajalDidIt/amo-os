@@ -1,0 +1,74 @@
+{
+  "research-source": {
+    "label":"Research source table","section":"Research","layout":"evidence",
+    "source":{"subject":["Subject","line",100],"source_title":["Approved source title","line",100],"source_date":["Source date","date"],"source_text":["Approved source excerpt","block",1800]},
+    "fields":{"source_title":["Cited source","line",100],"source_date":["Citation date","date"],"excerpt":["Verbatim excerpt","block",500],"claim":["Claim supported by the excerpt","block",500],"limitation":["Limit of the evidence","block",300]},
+    "checks":[["Source title","equal","source_title","source_title"],["Source date","equal","source_date","source_date"],["Excerpt occurs in approved source","source_contains","excerpt","source_text"]]
+  },
+  "web-preview": {
+    "label":"Local page preview","section":"Web Dev","layout":"page",
+    "source":{"subject":["Subject","line",100],"headline":["Approved headline","line",100],"action_label":["Approved action label","line",50]},
+    "fields":{"headline":["Page headline","line",100],"intro":["Intro","block",400],"action_label":["Action label","line",50],"sections":["Detail sections, one per line","lines",5]},
+    "checks":[["Page headline","equal","headline","headline"],["Primary action label","equal","action_label","action_label"]]
+  },
+  "marketing-draft": {
+    "label":"Campaign draft","section":"Marketing","layout":"copy",
+    "source":{"subject":["Campaign name","line",100],"audience":["Approved audience","line",100],"approved_claim":["Approved claim","line",160],"approved_action":["Approved call to action (optional)","optional_line",160]},
+    "fields":{"audience":["Audience","line",100],"claim":["Claim in the draft","line",160],"copy":["Draft copy","block",900],"verify":["QA verification question","block",300]},
+    "checks":[["Audience","equal","audience","audience"],["Claim matches approved wording","equal","claim","approved_claim"],["Copy contains approved wording","contains_source","copy","approved_claim"],["Copy contains approved action","contains_optional_source","copy","approved_action"]]
+  },
+  "content-plan": {
+    "label":"Content strategy plan","section":"Marketing","layout":"procedure",
+    "source":{"subject":["Campaign name","line",100],"audience":["Approved audience","line",100],"objective":["Approved pilot objective","line",160],"approved_claim":["Approved claim","line",160],"approved_action":["Approved call to action","line",160]},
+    "fields":{"audience":["Audience","line",100],"objective":["Pilot objective","line",160],"positioning":["Positioning hypothesis","block",350],"pillars":["Three content pillars, one per line","lines",3,3],"calendar":["Draft schedule: day, topic, format, purpose; one per line","lines",7,3],"message":["Campaign message with approved claim and action","block",500],"measurement":["Measurement method and unknown baseline","block",400],"limitations":["Risks, assumptions and next validation","block",400]},
+    "checks":[["Approved audience","equal","audience","audience"],["Approved pilot objective","equal","objective","objective"],["Campaign message contains approved claim","contains_source","message","approved_claim"],["Campaign message contains approved action","contains_source","message","approved_action"]]
+  },
+  "ops-procedure": {
+    "label":"Operating procedure","section":"Operations","layout":"procedure",
+    "source":{"subject":["Procedure title","line",100],"trigger":["Approved trigger","line",160],"escalation":["Approved failure route","line",160]},
+    "fields":{"trigger":["Trigger","line",160],"inputs":["Inputs, one per line","lines",8],"steps":["Ordered steps, one per line","lines",10,2],"on_failure":["When a step fails","line",160]},
+    "checks":[["Trigger","equal","trigger","trigger"],["Approved failure route","equal","on_failure","escalation"]]
+  },
+  "knowledge-brief": {
+    "label":"Knowledge brief","section":"Knowledge","layout":"evidence",
+    "source":{"subject":["Subject","line",100],"source_title":["Approved reference title","line",100],"source_text":["Approved reference excerpt","block",1800]},
+    "fields":{"source_title":["Cited reference","line",100],"excerpt":["Verbatim passage","block",500],"guidance":["Practical guidance","block",600],"limitation":["Scope limit","block",300]},
+    "checks":[["Reference title","equal","source_title","source_title"],["Passage occurs in reference","source_contains","excerpt","source_text"]]
+  },
+  "accessibility-findings": {
+    "label":"Accessibility finding","section":"Accessibility","layout":"review",
+    "source":{"subject":["Review title","line",100],"target":["Approved screen or control","line",100],"criterion":["Review criterion","line",180]},
+    "fields":{"target":["Screen or control observed","line",100],"criterion":["Criterion tested","line",180],"observed":["Observed result and evidence","block",700],"remedy":["Recommended change or next check","block",500]},
+    "checks":[["Reviewed target","equal","target","target"],["Review criterion","equal","criterion","criterion"]]
+  },
+  "accessibility-audit": {
+    "label":"Keyboard and contrast audit","section":"Accessibility","layout":"review",
+    "source":{"subject":["Audit title","line",100],"target":["Approved screen or control","line",100],"keyboard_goal":["Approved keyboard action","line",180],"foreground":["Specified text color (#RRGGBB)","line",7],"background":["Specified background color (#RRGGBB)","line",7],"text_size":["Text class: normal or large","line",10]},
+    "fields":{"target":["Screen or control observed","line",100],"keyboard_goal":["Keyboard action tested","line",180],"keyboard_steps":["Actual keystrokes, one per line","lines",8,2],"keyboard_observed":["Observed result and evidence","block",700],"keyboard_outcome":["Keyboard outcome: pass or fail","line",4],"foreground":["Specified text color (#RRGGBB)","line",7],"background":["Specified background color (#RRGGBB)","line",7],"text_size":["Text class: normal or large","line",10],"ratio_milli":["Contrast ratio x 1000, truncated","integer"],"contrast_outcome":["Contrast outcome: pass or fail","line",4],"finding":["Finding and impact","block",700],"next_check":["Remedy or independent next check","block",500]},
+    "checks":[["Reviewed target","equal","target","target"],["Keyboard action","equal","keyboard_goal","keyboard_goal"],["Text color","equal","foreground","foreground"],["Background color","equal","background","background"],["Text class","equal","text_size","text_size"]]
+  },
+  "data-totals": {
+    "label":"Reproducible total","section":"Data Analysis","layout":"calculation",
+    "source":{"subject":["Analysis title","line",100],"dataset":["Approved dataset label","line",100],"values":["Whole-number values, one per line","numbers",20]},
+    "fields":{"dataset":["Dataset label","line",100],"total":["Computed total","integer"],"method":["Reproduction steps","block",500]},
+    "checks":[["Dataset label","equal","dataset","dataset"],["Total recalculated from approved inputs","sum","total","values"]]
+  },
+  "support-draft": {
+    "label":"Customer response draft","section":"Customer Experience","layout":"copy",
+    "source":{"subject":["Case subject","line",100],"case_id":["Approved case ID","line",60],"resolution":["Approved resolution","line",180]},
+    "fields":{"case_id":["Case ID","line",60],"resolution":["Proposed resolution","line",180],"reply":["Unsent reply draft","block",900],"internal_note":["Internal verification note","block",350]},
+    "checks":[["Matches case ID","equal","case_id","case_id"],["Resolution is authorized","equal","resolution","resolution"],["Reply states the approved resolution","contains_source","reply","resolution"]]
+  },
+  "docs-revision": {
+    "label":"Documentation revision","section":"Documentation","layout":"procedure",
+    "source":{"subject":["Document title","line",100],"source_step":["Original step supplied by the owner","block",500]},
+    "fields":{"before":["Before","block",500],"after":["After","block",700],"verify":["Verification steps, one per line","lines",8,2],"caveat":["Known caveat","block",350]},
+    "checks":[["Original step matches","equal","before","source_step"],["Revision changes the original","different","after","source_step"]]
+  },
+  "localization-draft": {
+    "label":"Translation draft","section":"Localization","layout":"translation",
+    "source":{"subject":["Translation title","line",100],"language":["Target language","line",80],"source_text":["Original text","block",1800],"glossary":["Required exact translated terms, one per line","lines",12]},
+    "fields":{"language":["Draft language","line",80],"translation":["Translated text","block",1800],"caveat":["Translation caveat","block",350]},
+    "checks":[["Target language label","equal","language","language"],["Approved glossary terms appear","all_terms","translation","glossary"]]
+  }
+}

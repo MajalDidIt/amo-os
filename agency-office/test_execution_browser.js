@@ -1,0 +1,51 @@
+// Playwright. Requires a fresh disposable 127.0.0.1:8767 listener.
+async page=>{
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8767/office.html');
+ await page.getByLabel('Private launch key').fill('disposable-browser-owner');
+ await page.getByRole('button',{name:'Open office',exact:true}).click();
+ const studio=page.locator('#work-commission');
+ if(!await studio.getByLabel('Local time limit (seconds)').count())throw Error('Owner execution limits missing');
+ const post=(path,data,headers)=>page.evaluate(async ({path,data,headers})=>{
+  const response=await fetch(path,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!response.ok)throw Error((await response.json()).error);
+  return response.json();
+ },{path,data,headers});
+ const owner={'X-Office-Owner':'disposable-browser-owner'};
+ const key=(await post('/api/office',{action:'agent-issue',seat_id:'data-analysis/worker-1'},owner)).token;
+ const agent={Authorization:'Bearer '+key};
+ await studio.getByLabel('Work template').selectOption('data-totals');
+ await studio.getByLabel('Analysis title').fill('Sample total');
+ await studio.getByLabel('Approved dataset label').fill('March intake');
+ await studio.getByLabel('Whole-number values, one per line').fill('5\n8');
+ await studio.getByLabel('Department brief').fill('Add the sample numbers.');
+ await studio.getByLabel('Local time limit (seconds)').fill('35');
+ await studio.getByLabel('Output token ceiling').fill('220');
+ await studio.getByRole('button',{name:'Commission department work'}).click();
+ const dossier=page.locator('.work-dossier');
+ await dossier.getByRole('heading',{name:'Reproducible total · Worker'}).waitFor();
+ await page.locator('#directory').getByRole('button',{name:/Data Analysis/}).click();
+ await page.locator('#seats').getByRole('button',{name:'Worker 1 · Queued',exact:true}).waitFor();
+ const task=await page.evaluate(async h=>(await (await fetch('/api/agents/v1/inbox',{headers:h})).json()).assignments[0],agent);
+ const claim=await post('/api/agents/v1/execution',{operation:'claim',id:task.id,revision:task.revision},agent);
+ if(claim.limits.seconds!==35||claim.limits.output_tokens!==220)throw Error('Browser limits did not reach lease');
+ await dossier.getByText('Claim held',{exact:true}).waitFor({timeout:8000});
+ await page.locator('#seats').getByRole('button',{name:'Worker 1 · Claim held',exact:true}).waitFor();
+ await dossier.getByLabel('Run control reason').fill('Release this local request without stopping the order.');
+ await dossier.getByRole('button',{name:'Cancel execution claim'}).click();
+ await dossier.getByText('Canceled',{exact:true}).waitFor();
+ const fresh=await post('/api/agents/v1/execution',{operation:'claim',id:task.id,revision:claim.revision+1},agent);
+ await post('/api/agents/v1/execution',{operation:'fail',id:task.id,revision:fresh.revision,claim:fresh.claim,failure:'malformed'},agent);
+ await dossier.getByText('Failed · malformed',{exact:true}).waitFor({timeout:8000});
+ await dossier.getByLabel('Run control reason').fill('Route to the next shift.');
+ await dossier.getByLabel('Replacement worker seat').fill('2');
+ await dossier.getByRole('button',{name:'Reassign worker'}).click();
+ await dossier.getByText(/Data Analysis worker 2 ·/).waitFor();
+ await dossier.getByLabel('Run control reason').fill('Pause this rehearsal.');
+ await dossier.getByRole('button',{name:'Stop run'}).click();
+ await dossier.getByRole('heading',{name:'Reproducible total · Stopped'}).waitFor();
+ await dossier.getByText('Stop reason · Pause this rehearsal.',{exact:true}).waitFor();
+ if(errors.length)throw Error(errors.join('; '));
+ return 'Owner set limits → live claim → cancel → failure receipt → reassign → stop reason';
+}

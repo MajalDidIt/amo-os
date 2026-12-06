@@ -1,0 +1,62 @@
+.atlas .atlas-grid{grid-template-columns:190px minmax(340px,1fr) 410px;align-items:start}
+.atlas .viewport{min-height:780px;position:sticky;top:0}
+.atlas .inspector{min-width:0;padding:0 18px 22px;max-height:1000px;overflow:auto;scrollbar-color:#97bdb1 #172c2c}
+.recorded-office{padding:24px 0;margin-bottom:26px;border-bottom:1px solid #617a79;font:15px/1.6 system-ui;color:#e3eeea}
+.recorded-office h2{font:30px/1.2 Georgia,serif;margin:0 0 12px;color:#fff0d9}
+.recorded-office h3,.receipt-card h3{font:24px/1.25 Georgia,serif;margin:0 0 8px;color:#fff0d9;overflow-wrap:anywhere}
+.recorded-office h4,.receipt-card h4{font:650 15px/1.4 system-ui;margin:22px 0 6px;color:#f5e1c4}
+.recorded-office p,.receipt-card p{max-width:70ch;margin:0 0 14px;overflow-wrap:anywhere}
+.recorded-notice{color:#c7dfd7;font-size:14px}
+.recorded-office select{display:block;width:100%;min-height:44px;background:#1a3033;color:#f4eee0;border:1px solid #7d9997;border-radius:6px;padding:8px;font:14px system-ui;margin:6px 0 16px}
+.atlas .recorded-steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:none;overflow:visible;margin:16px 0}
+.atlas .recorded-steps button{min-height:44px;padding:9px 10px;border:1px solid #638782;border-radius:7px;line-height:1.35;text-align:left;color:#e3eeea}
+.atlas .recorded-steps button[aria-pressed=true]{background:#e2c29b;color:#1b302c;border-color:#e2c29b;font-weight:650}
+.recorded-controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 24px}
+.atlas .recorded-controls button{border:1px solid #638782;border-radius:6px;min-height:44px;padding:8px;font-size:13px}
+.atlas .recorded-controls button:disabled{opacity:.5;cursor:not-allowed}
+.receipt-card{padding:20px 0;margin:0 0 22px;border-top:1px solid #638782;color:#e3eeea;font:15px/1.65 system-ui;min-width:0}
+.recorded-role{color:#c7dfd7;font-size:14px}
+.recorded-position{display:inline-block;background:#294b43;color:#d4f1e0;border-radius:6px;padding:6px 10px;font-weight:650}
+.recorded-position.is-hold{background:#59452e;color:#ffdcac}
+.qa-calibration-summary{grid-column:1/-1;color:#e3eeea;padding-block:12px;border-bottom:1px solid #638782}
+.qa-calibration-case .qa-calibration-result{font-weight:650;color:#d4f1e0}
+.qa-calibration-case[data-calibration=missed] .qa-calibration-result,.qa-calibration-case[data-calibration=false-alarm] .qa-calibration-result,.qa-calibration-case[data-calibration=invalid] .qa-calibration-result{background:#59452e;color:#ffdcac;padding:10px;border-radius:6px}
+.qa-calibration-case summary{min-height:44px;padding-block:10px;cursor:pointer}
+.qa-calibration-case p{overflow-wrap:anywhere;line-height:1.55}
+#office-coordination form>label{display:grid;min-width:0;max-width:100%}
+#office-coordination form>label>select{box-sizing:border-box;min-width:0;width:100%;max-width:100%}
+.recorded-warning{color:#ffdcac;background:#59452e;padding:10px;border-radius:6px}
+.recorded-profile{margin:18px 0;padding:20px;background:#243e3c;border-radius:14px}
+.recorded-profile h3{font:26px/1.2 Georgia,serif;color:#fff0d9;margin-top:0}
+.recorded-recommendation{white-space:pre-wrap}
+.recorded-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 14px;margin:24px 0;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.recorded-meta dt{color:#c7dfd7}.recorded-meta dd{margin:0;overflow-wrap:anywhere;color:#f1eee0}
+.recorded-id{overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+.receipt-card details summary{cursor:pointer;min-height:44px;color:#e8c79e;display:list-item;padding:8px 0}
+.recorded-finding{margin:18px 0}.recorded-finding blockquote{margin:10px 0;padding:12px;background:#304b48;color:#f4eee0}
+.recorded-office a{display:inline-block;padding:10px 0;min-height:44px;text-underline-offset:4px}
+.recorded-office :focus-visible,.receipt-card :focus-visible{outline:3px solid #ffd598;outline-offset:3px}
+.recorded-office ::selection,.receipt-card ::selection{background:#e2c29b;color:#1b302c}
+#runner-studio .receipt-card{background:#192f31;padding:22px;border:1px solid #638782;border-radius:14px}
+#runner-studio .recorded-profile{color:#e3eeea}
+@media(max-width:1150px){.atlas .atlas-grid{grid-template-columns:150px minmax(300px,1fr) 350px}.atlas .inspector{padding-inline:14px}}
+@media(max-width:950px){.atlas .atlas-grid{grid-template-columns:145px minmax(0,1fr)}.atlas .viewport{position:relative;min-height:560px}.atlas .inspector{grid-column:1/-1;max-height:none;overflow:visible;padding:20px}.recorded-office{max-width:760px;margin-inline:auto}.recorded-card-body{max-width:70ch}.atlas .recorded-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.atlas .atlas-grid{display:block}.atlas .viewport{min-height:460px}.atlas .inspector{padding:16px}.atlas .recorded-steps{grid-template-columns:1fr 1fr}.recorded-meta{grid-template-columns:1fr 1fr}.recorded-profile{padding:16px}.recorded-controls button{flex:1}}
+@media(prefers-reduced-motion:reduce){.recorded-office *, .receipt-card *{scroll-behavior:auto;transition:none;animation:none}}
+.owner-task{padding:24px 0;border-bottom:1px solid #638782;color:#e3eeea;font:14px/1.6 system-ui}
+.owner-task h2{font:28px/1.2 Georgia,serif;color:#fff0d9;margin:0 0 12px}
+.owner-task p{overflow-wrap:anywhere;max-width:70ch}
+.owner-task form{display:grid;gap:14px;padding-block:16px}
+.owner-task label{display:grid;gap:6px;min-width:0}
+.owner-task input:not([type=checkbox]),.owner-task textarea,.owner-task select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;background:#172d30;color:#f1eee0;border:1px solid #7d9997;border-radius:6px;padding:10px;font:14px/1.5 system-ui;caret-color:#ffd598}
+.owner-task textarea{resize:vertical}
+.owner-task .owner-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px}
+.owner-task input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#e2c29b}
+.atlas .owner-task button{border:1px solid #638782;min-height:44px;border-radius:6px;padding:10px;font:650 14px/1.4 system-ui}
+.atlas .owner-task button:disabled{opacity:.5;cursor:not-allowed}
+.atlas .owner-task .owner-stop:not(:disabled){background:#743e31;color:#fff0e2;border-color:#e6ab8f;width:100%}
+.owner-task summary{cursor:pointer;min-height:44px;padding:10px 0;color:#e8c79e;text-underline-offset:4px}
+.owner-task :focus-visible{outline:3px solid #ffd598;outline-offset:3px}
+.owner-task[data-active=true]>p[role=status]{background:#334a40;padding:12px;border-radius:6px;color:#f2eee0}
+.live-stage-banner{position:absolute;z-index:4;bottom:80px;left:12px;right:12px;max-width:62ch;background:#493c29;color:#ffebc5;border:1px solid #bd9a65;border-radius:8px;padding:12px;font:14px/1.5 system-ui;margin:0;pointer-events:none}
+.live-stage-banner[hidden]{display:none}

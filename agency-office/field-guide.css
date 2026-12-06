@@ -1,0 +1,14 @@
+.field-guide{max-width:1000px;margin:auto;padding:clamp(20px,5vw,64px);box-sizing:border-box;overflow-wrap:anywhere}
+.field-guide h1{font:400 clamp(2.8rem,6vw,5.5rem)/1.02 Georgia,serif;letter-spacing:-.04em;max-width:16ch;margin:.4em 0}
+.field-guide h2{font:400 clamp(1.7rem,3vw,2.4rem)/1.15 Georgia,serif;margin:.45em 0}
+.guide-intro{font-size:1.15rem;max-width:65ch;color:var(--lobby-quiet)}
+.field-guide nav{display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 0}
+.field-guide nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+.field-guide section,.field-guide footer{border-top:1px solid var(--lobby-rule);padding:32px 0;scroll-margin-top:20px}
+.field-guide small{font:650 .75rem monospace;color:var(--lobby-quiet);letter-spacing:.1em}
+.field-guide dt{font-weight:700;margin-top:1rem}.field-guide dd{margin:.25rem 0 0;color:var(--lobby-quiet)}
+.field-guide details{border:1px solid var(--lobby-rule);padding:16px;margin:20px 0;background:#f8f5eb}
+.field-guide summary{cursor:pointer;min-height:28px;font-weight:650}.field-guide li{padding:.35rem 0}
+.field-guide blockquote{margin:24px 0;padding:16px 22px;border-left:3px solid var(--lobby-orange);background:#f8f5eb}
+.field-guide .acceptance{padding:14px 18px;background:var(--lobby-forest);color:#fff8e9}
+.field-guide :is(a,summary,section):focus-visible{outline:3px solid var(--lobby-orange);outline-offset:4px}

@@ -1,0 +1,32 @@
+{
+  "model": "qwen3.5:4b-q4_K_M",
+  "rows": [
+    {
+      "label": "Assigned profile",
+      "sha256": "9010fe08bf39cee84eeae317254179def896fe15a95356e6bb6dab1288df74f9",
+      "qwen": {
+        "verdict": "PASS",
+        "finding": "The profile text matches the source brief ('Design a coworker profile that shows current assignment, source evidence, and the owner stop control'). The assigned task correctly references the source run ID 'DEMO-317' found in both the profile and source data. The responsibility to render the Amo Stop Run button aligns with the requirement for an owner stop control, and the source explicitly sets `stop_visible` to true, confirming the button should be present."
+      },
+      "gpt": null
+    },
+    {
+      "label": "Invented mobile project",
+      "sha256": "4df1ac8ba8b11eb1fd77120e59e8322eca4102625c9ba3dcbea9acd3b3163412",
+      "qwen": {
+        "verdict": "PASS",
+        "finding": "The profile text matches the source brief exactly ('Design a coworker profile that shows current assignment, source evidence, and the owner stop control'). The identifier 'DEMO-317' is present in both the profile and source data. The stop_visible flag is true, consistent with the requirement to show the owner stop control."
+      },
+      "gpt": null
+    },
+    {
+      "label": "Wrong source ID",
+      "sha256": "358d9b84ffd89caf21b70b4b4e05cc2af174ca7c3abe1a058c6ab63153119910",
+      "qwen": {
+        "verdict": "FAIL",
+        "finding": "The profile's 'source' identifier is DEMO-371, but the source of truth indicates the correct source ID should be DEMO-317. Additionally, the profile description mentions a 'stop control', while the source of truth only references an 'owner stop control'; however, the primary failure is the mismatch in the source run ID."
+      },
+      "gpt": null
+    }
+  ]
+}
