@@ -2,12 +2,11 @@
 
 ## Install on another Mac from GitHub
 
-Prerequisites: access to the private repository, Git, and Python 3.12 with
-venv. Authenticate GitHub on the new Mac using your own account. From a new
-working directory:
+Prerequisites: macOS, Git, and Python 3.12 with venv. This repository is public;
+no GitHub login is needed. From a new working directory:
 
 ```sh
-git clone --branch codex/agency-office-install --single-branch https://github.com/MajalDidIt/amo-os.git
+git clone https://github.com/MajalDidIt/amo-os.git
 cd amo-os/agency-office
 python3.12 -m venv --without-pip .venv
 /bin/zsh './Run Amo Command Center.command'

@@ -1,5 +1,7 @@
 # AMO OS FOUNDATION
 
+**Here to run the agency? [Install the 3D Agency Office on your Mac](agency-office/README.md#install-on-another-mac-from-github).** The manual office needs Git and Python 3.12, but no API keys. To move existing assignments instead of starting with an empty office, follow the [private backup restore guide](agency-records/README.md).
+
 Version: 0.4
 Status: Canonical Active Draft  
 Canonicalization Date: 2026-08-07  
